@@ -1,0 +1,14 @@
+actor "Application cliente" as Client
+participant "Passerelle API" as API
+participant "Service de gestion académique" as Acad
+database "Base de données" as DB
+participant "Bus d'événements interne" as Bus
+
+== Flux de traitement ==
+Client -> API : 1. Transmettre la requête
+API -> Acad : 2. Rediriger la requête
+Acad -> Acad : 3. Valider règles et cohérence
+Acad -> DB : 4. Persister les données
+Acad -> Bus : 5. Publier événement interne
+Acad -> API : 6. Retourner la réponse
+API -> Client : 6. Transmettre la réponse

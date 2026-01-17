@@ -1,0 +1,49 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+\InitialCharacter{C}omme mentionné précédemment, le cahier des charges est le fruit d’une phase d'analyse rigoureuse menée auprès des futurs utilisateurs du système. Il formalise les attentes de ces différents acteurs et constitue le référentiel unique durant les phases de conception et de développement. Ces exigences sont classées en deux catégories distinctes : les \textbf{besoins fonctionnels} et les \textbf{besoins non fonctionnels}.
+
+\section{Besoins fonctionnels}
+Les besoins fonctionnels détaillent les services que le système doit rendre. Pour plus de clarté, ils sont regroupés ici par domaine d'application :
+
+\subsection{Administration et Gestion des Comptes}
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Gestion des profils} : Les utilisateurs doivent pouvoir créer, activer et gérer leur compte de manière sécurisée.
+    \item \textbf{Configuration institutionnelle} : L'administrateur doit pouvoir modéliser l'organisation (classes, échelons, matières) de son institution.
+\end{itemize}
+
+\subsection{Enseignement et Diffusion}
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Visioconférence} : L'enseignant doit pouvoir dispenser des cours interactifs en temps réel.
+    \item \textbf{Replay} : Les séances de cours en direct doivent être enregistrées et consultables ultérieurement.
+    \item \textbf{Espace documentaire} : Mise à disposition de ressources pédagogiques multimédias (vidéos, audio, PDF, etc.).
+    \item \textbf{Mode Hors-ligne} : Les étudiants doivent pouvoir télécharger les ressources pour une consultation locale.
+\end{itemize}
+
+\subsection{Collaboration et Communication}
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Collaboration} : Mise à disposition d'outils favorisant le travail de groupe entre étudiants.
+    \item \textbf{Messagerie privée} : Système de communication directe entre les enseignants et les apprenants.
+\end{itemize}
+
+\subsection{Évaluation et Suivi}
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Moteur d'évaluation} : Création, planification et passation des épreuves sur la plateforme.
+    \item \textbf{Différenciation pédagogique} : Capacité d'assigner des évaluations distinctes à des groupes d'apprenants spécifiques.
+    \item \textbf{Correction intégrée} : Outils d'annotation et de notation en ligne pour les enseignants.
+    \item \textbf{Notification} : Information automatique des utilisateurs lors de la planification d'examens ou de la publication de notes.
+    \item \textbf{Analyse et Statistiques} : Génération de tableaux de bord (KPI) pour le suivi de la progression pédagogique.
+    \item \textbf{Intégrité} : Intégration de mécanismes de prévention de la triche (monitoring, verrouillage de session).
+\end{itemize}
+
+\section{Besoins non fonctionnels}
+Les besoins non fonctionnels définissent les contraintes de performance et de qualité logicielle :
+
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Résilience réseau} : La plateforme doit exploiter des technologies (type PWA) pour rester opérationnelle sur des réseaux instables ou à faible débit.
+    \item \textbf{Ergonomie (UX/UI)} : L'interface doit être intuitive, respectant les principes d'utilisabilité de Nielsen pour limiter le besoin de formation.
+    \item \textbf{Sécurité} : Garantir la confidentialité des données (RGPD) et la robustesse face aux cyberattaques (OWASP).
+    \item \textbf{Interopérabilité et Adaptabilité} : Conception \textit{Responsive} assurant une expérience homogène sur mobile, tablette et ordinateur.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,674 @@
+
+\par Dans l’architecture dite à 3 tiers, le niveau de données constitue le composant où sont stockées les informations gérées et traitées par le système. Ce niveau joue un rôle essentiel dans la garantie de la sécurité et la disponibilité des informations. De plus, il fournit aussi les mécanismes permettant d'accéder à ces données. 
+
+\par Le modèle de données, quant à lui, est une représentation abstraite de ces informations. Cette représentation permet d’identifier les entités manipulées par le logiciel, leurs structures ainsi que les dépendances qui existent entre elles.  Il est réalisé de façon à mettre en évidence et à satisfaire les exigences du système. 
+
+\section{Dictionnaire de données}
+
+Dans l’architecture de type microservices adoptée pour le backend, chaque microservice dispose de sa propre base de données, et donc de son propre modèle logique et physique, conçu pour répondre spécifiquement à ses besoins. Cette autonomie exige une attention particulière dans la conception des modèles de données afin de préserver la cohérence et l'intégrité des données à travers les microservices.
+
+\subsection{Service de gestion des utilisateurs}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{modd1.png}
+    \caption{Modèles de données service de gestion des utilisateurs}
+    \label{fig:Modèles de données service de gestion des utilisateurs}
+\end{figure}
+\textbf{utilisateurs}\\
+Cette table stocke les informations essentielles sur les utilisateurs enregistrés dans le système.
+\begin{longtable}{|p{0.2\textwidth}|p{0.25\textwidth}|p{0.35\textwidth}|p{0.2\textwidth}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{Table : utilisateur}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Description} & \textbf{Contraintes / Valeur par défaut} \\ 
+\hline
+id & UUID & Identifiant unique de l’utilisateur & Clé primaire, auto-généré \\ \hline
+email & VARCHAR(100) & Adresse email de l’utilisateur & Obligatoire, unique \\ \hline
+mot\_de\_passe\_hache & VARCHAR(255) & Mot de passe haché de l’utilisateur & Obligatoire \\ \hline
+telephone & VARCHAR(20) & Numéro de téléphone de l’utilisateur & Obligatoire \\ \hline
+2FA\_active & BOOL & Indique si l’authentification à deux facteurs est activée & FALSE \\ \hline
+status & ENUM (INACTIF, ACTIF, SUSPENDU) & Statut du compte utilisateur & — \\ \hline
+role & ENUM (ADMINISTRATEUR, ENSEIGNANT, ETUDIANT) & Rôle de l’utilisateur dans le système & — \\ \hline
+notifications\_autorisées & TEXT[] & Liste des notifications autorisées pour l’utilisateur & — \\ \hline
+créé\_le & DATETIME & Date de création du compte & CURRENT\_TIMESTAMP \\ \hline
+modifié\_le & DATETIME & Date de dernière modification du compte & CURRENT\_TIMESTAMP \\ \hline
+supprimé\_le & DATETIME & Date de suppression du compte (si applicable) & — \\ \hline
+\end{longtable}
+
+\textbf{jetons}\\
+Cette table enregistre les jetons d’authentification générés pour les utilisateurs. La colonne scope indique l’usage attendu pour le jeton.
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.28\textwidth}|p{0.18\textwidth}|p{0.18\textwidth}|}
+\hline
+\multicolumn{5}{|c|}{\textbf{Table : jeton}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Description} & \textbf{Contraintes} & \textbf{Relations} \\ 
+\hline
+id & BIGINT & Identifiant unique du jeton & Clé primaire, auto-généré & — \\ \hline
+utilisateur\_id & UUID & Référence vers l’utilisateur propriétaire du jeton & Obligatoire & FK → utilisateurs(id) \\ \hline
+valeur & VARCHAR(255) & Valeur du jeton & Obligatoire & — \\ \hline
+scope & ENUM (RAFRAICHISSEMENT, CHANGEMENT\_MOT\_DE\_PASSE, AUTHENTIFICATION, VERIFICATION\_EMAIL) & Portée ou type du jeton & — & — \\ \hline
+emis\_le & DATETIME & Date et heure d’émission du jeton & Obligatoire & — \\ \hline
+expire\_le & DATETIME & Date et heure d’expiration du jeton & Obligatoire & — \\ \hline
+est\_revoque & BOOL & Indique si le jeton a été révoqué & TRUE / FALSE & — \\ \hline
+adresse\_ip & VARCHAR(45) & Adresse IP de création du jeton & — & — \\ \hline
+agent\_utilisateur & TEXT & Informations sur l’agent utilisateur (navigateur/appareil) & — & — \\ \hline
+\end{longtable}
+
+
+\textbf{\text{historique\_mot\_de\_passe}} \\
+Cette table garde les mots de passe utilisés par les divers utilisateurs. Il permet d'empêcher la réutilisation d’un même mot de passe par un utilisateur.
+
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.28\textwidth}|p{0.18\textwidth}|p{0.18\textwidth}|}
+\hline
+\multicolumn{5}{|c|}{\textbf{Table : historique\_mot\_de\_Passe}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Description} & \textbf{Contraintes} & \textbf{Relations} \\ 
+\hline
+id & BIGINT & Identifiant unique de l’enregistrement & Clé primaire, auto-généré & — \\ \hline
+utilisateur\_id & UUID & Référence vers l’utilisateur & Obligatoire & FK → utilisateurs(id) \\ \hline
+mot\_de\_passe\_hache & VARCHAR(255) & Mot de passe haché utilisé & Obligatoire & — \\ \hline
+change\_le & DATETIME & Date du changement de mot de passe & — & — \\ \hline
+\end{longtable}
+
+\subsection{Service de journalisation}
+Moteur: Postgresql (relationnel)
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{modd2.png}
+    \caption{Modèles de données service  de journalisation}
+    \label{fig:Modèles de données service de journalisation}
+\end{figure}
+
+\textbf{actions\_utilisateur} \\
+Cette table consigne toutes les actions réalisées par les utilisateurs dans le système, qu’il s’agisse de tentatives d’accès, d’opérations de gestion, ou d’interactions dans différents modules.
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.28\textwidth}|p{0.18\textwidth}|p{0.18\textwidth}|}
+\hline
+\multicolumn{5}{|c|}{\textbf{Table: actions\_utilisateur}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Description} & \textbf{Contrainte} & \textbf{Relations} \\ 
+\hline
+id & BIGINT & Identifiant unique de l’action effectuée par l’utilisateur & PK, auto-généré & — \\ \hline
+horodatage & DATETIME & Date et heure de l’action & Obligatoire & — \\ \hline
+nom\_service & VARCHAR(100) & Nom du microservice ayant enregistré l’action & Obligatoire & — \\ \hline
+type\_evenement & VARCHAR(100) & Type d’événement utilisateur & Obligatoire & — \\ \hline
+résultat & ENUM (SUCCES, BLOQUE, ECHEC) & Résultat de l’action entreprise par l’utilisateur & SUCCÈS & — \\ \hline
+utilisateur\_id & UUID & Identifiant de l’utilisateur ayant réalisé l’action & Obligatoire & FK → utilisateurs(id) \\ \hline
+contexte & JSON & Contexte détaillé de l’action & — & — \\ \hline
+identifiant\_trace & VARCHAR(100) & Identifiant de corrélation pour le suivi d’une transaction distribuée & — & — \\ \hline
+adresse\_ip\_origine & VARCHAR(45) & Adresse IP de l’utilisateur & — & — \\ \hline
+agent\_utilisateur & TEXT & Informations sur l’agent utilisateur (navigateur/appareil) & — & — \\ \hline
+\end{longtable}
+
+\textbf{\text{actions\_systeme}} \\
+Cette table contient les actions automatiques réalisées par le système, comme l’envoi de notifications, la génération de rapports ou les nettoyages programmés.
+\begin{longtable}{|p{0.2\textwidth}|p{0.2\textwidth}|p{0.3\textwidth}|p{0.25\textwidth}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{Table : actions\_systeme}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Description} & \textbf{Contrainte} \\ 
+\hline
+id & BIGINT & Identifiant unique de l’action système & PK, auto-généré \\ \hline
+type & VARCHAR(100) & Nature de l’action système & Obligatoire \\ \hline
+contexte & JSON & Informations contextuelles détaillées de l’action système & — \\ \hline
+horodatage & DATETIME & Date et heure d’exécution de l’action système & Obligatoire \\ \hline
+service & VARCHAR(100) & Service ou composant système ayant exécuté l’action & Obligatoire \\ \hline
+résultat & ENUM (SUCCES, BLOQUE, ECHEC) & Résultat de l’action & SUCCÈS \\ \hline
+\end{longtable}
+
+
+
+\textbf{\text{logs\_systeme}} \\
+Cette table centralise les messages de log générés par l’ensemble des services du système.
+\begin{longtable}{|p{0.2\textwidth}|p{0.2\textwidth}|p{0.3\textwidth}|p{0.25\textwidth}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{Table : logs\_Systeme}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Description} & \textbf{Contrainte} \\ 
+\hline
+id & BIGINT & Identifiant unique du log système & PK, auto-généré \\ \hline
+service & VARCHAR(100) & Service ou composant ayant généré le log & Obligatoire \\ \hline
+stacktrace & TEXT & Pile d’exécution ou détail technique de l’erreur (utile en cas d’exception) & — \\ \hline
+gravité & ENUM (INFO, AVERTISSEMENT, ERREUR) & Niveau de gravité du log système & INFO \\ \hline
+horodatage & DATETIME & Date et heure de génération du log & Obligatoire \\ \hline
+\end{longtable}
+
+\subsection{Service de visioconférence}
+Moteur : Postgresql (relationnel)
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{modd3.png}
+    \caption{Modèles de données service  de visioconférence}
+    \label{fig:Modèles de données service de visioconférence}
+\end{figure}
+
+
+\textbf{\text{video\_meetings}} 
+\\
+Cette table contient les informations relatives aux réunions virtuelles organisées sur la plateforme.
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.24\textwidth}|p{0.3\textwidth}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{Table :video\_meetings}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ 
+\hline
+id & BIGINT & PK, auto-généré & Identifiant unique de la réunion \\ \hline
+titre & VARCHAR(255) & Obligatoire & Titre ou sujet de la réunion \\ \hline
+id\_hôte & UUID & Obligatoire & Identifiant de l’utilisateur hôte \\ \hline
+début\_programmé & DATETIME & Obligatoire & Date et heure prévue pour le début de la réunion \\ \hline
+demarre\_le & DATETIME & — & Horodatage du démarrage effectif de la réunion \\ \hline
+fini\_le & DATETIME & — & Horodatage de fin de la réunion \\ \hline
+durée\_estimée\_minutes & INT & — & Durée planifiée de la réunion, exprimée en minutes \\ \hline
+créé\_le & DATETIME & — & Date et heure de création de la réunion \\ \hline
+jeton\_accès & VARCHAR(64) & Obligatoire, unique & Jeton d’accès unique pour la salle \\ \hline
+url\_salle & TEXT & Obligatoire & URL d’accès à la salle de réunion \\ \hline
+enregistrement\_activé & BOOLEAN & — & Indique si l’enregistrement est activé pour cette réunion \\ \hline
+\end{longtable}
+
+
+\textbf{\text{video\_meeting\_participants}} \\
+Cette table recense tous les participants invités ou inscrits à une réunion donnée.
+\begin{longtable}{|p{0.16\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|}
+\hline
+\multicolumn{5}{|c|}{\textbf{Table : video\_meeting\_participants}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} & \textbf{Relations} \\ 
+\hline
+id & BIGINT & PK, auto-généré & Identifiant unique du participant dans la réunion & — \\ \hline
+id\_réunion & BIGINT & Obligatoire & Réunion associée & FK → video\_meetings.id \\ \hline
+id\_utilisateur & UUID & Obligatoire & Identifiant de l’utilisateur invité & — \\ \hline
+invité\_le & DATETIME & — & Date et heure de l’invitation du participant & — \\ \hline
+\end{longtable}
+
+
+\textbf{\text{video\_recordings}}\\
+Cette table stocke les métadonnées associées aux enregistrements des réunions vidéo.
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.40\textwidth}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{Table : video\_recordings}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ 
+\hline
+id & BIGINT & PK, auto-généré & Identifiant unique de l’enregistrement vidéo \\ \hline
+id\_réunion & BIGINT & Obligatoire & Réunion enregistrée \\ \hline
+url\_fichier & TEXT & Obligatoire & Lien vers le fichier d’enregistrement \\ \hline
+débuté\_le & DATETIME & Obligatoire & Date et heure de début de l’enregistrement \\ \hline
+terminé\_le & DATETIME & Obligatoire & Date et heure de fin de l’enregistrement \\ \hline
+taille\_fichier\_mb & FLOAT & — & Taille du fichier d’enregistrement en mégaoctets \\ \hline
+créé\_le & DATETIME & — & Date et heure de création de l’enregistrement \\ \hline
+\end{longtable}
+
+
+
+
+\textbf{\text{evenement\_meeting}} \\
+La table des événements de réunion consigne les actions réalisées par les participants au cours d’une réunion
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.40\textwidth}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{Table: evenement\_meeting}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ 
+\hline
+id & BIGINT & PK, auto-généré & Identifiant unique de l’événement \\ \hline
+id\_réunion & BIGINT & Obligatoire & Réunion concernée \\ \hline
+id\_utilisateur & UUID & Obligatoire & Utilisateur à l’origine de l’événement \\ \hline
+actions & ENUM (REJOINDRE, QUITTER) & — & Action effectuée par l’utilisateur \\ \hline
+\end{longtable}
+
+\subsection{Service de gestion multimédia}
+Moteur de base de données : PostgreSQL (relationnel)
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{modd4.png}
+    \caption{Modèles de données service  de gestion multimédia}
+    \label{fig:Modèles de données service de gestion multimédia}
+\end{figure}
+\textbf{medias}\\
+
+Cette table contient les informations relatives aux fichiers stockés dans le système.
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.28\textwidth}|p{0.18\textwidth}|p{0.18\textwidth}|}
+\hline
+\multicolumn{5}{|c|}{\textbf{Table : media}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Description} & \textbf{Contraintes} & \textbf{Relations} \\ 
+\hline
+id & BIGINT & Identifiant unique du média & Clé primaire & — \\ \hline
+nom\_fichier & VARCHAR(255) & Nom interne ou généré du fichier & Obligatoire & — \\ \hline
+chemin\_stockage & TEXT & Chemin de stockage du fichier sur le serveur & Obligatoire & — \\ \hline
+url & TEXT & URL d’accès au fichier & Obligatoire & — \\ \hline
+type\_mime & VARCHAR(100) & Type MIME du fichier (ex. image/png, application/pdf) & Obligatoire & — \\ \hline
+taille & BIGINT & Taille du fichier en octets & Obligatoire & — \\ \hline
+hachage & CHAR(64) & Hachage du fichier pour vérification d’intégrité & Obligatoire & — \\ \hline
+\end{longtable}
+
+\textbf{telechargements}\\
+Cette table enregistre les téléchargements effectués par les utilisateurs.
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.28\textwidth}|p{0.18\textwidth}|p{0.18\textwidth}|}
+\hline
+\multicolumn{5}{|c|}{\textbf{Table : telechargement}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Description} & \textbf{Contraintes} & \textbf{Relations} \\ 
+\hline
+id & BIGINT & Identifiant unique de l’enregistrement & Clé primaire & — \\ \hline
+horodatage & DATETIME & Date et heure du téléchargement & Obligatoire & — \\ \hline
+utilisateur\_id & UUID & Identifiant de l’utilisateur ayant téléchargé le média & Obligatoire & Référence à utilisateurs(id) \\ \hline
+media\_id & BIGINT & Identifiant du média téléchargé & Obligatoire & FK → medias(id) \\ \hline
+\end{longtable}
+
+\textbf{televersements}\\
+Cette table enregistre les téléversements effectués par les utilisateurs.
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.28\textwidth}|p{0.18\textwidth}|p{0.18\textwidth}|}
+\hline
+\multicolumn{5}{|c|}{\textbf{Table : televersement}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Description} & \textbf{Contraintes} & \textbf{Relations} \\ 
+\hline
+id & BIGINT & Identifiant unique de l’enregistrement & Clé primaire & — \\ \hline
+horodatage & DATETIME & Date et heure du téléversement & Obligatoire & — \\ \hline
+utilisateur\_id & UUID & Identifiant de l’utilisateur ayant téléversé le média & Obligatoire & Référence à utilisateurs(id) \\ \hline
+service & VARCHAR(100) & Nom du service ou module ayant initié le téléversement & — & — \\ \hline
+media\_id & BIGINT & Identifiant du média téléversé & Obligatoire & FK → medias(id) \\ \hline
+nom\_original & VARCHAR(255) & Nom original du fichier fourni par l’utilisateur & — & — \\ \hline
+\end{longtable}
+
+------------------------------------------------------------------------------------------------
+\subsection{Service de gestion académique}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{modd5.png}
+    \caption{Modèles de données service  de gestion académique}
+    \label{fig:Modèles de données service de gestion académique}
+\end{figure}
+\textbf{programme} \\
+Cette table enregistre l'ensemble des filières et/ou parcours diplômants proposés par l'établissement avec leurs caractéristiques académiques.
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.40\textwidth}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{Table : programme}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contraintes} & \textbf{Description} \\ 
+\hline
+id & BIGINT & PK, auto-généré & Identifiant unique du programme \\ \hline
+code & VARCHAR(20) & Obligatoire & Code unique attribué au programme \\ \hline
+nom & VARCHAR(255) & Obligatoire & Nom du programme ou de la filière \\ \hline
+description & TEXT & — & Description détaillée du programme \\ \hline
+durée\_mois & INT & — & Durée estimée du programme en mois \\ \hline
+actif & BOOLEAN & — & Indique si le programme est actif ou non \\ \hline
+crée\_le & TIMESTAMP & — & Date et heure de création de l'enregistrement \\ \hline
+modifié\_le & TIMESTAMP & — & Date et heure de la dernière modification \\ \hline
+\end{longtable}
+
+\textbf{echelon} \\
+Cette table structure les différents niveaux d'apprentissage (années, cycles) au sein de chaque programme éducatif.
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.40\textwidth}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{Table : echelon}} \\ 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contraintes} & \textbf{Description} \\ 
+\hline
+id & BIGINT & PK, auto-généré & Identifiant unique de l'échelon \\ \hline
+programme\_id & BIGINT & Obligatoire & Référence vers le programme associé \\ \hline
+nom & VARCHAR(255) & Obligatoire & Nom de l'échelon \\ \hline
+créée\_le & TIMESTAMP & — & Date et heure de création de l'enregistrement \\ \hline
+supprimé\_le & TIMESTAMP & — & Date et heure de suppression logique de l'enregistrement \\ \hline
+\end{longtable}
+
+\textbf{matiere} \\
+Cette table répertorie l'ensemble des matières enseignées et leurs métadonnées associées.\\
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+code & BIGINT & PK, auto-généré & Code unique de la matière \\ \hline
+nom & VARCHAR(255) & Obligatoire & Nom de la matière (ex. Mathématiques, Physique) \\ \hline
+responsable\_id & BIGINT & — & Identifiant de l’enseignant responsable de la matière \\ \hline
+créé\_le & TIMESTAMP & — & Date et heure de création de l’enregistrement \\ \hline
+enseignants & BIGINT[] & — & Liste des enseignants associés à cette matière \\ \hline
+modifié\_le & TIMESTAMP & — & Date et heure de la dernière modification \\ \hline
+supprimé\_le & TIMESTAMP & — & Date et heure de suppression logique de l’enregistrement \\ \hline
+\end{longtable}
+
+\textbf{classe} \\
+Cette table contient le catalogue complet des classes créées sur la plateforme.\\
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique de la classe \\ \hline
+echelon\_id & BIGINT & Obligatoire & Référence vers l’échelon auquel la classe est associée (FK → echelon.id) \\ \hline
+matiere\_id & BIGINT & — & Référence vers la matière associée à la classe (FK → matière.id) \\ \hline
+code & VARCHAR(20) & — & Code unique de la classe \\ \hline
+nom & VARCHAR(255) & — & Nom de la classe \\ \hline
+description & TEXT & — & Description détaillée du contenu pédagogique et des objectifs \\ \hline
+enseignant & BIGINT & Obligatoire & Enseignant assigné à cette classe \\ \hline
+actif & BOOLEAN & Oui & Indique si la classe est active (TRUE) ou non (FALSE) \\ \hline
+cree\_le & TIMESTAMP & Oui & Date et heure de création de l’enregistrement \\ \hline
+modifie\_le & TIMESTAMP & Oui & Date et heure de la dernière modification \\ \hline
+supprime\_le & TIMESTAMP & Oui & Date et heure de suppression logique de l’enregistrement \\ \hline
+\end{longtable}
+
+\textbf{classe\_eleves} \\
+Cette table contient les informations des élèves assignés à chaque classe.\\
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique de l’enregistrement \\ \hline
+classe\_id & BIGINT & Obligatoire & Référence vers la classe à laquelle l’élève est associé (FK → classe.id) \\ \hline
+eleve\_id & BIGINT & Obligatoire & Référence vers l’élève assigné à cette classe \\ \hline
+cree\_le & TIMESTAMP & Oui & Date et heure de création de l’enregistrement \\ \hline
+modifie\_le & TIMESTAMP & Oui & Date et heure de la dernière modification \\ \hline
+supprime\_le & TIMESTAMP & Oui & Date et heure de suppression logique de l’enregistrement \\ \hline
+\end{longtable}
+
+
+---------------------------------------------------------------
+\subsection{Serivce de gestion de cours}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{modd6.png}
+    \caption{Gestion de cours}
+    \label{fig:Gestion de cours}
+\end{figure}
+
+
+\textbf{modules} \\
+La table modules regroupe les unités d’apprentissage d’un cours. \\
+
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT (PK) & PK, auto-généré & Identifiant unique du module \\ \hline
+cours\_id & BIGINT (FK) & Obligatoire & Lien vers la table cours \\ \hline
+titre & VARCHAR & Obligatoire & Nom du module \\ \hline
+description & TEXT & — & Résumé du module \\ \hline
+objectifs & TEXT & — & Objectifs généraux du module \\ \hline
+competences\_visees & TEXT & — & Compétences que l'étudiant va acquérir \\ \hline
+prerequis & TEXT & — & Connaissances nécessaires avant de commencer \\ \hline
+resultats\_attendus & TEXT & — & Ce que l'étudiant pourra faire à la fin \\ \hline
+a\_finir\_avant & TIMESTAMP & — & Date avant laquelle tout le module devrait être vu \\ \hline
+tags & TEXT[] & — & Liste de mots-clés \\ \hline
+ordre & INT & — & Ordre d’affichage du module dans le cours \\ \hline
+date\_creation & TIMESTAMP & — & Date de création \\ \hline
+\end{longtable}
+
+
+\textbf{lecons} \\
+La table lecons permet un découpage logique des modules. Elle contient les éléments pédagogiques détaillés. Chaque leçon correspond à une étape spécifique du processus d’apprentissage et peut être ordonnée à l’intérieur d’un module. \\
+
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique de la leçon \\ \hline
+module\_id & BIGINT & Obligatoire, FK → modules.id & Lien vers module \\ \hline
+titre & VARCHAR & Obligatoire & Nom de la leçon \\ \hline
+description & TEXT & — & Résumé ou objectifs de la leçon \\ \hline
+ordre & INT & Obligatoire & Ordre d’affichage dans le module \\ \hline
+date\_creation & TIMESTAMP & — & Date de création \\ \hline
+competences\_visees & TEXT & — & Compétences développées dans cette leçon \\ \hline
+prerequis & TEXT & — & Connaissances requises avant de commencer \\ \hline
+resultats\_attendus & TEXT & — & Résultats attendus en fin de leçon \\ \hline
+duree\_estimee & INT & — & Durée estimée en minutes \\ \hline
+\end{longtable}
+
+\textbf{contenu\_lecon} \\
+La table contenu\_leçon stocke le contenu réel des leçons. Le champ contenu conserve à la fois la structure de la leçon ainsi que ses détails pédagogiques. \\
+
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique de la version \\ \hline
+lecon\_id & BIGINT & Obligatoire, FK → lecons.id & Leçon à laquelle appartient cette version \\ \hline
+version & INT & Obligatoire & Numéro de version \\ \hline
+contenu & JSON & Obligatoire & Contenu complet de la leçon \\ \hline
+is\_active & BOOLEAN & — & Indique si cette version est actuellement publiée pour les étudiants \\ \hline
+date\_creation & TIMESTAMP & — & Date de création de la version \\ \hline
+\end{longtable}
+
+\textbf{version\_contenu\_lecon} \\
+Cette table stocke les différentes versions des contenus des leçons. \\
+
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique du matériel \\ \hline
+contenu\_lecon\_id & BIGINT & Obligatoire & Référence vers version\_contenu\_lecon \\ \hline
+numero\_version & INT & Obligatoire & Numéro de la version \\ \hline
+\end{longtable}
+
+\textbf{materiels} \\
+La table matériels centralise l’ensemble des ressources pédagogiques de la plateforme. \\
+
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique du matériel \\ \hline
+type & VARCHAR & Obligatoire & Type de contenu \\ \hline
+url & VARCHAR & Obligatoire & Lien vers le contenu \\ \hline
+description & TEXT & — & Description du contenu \\ \hline
+source & VARCHAR & Obligatoire & Origine \\ \hline
+source\_id & VARCHAR & Obligatoire & Identifiant de l’entité source \\ \hline
+date\_partage & TIMESTAMP & — & Date de partage du contenu \\ \hline
+\end{longtable}
+
+\textbf{commentaires\_lecons} \\
+Cette table contient les commentaires concernant les leçons\\
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|} 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique du commentaire \\ \hline
+lecon\_id & BIGINT & — & Référence vers la leçon associée \\ \hline
+user\_id & BIGINT & — & Identifiant de l’auteur du commentaire \\ \hline
+parent\_id & BIGINT & Optionnelle & Référence vers un autre commentaire (commentaire parent) \\ \hline
+content & TEXT & Obligatoire & Contenu du commentaire \\ \hline
+horodatage & DATETIME & — & Date de création du commentaire \\ \hline
+\end{longtable}
+\textbf{commentaires\_modules} \\
+Cette table contient les commentaires concernant les modules\\
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|} 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique du commentaire \\ \hline
+module\_id & BIGINT & — & Référence vers le module associé \\ \hline
+user\_id & BIGINT & — & Identifiant de l’auteur du commentaire \\ \hline
+parent\_id & BIGINT & Optionnelle & Référence vers un autre commentaire (commentaire parent) \\ \hline
+content & TEXT & Obligatoire & Contenu du commentaire \\ \hline
+horodatage & DATETIME & — & Date de création du commentaire \\ \hline
+\end{longtable}
+\textbf{groupes} \\
+Cette table contient les groupes formés par les élèves\\
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|} 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique du groupe \\ \hline
+classe\_id & BIGINT & Obligatoire & Identifiant de la classe associée \\ \hline
+nom & VARCHAR & Obligatoire & Nom du groupe \\ \hline
+description & VARCHAR & — & Description pour le groupe \\ \hline
+horodate & TIMESTAMP & — & Date de création \\ \hline
+est\_supprime & BOOLEAN & — & Détermine si le groupe existe encore \\ \hline
+cree\_par & BIGINT & Obligatoire & Identifiant de l’utilisateur ayant créé le groupe \\ \hline
+\end{longtable}
+
+\textbf{groupe\_membres} \\
+Cette table contient les membres des groupes\\
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|} 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique \\ \hline
+groupe\_id & BIGINT & Obligatoire & Identifiant du groupe associé \\ \hline
+membre & BIGINT & Obligatoire & Identifiant d’un membre \\ \hline
+horodatage & TIMESTAMP & — & Date d’ajout dans le groupe \\ \hline
+\end{longtable}
+
+
+
+
+
+
+-----------------------------------------
+\subsection{Service de gestion d'evaluation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{modd7.png}
+    \caption{Gestion d'evaluation}
+    \label{fig:Gestion d'evaluation}
+\end{figure}
+\textbf{evaluations} \\
+La table evaluations contient les différents tests, examens ou activités notées associés à un module ou une leçon. \\
+
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique de l'évaluation \\ \hline
+titre & VARCHAR & Obligatoire & Titre affiché aux étudiants \\ \hline
+description & TEXT & NULL autorisé & Description détaillée \\ \hline
+type & VARCHAR & — & Type d'évaluation \\ \hline
+date\_ouverture & TIMESTAMP & — & Date/heure d'ouverture \\ \hline
+date\_fermeture & TIMESTAMP & — & Date/heure de fermeture / deadline \\ \hline
+duree\_minutes & INT & Obligatoire & Durée maximale en minutes (0 = illimitée) \\ \hline
+cours\_id & BIGINT & Obligatoire, FK → Cours.id & Référence externe vers le cours \\ \hline
+module\_id & BIGINT & FK → Modules.id & Référence externe vers un module \\ \hline
+est\_publiee & BOOLEAN & Obligatoire & L'évaluation est-elle visible ? \\ \hline
+date\_creation & TIMESTAMP & — & Date de création \\ \hline
+date\_mise\_a\_jour & TIMESTAMP & — & Date de dernière mise à jour \\ \hline
+assigne\_classe & BOOLEAN & Détermine si l'évaluation concerne tous les élèves de la classe & - \\
+
+\end{longtable}
+
+\textbf{questions} \\
+La table questions regroupe l’ensemble des questions utilisées dans une évaluation. Elle permet de définir les éléments constitutifs d’un test et de gérer différents types de questions. \\
+
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique \\ \hline
+evaluation\_id & BIGINT & Obligatoire, FK → evaluations.id & Référence vers table evaluations \\ \hline
+enonce & TEXT & Obligatoire & Texte / énoncé de la question \\ \hline
+directive & TEXT & — & Directive supplémentaire pour la question \\ \hline
+type & VARCHAR & Obligatoire & Type de question \\ \hline
+options & JSONB & — & Option de réponse \\ \hline
+points & DECIMAL & — & Points attribués à la question \\ \hline
+ordre & INT & Obligatoire & Ordre d'affichage dans l'évaluation \\ \hline
+date\_creation & TIMESTAMP & — & Date de création \\ \hline
+\end{longtable}
+
+
+
+\textbf{evaluation\_assignations} \\
+Cette table contient les assignations des évaluations aux groupes ou élèves\\
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|} 
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique \\ \hline
+évaluation\_id & BIGINT & Obligatoire & Référence vers la table évaluations \\ \hline
+groupe\_id & BIGINT & — & Groupe auquel est assigné l'évaluation \\ \hline
+est\_supprime & BOOLEAN & — & Détermine si l’assignation existe toujours \\ \hline
+eleve\_id & BIGINT & — & Élève à qui est assignée l'évaluation \\ \hline
+\end{longtable}
+
+
+\textbf{soumission} \\
+La table soumission enregistre les tentatives effectuées par les étudiants pour une évaluation donnée. \\
+
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique \\ \hline
+evaluation\_id & BIGINT & Obligatoire, FK → evaluations.id & Référence vers table evaluations \\ \hline
+etudiant\_id & BIGINT & Obligatoire, FK → utilisateurs.id & Référence externe vers l'étudiant \\ \hline
+date\_debut & TIMESTAMP & Obligatoire & Date/heure de début \\ \hline
+date\_soumission & TIMESTAMP & — & Date/heure de soumission finale \\ \hline
+statut & VARCHAR(50) & — & État de la tentative \\ \hline
+feedback\_global & TEXT & — & Commentaire général du correcteur \\ \hline
+soumission\_numero & INT & Obligatoire & Numéro de la soumission pour cet étudiant \\ \hline
+date\_creation & TIMESTAMP & — & Date de création de l'enregistrement \\ \hline
+\end{longtable}
+
+\textbf{reponses} \\
+La table reponses conserve les réponses fournies par l’étudiant pour chaque question d’une soumission. \\
+
+\begin{longtable}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.22\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Champ} & \textbf{Type} & \textbf{Contrainte} & \textbf{Description} \\ \hline
+id & BIGINT & PK, auto-généré & Identifiant unique \\ \hline
+soumission\_id & BIGINT & Obligatoire, FK → soumission.id & Référence vers soumissions \\ \hline
+question\_id & BIGINT & Obligatoire, FK → questions.id & Référence vers questions \\ \hline
+reponse & JSONB & Obligatoire & Contenu de la réponse \\ \hline
+est\_correcte & BOOLEAN & — & Indique si la réponse est correcte \\ \hline
+points\_obtenus & DECIMAL & Obligatoire & Points obtenus sur la question \\ \hline
+date\_creation & TIMESTAMP & — & Date d'enregistrement \\ \hline
+\end{longtable}
+\subsection{Service de messagerie}
+Moteur de base de données : PostgreSQL ( MongoDB (NoSql))
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{modd8.png}
+    \caption{Service messagerie}
+    \label{fig:Service messagerie}
+\end{figure}
+\textbf{Collection conversations} \\
+Cette collection sert d'en-tête pour les conversations dans une classe. Elle est essentielle pour le listing rapide des chats actifs d'un utilisateur.
+\begin{longtable}{|p{0.22\textwidth}|p{0.22\textwidth}|p{0.56\textwidth}|} 
+\hline
+\textbf{Champ} & \textbf{Type de Données} & \textbf{Description} \\ \hline
+\_id & ObjectId & Identifiant unique de la conversation \\ \hline
+horodatage & Date & Date de création de la conversation \\ \hline
+administrateurs & [Integer] & Liste des administrateurs de la conversation \\ \hline
+participants & [Integer] & Liste des participants à la conversation \\ \hline
+metadonnee.type & String & Type de conversation : ‘dm’ (message direct), ‘groupe’ (message de groupe), ‘classe’ (message de classe) \\ \hline
+metadonnee.nom & String & Nom de la discussion \\ \hline
+metadonnee.classe\_id & Integer & Identifiant de la classe (pour le type ‘classe’) \\ \hline
+metadonnee.groupe\_id & Integer & Identifiant du groupe (pour le type ‘groupe’) \\ \hline
+dernier\_message & Object & Objet contenant les informations sur le dernier message envoyé \\ \hline
+dernier\_message.contenu & String & Aperçu du dernier message de la conversation \\ \hline
+dernier\_message.auteur & Integer & Identifiant de l’utilisateur ayant envoyé le dernier message \\ \hline
+dernier\_message.horodatage & Date & Date d’envoi du dernier message \\ \hline
+\end{longtable}
+\textbf{Collection seau\_message} \\
+Cette collection contient les messages envoy\'es dans toutes les discussions.
+\begin{longtable}{|p{0.22\textwidth}|p{0.22\textwidth}|p{0.56\textwidth}|} 
+\hline
+\textbf{Champ} & \textbf{Type de données} & \textbf{Description} \\ \hline
+\_id & ObjectId & Identifiant unique du seau \\ \hline
+conversation\_id & ObjectId & Référence à la conversation parente \\ \hline
+horodatage & Date & Date de création du seau \\ \hline
+nombre\_message & Integer & Nombre de messages contenus dans le seau \\ \hline
+messages & [Object] & Liste des messages du seau \\ \hline
+messages.id & ObjectId & Identifiant du message \\ \hline
+messages.auteur & Integer & Identifiant de l’utilisateur auteur du message \\ \hline
+messages.horodatage & Date & Date d’envoi du message \\ \hline
+messages.contenu & String & Contenu du message \\ \hline
+messages.fichiers & [Object] & Liste des fichiers attachés au message \\ \hline
+messages.fichiers.type & String & Type du fichier attaché \\ \hline
+messages.fichiers.url & String & URL du fichier attaché \\ \hline
+messages.statut & Object & Objet représentant le statut du message \\ \hline
+messages.statut.recu\_par & [Integer] & Liste des participants ayant reçu le message \\ \hline
+messages.statut.lu\_par & [Integer] & Liste des participants ayant lu le message \\ \hline
+\end{longtable}
+\textbf{Collection forums}
+\begin{longtable}{|p{0.22\textwidth}|p{0.22\textwidth}|p{0.56\textwidth}|} 
+\hline
+\textbf{Champ} & \textbf{Type de Données} & \textbf{Description} \\ \hline
+\_id & ObjectId & Identifiant unique du forum \\ \hline
+titre & String & Titre du forum \\ \hline
+sujets & [String] & Liste des sujets concernés \\ \hline
+createur & Integer & Identifiant de l’utilisateur ayant créé le forum \\ \hline
+horodatage & Date & Date de création du forum \\ \hline
+est\_ouvert & Boolean & Indique si le forum est encore ouvert \\ \hline
+\end{longtable}
+\textbf{Collection forum\_posts}
+
+\begin{longtable}{|p{0.22\textwidth}|p{0.22\textwidth}|p{0.56\textwidth}|} 
+\hline
+\textbf{Champ} & \textbf{Type de Données} & \textbf{Description} \\ \hline
+\_id & ObjectId & Identifiant unique du poste \\ \hline
+forum\_id & ObjectId & Référence au forum parent \\ \hline
+parent\_id & ObjectId & Identifiant du poste auquel celui-ci répond (optionnel) \\ \hline
+auteur & Integer & Identifiant de l’utilisateur ayant rédigé le poste \\ \hline
+contenu & Texte & Contenu du poste \\ \hline
+fichiers & [Object] & Liste des fichiers attachés au poste \\ \hline
+fichiers.type & String & Type du fichier attaché \\ \hline
+fichiers.url & String & URL du fichier attaché \\ \hline
+horodatage & Date & Date de rédaction du poste \\ \hline
+\end{longtable}
+

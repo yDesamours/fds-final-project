@@ -1,0 +1,46 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+\section{Service de découverte}
+
+Le service de découverte est implémenté à l'aide d'AWS Cloud Map, un service managé de découverte de ressources intégré avec Amazon ECS.
+
+\subsection{Architecture technique}
+
+Cloud Map fonctionne sur une architecture client-serveur où les microservices s'enregistrent et interrogent un registre central managé. L'intégration avec ECS permet une configuration déclarative.
+
+\begin{itemize}
+    \item \textbf{Namespace privé} : Zone DNS isolée
+    \item \textbf{Services Cloud Map} : Entités logiques représentant chaque type de microservice
+    \item \textbf{Route 53} : Résolution DNS des noms de services
+\end{itemize}
+
+\subsection{Flux techniques}
+
+\subsubsection{Enregistrement d'une instance}
+\begin{enumerate}
+    \item Au démarrage, ECS appelle l'API Cloud Map avec les métadonnées de la tâche
+    \item Cloud Map crée un enregistrement DNS dans Route 53
+    \item L'état de santé est surveillé via l'intégration ECS
+\end{enumerate}
+
+\subsubsection{Découverte d'un service}
+\begin{enumerate}
+    \item Le client résout un nom DNS (ex: \texttt{service.ecs.internal})
+    \item Route 53 consulte le registre Cloud Map
+    \item Cloud Map retourne les adresses des instances saines
+    \item Route 53 répond avec la liste d'adresses IP
+\end{enumerate}
+
+\subsection{Avantages techniques}
+
+\begin{itemize}
+    \item Intégration native avec ECS sans déploiement supplémentaire
+    \item Scaling automatique géré par AWS
+    \item Sécurité via IAM et isolation VPC
+    \item Monitoring intégré avec CloudWatch
+\end{itemize}
+
+Cette implémentation fournit une base robuste pour la communication inter-services tout en minimisant la complexité opérationnelle.
+
+\end{document}

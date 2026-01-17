@@ -1,0 +1,122 @@
+\subsection{Architecture technique}
+
+Le service de communication interne repose sur une architecture modulaire et est formé de deux composants principaux :
+\begin{itemize}
+    \item \textbf{Une instance Redis}, exploitée pour sa haute performance dans deux rôles :
+          \begin{itemize}
+              \item \textbf{Messagerie événementielle :} utilisation du mécanisme \textit{Publish / Subscribe} (Pub/Sub) pour la diffusion asynchrone de messages entre les microservices.
+              \item \textbf{Persistence volatile :} implémentation d'un cache distribué.
+          \end{itemize}
+    \item \textbf{Une application interne dédiée}, qui agit comme une couche d'abstraction et un point d'entrée unique. Ses responsabilités sont :
+          \begin{itemize}
+              \item D'exposer une API stable aux clients, isolant ainsi ces derniers des détails d'implémentation de la messagerie.
+              \item De gérer les connexions en temps réel avec les clients frontaux via le protocole \textbf{Server-Sent Events (SSE)}.
+              \item D'orchestrer l'envoi ciblé des notifications aux utilisateurs finaux.
+          \end{itemize}
+\end{itemize}
+
+
+\subsection{Flux de communication inter-services}
+
+\subsubsection{Principe général}
+
+La communication backend suit un modèle \textbf{événementiel asynchrone}. Un service producteur émet un événement sans connaître l'identité ou l'état des consommateurs, garantissant indépendance et résilience.
+
+\subsubsection{Déroulement du flux}
+
+\begin{enumerate}
+    \item \textbf{Émission :} Un service métier génère un événement contenant une charge utile (\textit{payload}) JSON.
+    \item \textbf{Publication :} Le service publie l'événement sur un "Topic" spécifique en s'adressant à l'**application interne de communication**.
+    \item \textbf{Routage et Abstraction :} L'application interne reçoit la requête et la transmet au système de messagerie sous-jacent (Redis Pub/Sub). Cette abstraction permet de changer la technologie de broker sans impacter les services clients.
+    \item \textbf{Diffusion :} Redis diffuse l'événement à tous les microservices abonnés au canal correspondant.
+    \item \textbf{Réception et Traitement :} Les services consommateurs reçoivent et traitent l'événement selon leur logique métier propre.
+\end{enumerate}
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/flux/flux-communication-interne.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Flux de communication entre les microservices du backend}
+    \label{seq:comm_int}
+\end{figure}
+
+\subsection{Flux d'envoi des notifications vers l'application web}
+
+\subsubsection{Principe général}
+
+Le service de communication interne est le pivot central pour les notifications envoyées aux utilisateurs en temps réel. Elle utilise le protocole \textbf{Server-Sent Events (SSE)} pour établir des connexions persistantes et unidirectionnelles du serveur vers les clients web, permettant des mises à jour réactives sans rafraîchissement de page.
+
+\subsubsection{Déroulement du flux}
+
+\begin{enumerate}
+    \item \textbf{Réception d'un événement notifiable :} L'application interne intercepte un événement backend publié par un service.
+    \item \textbf{Identification des destinataires :} En fonction du type d'événement et des données du \textit{payload}, l'application détermine la liste des utilisateurs concernés.
+    \item \textbf{Routage vers les connexions actives :} Pour chaque utilisateur identifié, l'application vérifie la présence d'une connexion SSE active et y pousse la notification formatée.
+    \item \textbf{Réception et affichage côté client :} L'application web reçoit le flux de données via la connexion SSE et déclenche dynamiquement l'affichage d'une alerte ou la mise à jour de l'interface.
+    \item \textbf{Persistance (Optionnelle) :} Les notifications peuvent être persistées dans une base de données dédiée pour historique, consultation différée ou rejeu en cas de déconnexion.
+\end{enumerate}
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/flux/envoi-notification.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Flux d'envoi de notification}
+    \label{seq:push}
+\end{figure}
+
+\subsection{Flux d'utilisation du cache distribué}
+
+\subsubsection{Principe général}
+
+Le cache distribué suit la stratégie \textbf{Cache-Aside}, optimisant l'accès aux données fréquemment lues mais rarement modifiées (ex: configuration, profils utilisateurs). L'**application interne** en gère l'interface, offrant une abstraction aux clients.
+
+\subsubsection{Déroulement du flux}
+
+\begin{enumerate}
+    \item \textbf{Requête :} Un service sollicite une donnée via l'API de l'application interne.
+    \item \textbf{Interrogation du cache (Cache Hit) :} L'application interroge Redis. Si la donnée est présente et valide, elle est retournée immédiatement au service client.
+    \item \textbf{Absence dans le cache (Cache Miss) :} Si la donnée est absente ou expirée, l'application (ou le service lui-même, selon le modèle) interroge la base de données relationnelle source.
+    \item \textbf{Mise à jour du cache et réponse :} La donnée récupérée est envoyée au service client. En parallèle, elle est écrite dans Redis avec une durée de vie (TTL) configurée pour garantir la fraîcheur des données.
+\end{enumerate}
+
+
+\subsection{Flux d'établissement de la connexion SSE}
+
+\subsubsection{Principe général}
+
+L'établissement d'une connexion Server-Sent Events (SSE) passe systématiquement par la **Passerelle API**, qui sert de point d'entrée unique et sécurisé. Ce flux décrit comment un client obtient l'URL valide pour initier sa connexion SSE persistante.
+
+\subsubsection{Services impliqués}
+\begin{itemize}
+    \item \textbf{Application cliente :} Interface web (navigateur) souhaitant recevoir des notifications en temps réel.
+    \item \textbf{Passerelle API :} Point d'entrée unique exposé publiquement, responsable du routage, de l'authentification et de la gestion des requêtes HTTP.
+    \item \textbf{Service de communication interne :} Service backend dédié à la gestion des événements et des connexions temps réel.
+\end{itemize}
+
+\subsubsection{Déroulement du flux}
+
+\begin{enumerate}
+    \item \textbf{Initialisation côté client :} Après authentification, l'application cliente a besoin d'une URL pour établir sa connexion SSE. Elle effectue une requête HTTP GET vers un endpoint dédié de la Passerelle API.
+
+    \item \textbf{Routage par la Passerelle API :} La Passerelle API reçoit la requête, valide le token d'authentification de l'utilisateur, et la transfère au service approprié. Conformément aux règles de routage, elle redirige cette requête spécifique vers le **Service de communication interne**.
+
+    \item \textbf{Génération de l'URL par le Service de communication :} Le Service de communication interne reçoit la requête et l'identité de l'utilisateur. Il répond avec le bon url.
+
+    \item \textbf{Établissement de la connexion SSE :} L'application cliente utilise l'URL reçue pour ouvrir une connexion EventSource vers la Passerelle API. La Passerelle, reconnaissant le token, établit ensuite un tunnel de communication (proxy/forward) persistant avec le Service de communication interne au nom de l'utilisateur.
+
+    \item \textbf{Gestion de la connexion :} Le Service de communication interne enregistre cette nouvelle connexion (associée à l'ID utilisateur) dans son registre interne en mémoire et sera désormais capable d'y pousser des notifications.
+\end{enumerate}
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/flux/creation-sse.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Flux d'établissement de la connexion SSE}
+    \label{seq:upload_file}
+\end{figure}

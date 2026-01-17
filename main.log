@@ -1,0 +1,3820 @@
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.1.12)  16 JAN 2026 23:29
+ restricted system commands enabled.
+**c:/Users/pctur/Documents/PROJET_FIN_ETUDE/main
+(c:/Users/pctur/Documents/PROJET_FIN_ETUDE/main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-29>
+Lua module: luaotfload 2024-12-03 v3.29 Lua based OpenType font support
+Lua module: lualibs 2023-07-13 v2.76 ConTeXt Lua standard libraries.
+Lua module: lualibs-extended 2023-07-13 v2.76 ConTeXt Lua libraries -- extended 
+collection.
+luaotfload | conf : Root cache directory is "C:/Users/pctur/AppData/Local/MiKTeX
+/luatex-cache/generic/names".
+luaotfload | init : Loading fontloader "fontloader-2023-12-28.lua" from kpse-res
+olved path "C:/Program Files/MiKTeX/tex/luatex/luaotfload/fontloader-2023-12-28.
+lua".
+Lua-only attribute luaotfload@noligature = 1
+luaotfload | init : Context OpenType loader version 3.134
+Inserting `luaotfload.node_processor' in `pre_linebreak_filter'.
+Inserting `luaotfload.node_processor' in `hpack_filter'.
+Inserting `luaotfload.glyph_stream' in `glyph_stream_provider'.
+Inserting `luaotfload.define_font' in `define_font'.
+Lua-only attribute luaotfload_color_attribute = 2
+luaotfload | conf : Root cache directory is "C:/Users/pctur/AppData/Local/MiKTeX
+/luatex-cache/generic/names".
+Inserting `luaotfload.harf.strip_prefix' in `find_opentype_file'.
+Inserting `luaotfload.harf.strip_prefix' in `find_truetype_file'.
+Removing  `luaotfload.glyph_stream' from `glyph_stream_provider'.
+Inserting `luaotfload.harf.glyphstream' in `glyph_stream_provider'.
+Inserting `luaotfload.harf.finalize_vlist' in `post_linebreak_filter'.
+Inserting `luaotfload.harf.finalize_hlist' in `hpack_filter'.
+Inserting `luaotfload.cleanup_files' in `wrapup_run'.
+Inserting `luaotfload.harf.finalize_unicode' in `finish_pdffile'.
+Inserting `luaotfload.glyphinfo' in `glyph_info'.
+Lua-only attribute luaotfload.letterspace_done = 3
+Inserting `luaotfload.aux.set_sscale_dimens' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_font_index' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.patch_cambria_domh' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.fixup_fontdata' in `luaotfload.patch_font_unsafe'.
+Inserting `luaotfload.aux.set_capheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_xheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.rewrite_fontname' in `luaotfload.patch_font'.
+Inserting `tracingstacklevels' in `input_level_string'. (./teipel-thesis-en.cls
+
+Document Class: teipel-thesis-en 2015/04/28 1.0 LaTeX document class.
+("C:/Program Files/MiKTeX/tex/latex/base/ifthen.sty"
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+("C:/Program Files/MiKTeX/tex/latex/graphics/graphicx.sty"
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+("C:/Program Files/MiKTeX/tex/latex/graphics/keyval.sty"
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+)
+("C:/Program Files/MiKTeX/tex/latex/graphics/graphics.sty"
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+("C:/Program Files/MiKTeX/tex/latex/graphics/trig.sty"
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+("C:/Program Files/MiKTeX/tex/latex/graphics-cfg/graphics.cfg"
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: luatex.def on input line 106.
+
+("C:/Program Files/MiKTeX/tex/latex/graphics-def/luatex.def"
+File: luatex.def 2025/09/29 v1.2f Graphics/color driver for luatex
+))
+\Gin@req@height=\dimen147
+\Gin@req@width=\dimen148
+)
+("C:/Program Files/MiKTeX/tex/latex/fancyhdr/fancyhdr.sty"
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+
+\f@nch@headwidth=\skip49
+\f@nch@offset@elh=\skip50
+\f@nch@offset@erh=\skip51
+\f@nch@offset@olh=\skip52
+\f@nch@offset@orh=\skip53
+\f@nch@offset@elf=\skip54
+\f@nch@offset@erf=\skip55
+\f@nch@offset@olf=\skip56
+\f@nch@offset@orf=\skip57
+\f@nch@height=\skip58
+\f@nch@footalignment=\skip59
+\f@nch@widthL=\skip60
+\f@nch@widthC=\skip61
+\f@nch@widthR=\skip62
+\@temptokenb=\toks18
+)
+("C:/Program Files/MiKTeX/tex/latex/base/book.cls"
+Document Class: book 2025/01/22 v1.4n Standard LaTeX document class
+("C:/Program Files/MiKTeX/tex/latex/base/bk11.clo"
+File: bk11.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+luaotfload | db : Font names database loaded from C:/Users/pctur/AppData/Local/M
+iKTeX/luatex-cache/generic/names/luaotfload-names.luc.gz)
+\c@part=\count273
+\c@chapter=\count274
+\c@section=\count275
+\c@subsection=\count276
+\c@subsubsection=\count277
+\c@paragraph=\count278
+\c@subparagraph=\count279
+\c@figure=\count280
+\c@table=\count281
+\abovecaptionskip=\skip63
+\belowcaptionskip=\skip64
+\bibindent=\dimen149
+)
+("C:/Program Files/MiKTeX/tex/generic/babel/babel.sty"
+Package: babel 2025/12/30 v25.18 The multilingual framework for LuaLaTeX, pdfLa
+TeX and XeLaTeX
+
+("C:/Program Files/MiKTeX/tex/generic/babel/luababel.def"
+\bbl@readstream=\read2
+\l@afrikaans=\language2
+Package babel Info: Non-standard hyphenation setup on input line 118.
+\l@ancientgreek=\language3
+\l@armenian=\language4
+\l@assamese=\language5
+\l@basque=\language6
+\l@belarusian=\language7
+\l@bengali=\language8
+\l@bokmal=\language9
+\l@bulgarian=\language10
+\l@catalan=\language11
+\l@churchslavonic=\language12
+\l@classiclatin=\language13
+\l@coptic=\language14
+\l@croatian=\language15
+\l@czech=\language16
+\l@danish=\language17
+\l@dutch=\language18
+\l@esperanto=\language19
+\l@estonian=\language20
+\l@ethiopic=\language21
+\l@finnish=\language22
+\l@french=\language23
+\l@friulan=\language24
+\l@galician=\language25
+\l@georgian=\language26
+\l@german=\language27
+\l@greek=\language28
+\l@gujarati=\language29
+\l@hindi=\language30
+\l@hungarian=\language31
+\l@icelandic=\language32
+\l@indonesian=\language33
+\l@interlingua=\language34
+\l@irish=\language35
+\l@italian=\language36
+\l@kannada=\language37
+\l@kurmanji=\language38
+\l@latin=\language39
+\l@latvian=\language40
+\l@lithuanian=\language41
+\l@liturgicallatin=\language42
+\l@macedonian=\language43
+\l@malayalam=\language44
+\l@marathi=\language45
+\l@mongolian=\language46
+\l@mongolianlmc=\language47
+\l@monogreek=\language48
+\l@ngerman=\language49
+\l@nynorsk=\language50
+\l@occitan=\language51
+\l@oriya=\language52
+\l@pali=\language53
+\l@panjabi=\language54
+\l@piedmontese=\language55
+\l@polish=\language56
+\l@portuguese=\language57
+\l@romanian=\language58
+\l@romansh=\language59
+\l@russian=\language60
+\l@sanskrit=\language61
+\l@serbian=\language62
+\l@serbianc=\language63
+\l@slovak=\language64
+\l@slovenian=\language65
+\l@spanish=\language66
+\l@swedish=\language67
+\l@swissgerman=\language68
+\l@tamil=\language69
+\l@telugu=\language70
+\l@thai=\language71
+\l@turkish=\language72
+\l@turkmen=\language73
+\l@ukenglish=\language74
+\l@ukrainian=\language75
+\l@uppersorbian=\language76
+\l@usenglishmax=\language77
+\l@welsh=\language78
+\babelcatcodetablenum=\catcodetable14
+\bbl@pattcodes=\catcodetable15
+)
+\babel@savecnt=\count282
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
+ne 2068.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
+ne 2070.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input lin
+e 2072.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input lin
+e 2073.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) 
+on input line 2074.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) 
+on input line 2076.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
+on input line 2101.
+\U@D=\dimen150
+\l@unhyphenated=\language79
+
+("C:/Program Files/MiKTeX/tex/generic/babel/luababel.def"
+\bbl@attr@locale=\attribute4
+)
+Package babel Info: Configuration files are deprecated, as
+(babel)             they can break document portability.
+(babel)             Reported on input line 4197.
+
+*************************************
+* Local config file bblopts.cfg used
+*
+("C:/Program Files/MiKTeX/tex/latex/arabi/bblopts.cfg"
+File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of
+ babel
+)
+("C:/Program Files/MiKTeX/tex/generic/babel/locale/en/babel-english.tex")
+Package babel Info: Importing font and identification data for english
+(babel)             from babel-en.ini. Reported on input line 4321.
+
+("C:/Program Files/MiKTeX/tex/latex/babel-english/english.ldf"
+Language: english 2017/06/06 v3.3r English support from the babel system
+Package babel Info: Hyphen rules for 'canadian' set to \l@english
+(babel)             (\language0). Reported on input line 102.
+Package babel Info: Hyphen rules for 'australian' set to \l@ukenglish
+(babel)             (\language74). Reported on input line 105.
+Package babel Info: Hyphen rules for 'newzealand' set to \l@ukenglish
+(babel)             (\language74). Reported on input line 108.
+))
+("C:/Program Files/MiKTeX/tex/latex/base/inputenc.sty"
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks19
+\inpenc@posthook=\toks20
+
+
+Package inputenc Warning: inputenc package ignored with utf8 based engines.
+
+) ("C:/Program Files/MiKTeX/tex/latex/base/fontenc.sty"
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 11
+6.
+
+("C:/Program Files/MiKTeX/tex/latex/lm/t1lmr.fd"
+File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+))
+("C:/Program Files/MiKTeX/tex/latex/varwidth/varwidth.sty"
+Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
+\@vwid@box=\box53
+\sift@deathcycles=\count283
+\@vwid@loff=\dimen151
+\@vwid@roff=\dimen152
+)
+==> First Aid for varwidth.sty applied!
+("C:/Program Files/MiKTeX/tex/latex/xstring/xstring.sty"
+("C:/Program Files/MiKTeX/tex/generic/xstring/xstring.tex"
+\xs_counta=\count284
+\xs_countb=\count285
+)
+Package: xstring 2023/08/22 v1.86 String manipulations (CT)
+)
+("C:/Program Files/MiKTeX/tex/latex/substr/substr.sty"
+Package: substr 2009/10/20 v1.2 Handle substrings
+\c@su@anzahl=\count286
+)
+("C:/Program Files/MiKTeX/tex/latex/tools/array.sty"
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen153
+\ar@mcellbox=\box54
+\extrarowheight=\dimen154
+\NC@list=\toks21
+\extratabsurround=\skip65
+\backup@length=\skip66
+\ar@cellbox=\box55
+)
+("C:/Program Files/MiKTeX/tex/latex/calculator/calculator.sty"
+Package: calculator 2022/09/15 v.2.1
+\cctr@lengtha=\dimen155
+\cctr@lengthb=\dimen156
+\cctr@epsilon=\dimen157
+)
+("C:/Program Files/MiKTeX/tex/latex/url/url.sty"
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+("C:/Program Files/MiKTeX/tex/latex/relsize/relsize.sty"
+Package: relsize 2013/03/29 ver 4.1
+)
+("C:/Program Files/MiKTeX/tex/latex/newfloat/newfloat.sty"
+Package: newfloat 2023/10/01 v1.2 Defining new floating environments (AR)
+Package newfloat Info: Document class `book' detected (original).
+)
+Package newfloat Info: New float `illustration' with options ` fileext=loi, nam
+e=Illustration, placement=tbhp, within=chapter, ' on input line 651.
+\c@illustration=\count287
+\newfloat@ftype=\count288
+Package newfloat Info: float type `illustration'=8 on input line 651.
+
+("C:/Program Files/MiKTeX/tex/latex/amsmath/amsmath.sty"
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip67
+
+For additional information on amsmath, use the `?' option.
+("C:/Program Files/MiKTeX/tex/latex/amsmath/amstext.sty"
+Package: amstext 2024/11/17 v2.01 AMS text
+
+("C:/Program Files/MiKTeX/tex/latex/amsmath/amsgen.sty"
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks22
+\ex@=\dimen158
+))
+("C:/Program Files/MiKTeX/tex/latex/amsmath/amsbsy.sty"
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen159
+)
+("C:/Program Files/MiKTeX/tex/latex/amsmath/amsopn.sty"
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count289
+LaTeX Info: Redefining \frac on input line 235.
+\uproot@=\count290
+\leftroot@=\count291
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count292
+\DOTSCASE@=\count293
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box56
+\strutbox@=\box57
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen160
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count294
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count295
+\dotsspace@=\muskip18
+\c@parentequation=\count296
+\dspbrk@lvl=\count297
+\tag@help=\toks23
+\row@=\count298
+\column@=\count299
+\maxfields@=\count300
+\andhelp@=\toks24
+\eqnshift@=\dimen161
+\alignsep@=\dimen162
+\tagshift@=\dimen163
+\tagwidth@=\dimen164
+\totwidth@=\dimen165
+\lineht@=\dimen166
+\@envbody=\toks25
+\multlinegap=\skip68
+\multlinetaggap=\skip69
+\mathdisplay@stack=\toks26
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+("C:/Program Files/MiKTeX/tex/latex/amscls/amsthm.sty"
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks27
+\thm@bodyfont=\toks28
+\thm@headfont=\toks29
+\thm@notefont=\toks30
+\thm@headpunct=\toks31
+\thm@preskip=\skip70
+\thm@postskip=\skip71
+\thm@headsep=\skip72
+\dth@everypar=\toks32
+)
+("C:/Program Files/MiKTeX/tex/latex/amsfonts/amssymb.sty"
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+("C:/Program Files/MiKTeX/tex/latex/amsfonts/amsfonts.sty"
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+("C:/Program Files/MiKTeX/tex/latex/imakeidx/imakeidx.sty"
+Package: imakeidx 2016/10/15 v1.3e Package for typesetting indices in a synchro
+nous mode
+
+("C:/Program Files/MiKTeX/tex/latex/xkeyval/xkeyval.sty"
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
+("C:/Program Files/MiKTeX/tex/generic/xkeyval/xkeyval.tex"
+("C:/Program Files/MiKTeX/tex/generic/xkeyval/xkvutils.tex"
+\XKV@toks=\toks33
+\XKV@tempa@toks=\toks34
+)
+\XKV@depth=\count301
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+("C:/Program Files/MiKTeX/tex/generic/iftex/ifxetex.sty"
+Package: ifxetex 2019/10/25 v0.7 ifxetex legacy package. Use iftex instead.
+
+("C:/Program Files/MiKTeX/tex/generic/iftex/iftex.sty"
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+("C:/Program Files/MiKTeX/tex/generic/iftex/ifluatex.sty"
+Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
+)
+("C:/Program Files/MiKTeX/tex/latex/tools/multicol.sty"
+Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
+\c@tracingmulticols=\count302
+\mult@box=\box58
+\multicol@leftmargin=\dimen167
+\c@unbalance=\count303
+\c@collectmore=\count304
+\doublecol@number=\count305
+\multicoltolerance=\count306
+\multicolpretolerance=\count307
+\full@width=\dimen168
+\page@free=\dimen169
+\premulticols=\dimen170
+\postmulticols=\dimen171
+\multicolsep=\skip73
+\multicolbaselineskip=\skip74
+\partial@page=\box59
+\last@line=\box60
+\mc@boxedresult=\box61
+\maxbalancingoverflow=\dimen172
+\mult@rightbox=\box62
+\mult@grightbox=\box63
+\mult@firstbox=\box64
+\mult@gfirstbox=\box65
+\@tempa=\box66
+\@tempa=\box67
+\@tempa=\box68
+\@tempa=\box69
+\@tempa=\box70
+\@tempa=\box71
+\@tempa=\box72
+\@tempa=\box73
+\@tempa=\box74
+\@tempa=\box75
+\@tempa=\box76
+\@tempa=\box77
+\@tempa=\box78
+\@tempa=\box79
+\@tempa=\box80
+\@tempa=\box81
+\@tempa=\box82
+\@tempa=\box83
+\@tempa=\box84
+\@tempa=\box85
+\@tempa=\box86
+\@tempa=\box87
+\@tempa=\box88
+\@tempa=\box89
+\@tempa=\box90
+\@tempa=\box91
+\@tempa=\box92
+\@tempa=\box93
+\@tempa=\box94
+\@tempa=\box95
+\@tempa=\box96
+\@tempa=\box97
+\@tempa=\box98
+\@tempa=\box99
+\@tempa=\box100
+\@tempa=\box101
+\c@minrows=\count308
+\c@columnbadness=\count309
+\c@finalcolumnbadness=\count310
+\last@try=\dimen173
+\multicolovershoot=\dimen174
+\multicolundershoot=\dimen175
+\mult@nat@firstbox=\box102
+\colbreak@box=\box103
+\mc@col@check@num=\count311
+\g__mc_curr_col_int=\count312
+))
+\greek@idxfile=\write3
+
+\openout3 = greek.idx
+
+Writing index file greek.idx
+\english@idxfile=\write4
+
+\openout4 = english.idx
+Writing index file english.idx
+("C:/Program Files/MiKTeX/tex/latex/hyperref/hyperref.sty"
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+
+("C:/Program Files/MiKTeX/tex/latex/kvsetkeys/kvsetkeys.sty"
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+("C:/Program Files/MiKTeX/tex/generic/kvdefinekeys/kvdefinekeys.sty"
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+("C:/Program Files/MiKTeX/tex/generic/pdfescape/pdfescape.sty"
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+("C:/Program Files/MiKTeX/tex/generic/ltxcmds/ltxcmds.sty"
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+("C:/Program Files/MiKTeX/tex/generic/pdftexcmds/pdftexcmds.sty"
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+("C:/Program Files/MiKTeX/tex/generic/infwarerr/infwarerr.sty"
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+\pdftexcmds@toks=\toks35
+))
+("C:/Program Files/MiKTeX/tex/latex/hycolor/hycolor.sty"
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+("C:/Program Files/MiKTeX/tex/latex/hyperref/nameref.sty"
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+
+("C:/Program Files/MiKTeX/tex/latex/refcount/refcount.sty"
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+("C:/Program Files/MiKTeX/tex/generic/gettitlestring/gettitlestring.sty"
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+("C:/Program Files/MiKTeX/tex/latex/kvoptions/kvoptions.sty"
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count313
+)
+("C:/Program Files/MiKTeX/tex/latex/etoolbox/etoolbox.sty"
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count314
+)
+("C:/Program Files/MiKTeX/tex/generic/stringenc/stringenc.sty"
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen176
+\Hy@linkcounter=\count315
+\Hy@pagecounter=\count316
+
+("C:/Program Files/MiKTeX/tex/latex/hyperref/pd1enc.def"
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+)
+("C:/Program Files/MiKTeX/tex/generic/intcalc/intcalc.sty"
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count317
+
+("C:/Program Files/MiKTeX/tex/latex/hyperref/puenc.def"
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+)
+Package hyperref Info: Option `unicode' set `true' on input line 4066.
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count318
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen177
+
+("C:/Program Files/MiKTeX/tex/generic/bitset/bitset.sty"
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+("C:/Program Files/MiKTeX/tex/generic/bigintcalc/bigintcalc.sty"
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count319
+\Field@Width=\dimen178
+\Fld@charsize=\dimen179
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring OFF on input line 6098.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count320
+\c@Item=\count321
+\c@Hfootnote=\count322
+)
+Package hyperref Info: Driver (autodetected): hluatex.
+
+("C:/Program Files/MiKTeX/tex/latex/hyperref/hluatex.def"
+File: hluatex.def 2025-07-12 v7.01o Hyperref driver for luaTeX
+\Fld@listcount=\count323
+\c@bookmark@seq@number=\count324
+
+("C:/Program Files/MiKTeX/tex/latex/rerunfilecheck/rerunfilecheck.sty"
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+("C:/Program Files/MiKTeX/tex/generic/uniquecounter/uniquecounter.sty"
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip75
+)
+("C:/Program Files/MiKTeX/tex/latex/bookmark/bookmark.sty"
+Package: bookmark 2023-12-10 v1.31 PDF bookmarks (HO)
+
+("C:/Program Files/MiKTeX/tex/latex/bookmark/bkm-pdftex.def"
+File: bkm-pdftex.def 2023-12-10 v1.31 bookmark driver for pdfTeX and luaTeX (HO
+)
+\BKM@id=\count325
+))
+("C:/Program Files/MiKTeX/tex/latex/pgf/frontendlayer/tikz.sty"
+("C:/Program Files/MiKTeX/tex/latex/pgf/basiclayer/pgf.sty"
+("C:/Program Files/MiKTeX/tex/latex/pgf/utilities/pgfrcs.sty"
+("C:/Program Files/MiKTeX/tex/generic/pgf/utilities/pgfutil-common.tex"
+\pgfutil@everybye=\toks36
+\pgfutil@tempdima=\dimen180
+\pgfutil@tempdimb=\dimen181
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/utilities/pgfutil-latex.def"
+\pgfutil@abb=\box104
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/utilities/pgfrcs.code.tex"
+("C:/Program Files/MiKTeX/tex/generic/pgf/pgf.revision.tex")
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+("C:/Program Files/MiKTeX/tex/latex/pgf/basiclayer/pgfcore.sty"
+("C:/Program Files/MiKTeX/tex/latex/pgf/systemlayer/pgfsys.sty"
+("C:/Program Files/MiKTeX/tex/generic/pgf/systemlayer/pgfsys.code.tex"
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+
+("C:/Program Files/MiKTeX/tex/generic/pgf/utilities/pgfkeys.code.tex"
+\pgfkeys@pathtoks=\toks37
+\pgfkeys@temptoks=\toks38
+
+("C:/Program Files/MiKTeX/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code
+.tex"
+\pgfkeys@tmptoks=\toks39
+))
+\pgf@x=\dimen182
+\pgf@y=\dimen183
+\pgf@xa=\dimen184
+\pgf@ya=\dimen185
+\pgf@xb=\dimen186
+\pgf@yb=\dimen187
+\pgf@xc=\dimen188
+\pgf@yc=\dimen189
+\pgf@xd=\dimen190
+\pgf@yd=\dimen191
+\w@pgf@writea=\write5
+\r@pgf@reada=\read3
+\c@pgf@counta=\count326
+\c@pgf@countb=\count327
+\c@pgf@countc=\count328
+\c@pgf@countd=\count329
+\t@pgf@toka=\toks40
+\t@pgf@tokb=\toks41
+\t@pgf@tokc=\toks42
+\pgf@sys@id@count=\count330
+ ("C:/Program Files/MiKTeX/tex/generic/pgf/systemlayer/pgf.cfg"
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-luatex.def
+
+("C:/Program Files/MiKTeX/tex/generic/pgf/systemlayer/pgfsys-luatex.def"
+File: pgfsys-luatex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+("C:/Program Files/MiKTeX/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def"
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+))) ("C:/Program Files/MiKTeX/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.t
+ex"
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count331
+\pgfsyssoftpath@bigbuffer@items=\count332
+) ("C:/Program Files/MiKTeX/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+"
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) ("C:/Program Files/MiKTeX/tex/latex/xcolor/xcolor.sty"
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+("C:/Program Files/MiKTeX/tex/latex/graphics-cfg/color.cfg"
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+
+Package xcolor Warning: Package option `hyperref' is obsolete and ignored on in
+put line 265.
+
+Package xcolor Info: Driver file: luatex.def on input line 274.
+("C:/Program Files/MiKTeX/tex/latex/graphics/mathcolor.ltx")
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcore.code.tex"
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+
+("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmath.code.tex"
+("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmathutil.code.tex")
+("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmathparser.code.tex"
+\pgfmath@dimen=\dimen192
+\pgfmath@count=\count333
+\pgfmath@box=\box105
+\pgfmath@toks=\toks43
+\pgfmath@stack@operand=\toks44
+\pgfmath@stack@operation=\toks45
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmathfunctions.code.tex")
+("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex"
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmathfunctions.trigonometric.c
+ode.tex")
+("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmathfunctions.random.code.tex
+")
+("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmathfunctions.comparison.code
+.tex")
+("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmathfunctions.base.code.tex") ("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmathfunctions.round.code.tex") ("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex")
+("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmathfunctions.integerarithmet
+ics.code.tex")
+("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmathcalc.code.tex")
+("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmathfloat.code.tex"
+\c@pgfmathroundto@lastzeros=\count334
+))
+("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfint.code.tex")
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex"
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen193
+\pgf@picmaxx=\dimen194
+\pgf@picminy=\dimen195
+\pgf@picmaxy=\dimen196
+\pgf@pathminx=\dimen197
+\pgf@pathmaxx=\dimen198
+\pgf@pathminy=\dimen199
+\pgf@pathmaxy=\dimen256
+\pgf@xx=\dimen257
+\pgf@xy=\dimen258
+\pgf@yx=\dimen259
+\pgf@yy=\dimen260
+\pgf@zx=\dimen261
+\pgf@zy=\dimen262
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.
+tex"
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen263
+\pgf@path@lasty=\dimen264
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex"
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen265
+\pgf@shorten@start@additional=\dimen266
+) ("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex"
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box106
+\pgf@hbox=\box107
+\pgf@layerbox@main=\box108
+\pgf@picture@serial@count=\count335
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.t
+ex"
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen267
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcoretransformations.cod
+e.tex"
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen268
+\pgf@pt@y=\dimen269
+\pgf@pt@temp=\dimen270
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcorequick.code.tex"
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex"
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code
+.tex"
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex"
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen271
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex"
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen272
+\pgf@sys@shading@range@num=\count336
+\pgf@shadingcount=\count337
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex"
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex"
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box109
+) ("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex"
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcoretransparency.code.t
+ex"
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex"
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) ("C:/Program Files/MiKTeX/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex"
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+("C:/Program Files/MiKTeX/tex/generic/pgf/modules/pgfmoduleshapes.code.tex"
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box110
+)
+("C:/Program Files/MiKTeX/tex/generic/pgf/modules/pgfmoduleplot.code.tex"
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+("C:/Program Files/MiKTeX/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty"
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen273
+\pgf@nodesepend=\dimen274
+) ("C:/Program Files/MiKTeX/tex/latex/pgf/compatibility/pgfcomp-version-1-18.st
+y"
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+)) ("C:/Program Files/MiKTeX/tex/latex/pgf/utilities/pgffor.sty"
+("C:/Program Files/MiKTeX/tex/latex/pgf/utilities/pgfkeys.sty"
+("C:/Program Files/MiKTeX/tex/generic/pgf/utilities/pgfkeys.code.tex"))
+("C:/Program Files/MiKTeX/tex/latex/pgf/math/pgfmath.sty"
+("C:/Program Files/MiKTeX/tex/generic/pgf/math/pgfmath.code.tex"))
+("C:/Program Files/MiKTeX/tex/generic/pgf/utilities/pgffor.code.tex"
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen275
+\pgffor@skip=\dimen276
+\pgffor@stack=\toks46
+\pgffor@toks=\toks47
+))
+("C:/Program Files/MiKTeX/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex"
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+("C:/Program Files/MiKTeX/tex/generic/pgf/libraries/pgflibraryplothandlers.code
+.tex"
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count338
+\pgfplotmarksize=\dimen277
+)
+\tikz@lastx=\dimen278
+\tikz@lasty=\dimen279
+\tikz@lastxsaved=\dimen280
+\tikz@lastysaved=\dimen281
+\tikz@lastmovetox=\dimen282
+\tikz@lastmovetoy=\dimen283
+\tikzleveldistance=\dimen284
+\tikzsiblingdistance=\dimen285
+\tikz@figbox=\box111
+\tikz@figbox@bg=\box112
+\tikz@tempbox=\box113
+\tikz@tempbox@bg=\box114
+\tikztreelevel=\count339
+\tikznumberofchildren=\count340
+\tikznumberofcurrentchild=\count341
+\tikz@fig@count=\count342
+
+("C:/Program Files/MiKTeX/tex/generic/pgf/modules/pgfmodulematrix.code.tex"
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count343
+\pgfmatrixcurrentcolumn=\count344
+\pgf@matrix@numberofcolumns=\count345
+)
+\tikz@expandcount=\count346
+
+("C:/Program Files/MiKTeX/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibr
+arytopaths.code.tex"
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) ("C:/Program Files/MiKTeX/tex/latex/tools/calc.sty"
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count347
+\calc@Bcount=\count348
+\calc@Adimen=\dimen286
+\calc@Bdimen=\dimen287
+\calc@Askip=\skip76
+\calc@Bskip=\skip77
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count349
+\calc@Cskip=\skip78
+)
+("C:/Program Files/MiKTeX/tex/latex/titlesec/titlesec.sty"
+Package: titlesec 2025/01/04 v2.17 Sectioning titles
+\ttl@box=\box115
+\beforetitleunit=\skip79
+\aftertitleunit=\skip80
+\ttl@plus=\dimen288
+\ttl@minus=\dimen289
+\ttl@toksa=\toks48
+\titlewidth=\dimen290
+\titlewidthlast=\dimen291
+\titlewidthfirst=\dimen292
+)
+("C:/Program Files/MiKTeX/tex/latex/setspace/setspace.sty"
+Package: setspace 2022/12/04 v6.7b set line spacing
+)
+\c@ttlp@side=\count350
+\ttlp@side=\count351
+
+("C:/Program Files/MiKTeX/tex/latex/epstopdf-pkg/epstopdf.sty"
+Package: epstopdf 2020-01-24 v2.11 Conversion with epstopdf on the fly (HO)
+
+("C:/Program Files/MiKTeX/tex/latex/grfext/grfext.sty"
+Package: grfext 2019/12/03 v1.3 Manage graphics extensions (HO)
+)
+("C:/Program Files/MiKTeX/tex/latex/epstopdf-pkg/epstopdf-base.sty"
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+Package grfext Info: Graphics extension search list:
+(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPE
+G,.JBIG2,.JB2,.eps]
+(grfext)             \AppendGraphicsExtensions on input line 504.
+
+("C:/Program Files/MiKTeX/tex/latex/00miktex/epstopdf-sys.cfg"
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+)))
+("C:/Program Files/MiKTeX/tex/latex/tools/indentfirst.sty"
+Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
+)
+("C:/Program Files/MiKTeX/tex/latex/tools/verbatim.sty"
+Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks49
+\verbatim@line=\toks50
+\verbatim@in@stream=\read4
+)
+("C:/Program Files/MiKTeX/tex/latex/base/latexsym.sty"
+Package: latexsym 1998/08/17 v2.2e Standard LaTeX package (lasy symbols)
+\symlasy=\mathgroup6
+LaTeX Font Info:    Overwriting symbol font `lasy' in version `bold'
+(Font)                  U/lasy/m/n --> U/lasy/b/n on input line 52.
+)
+("C:/Program Files/MiKTeX/tex/latex/hyphenat/hyphenat.sty"
+Package: hyphenat 2009/09/02 v2.3c hyphenation utilities
+\langwohyphens=\language80
+LaTeX Info: Redefining \_ on input line 43.
+)
+\c@definition=\count352
+\c@proposition=\count353
+\c@theorem=\count354
+\c@corollary=\count355
+\c@lemma=\count356
+\c@example=\count357
+\c@remark=\count358
+\c@notation=\count359
+\c@law=\count360
+
+("C:/Program Files/MiKTeX/tex/latex/caption/caption.sty"
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+("C:/Program Files/MiKTeX/tex/latex/caption/caption3.sty"
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen293
+\captionmargin=\dimen294
+\caption@leftmargin=\dimen295
+\caption@rightmargin=\dimen296
+\caption@width=\dimen297
+\caption@indent=\dimen298
+\caption@parindent=\dimen299
+\caption@hangindent=\dimen300
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count361
+\c@continuedfloat=\count362
+Package caption Info: hyperref package is loaded.
+)
+("C:/Program Files/MiKTeX/tex/latex/lettrine/lettrine.sty"
+File: lettrine.sty 2025-12-06 v2.83 (Daniel Flipo)
+\c@DefaultLines=\count363
+\c@DefaultDepth=\count364
+\DefaultFindent=\dimen301
+\DefaultNindent=\dimen302
+\DefaultSlope=\dimen303
+\DiscardVskip=\dimen304
+\L@lbox=\box116
+\c@L@lines=\count365
+\c@L@depth=\count366
+\L@Pindent=\dimen305
+\L@Findent=\dimen306
+\L@Nindent=\dimen307
+\L@lraise=\dimen308
+\L@first=\dimen309
+\L@next=\dimen310
+\L@slope=\dimen311
+\L@height=\dimen312
+\L@novskip=\dimen313
+\L@target@ht=\dimen314
+\L@target@dp=\dimen315
+\L@target@tht=\dimen316
+\LettrineWidth=\dimen317
+\LettrineHeight=\dimen318
+\LettrineDepth=\dimen319
+\L@finalht=\dimen320
+\L@finaldp=\dimen321
+
+Loading lettrine.cfg
+("C:/Program Files/MiKTeX/tex/latex/lettrine/lettrine.cfg")
+\Lettrine@tweaks=\toks51
+\Llist@everypar=\toks52
+))
+(./preamble/packages.tex
+("C:/Program Files/MiKTeX/tex/latex/fontspec/fontspec.sty"
+("C:/Program Files/MiKTeX/tex/latex/l3packages/xparse/xparse.sty"
+("C:/Program Files/MiKTeX/tex/latex/l3kernel/expl3.sty"
+Package: expl3 2025-12-29 L3 programming layer (loader) 
+
+("C:/Program Files/MiKTeX/tex/latex/l3backend/l3backend-luatex.def"
+File: l3backend-luatex.def 2025-10-09 L3 backend support: PDF output (LuaTeX)
+\l__color_backend_stack_int=\count367
+Inserting `l3color' in `luaotfload.parse_color'.))
+Package: xparse 2025-10-09 L3 Experimental document command parser
+)
+Package: fontspec 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaTeX
+Lua module: fontspec 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaTeX
+("C:/Program Files/MiKTeX/tex/latex/fontspec/fontspec-luatex.sty"
+Package: fontspec-luatex 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaT
+eX
+\l__fontspec_script_int=\count368
+\l__fontspec_language_int=\count369
+\l__fontspec_strnum_int=\count370
+\l__fontspec_tmp_int=\count371
+\l__fontspec_tmpa_int=\count372
+\l__fontspec_tmpb_int=\count373
+\l__fontspec_tmpc_int=\count374
+\l__fontspec_em_int=\count375
+\l__fontspec_emdef_int=\count376
+\l__fontspec_strong_int=\count377
+\l__fontspec_strongdef_int=\count378
+\l__fontspec_tmpa_dim=\dimen322
+\l__fontspec_tmpb_dim=\dimen323
+\l__fontspec_tmpc_dim=\dimen324
+
+("C:/Program Files/MiKTeX/tex/latex/base/fontenc.sty"
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+)
+("C:/Program Files/MiKTeX/tex/latex/fontspec/fontspec.cfg")))
+("C:/Program Files/MiKTeX/tex/latex/polyglossia/polyglossia.sty"
+Package: polyglossia 2025/12/01 v2.9 Modern multilingual typesetting with XeLaT
+eX and LuaLaTeX
+Lua module: polyglossia 2013/05/11 v1.3 Polyglossia
+
+Package polyglossia Warning: You have loaded both babel and polyglossia.
+(polyglossia)                The two packages are mutually exclusive!
+
+\l_xpg_alias_keyvals_int=\count379
+("C:/Program Files/MiKTeX/tex/latex/polyglossia/gloss-latex.ldf"
+File: gloss-latex.ldf polyglossia: module for default language
+)
+
+Package polyglossia Info: Setting LuaTeX font renderer to Harfbuzz
+
+)
+("C:/Program Files/MiKTeX/tex/latex/polyglossia/gloss-french.ldf"
+File: gloss-french.ldf polyglossia: module for French
+Lua-only attribute polyglossia_punct = 5
+Inserting `polyglossia-punct.process' in `pre_shaping_filter'.)
+
+Package polyglossia Info: Default language is french
+
+luaotfload | cache : Lookup cache loaded from C:/Users/pctur/AppData/Local/MiKTe
+X/luatex-cache/generic/names/luaotfload-lookup-cache.luc.
+
+Package fontspec Info: 
+(fontspec)             Font family 'LatinModernRoman(0)' created for font
+(fontspec)             'Latin Modern Roman' with options
+(fontspec)             [Renderer=Harfbuzz,Ligatures=TeX].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.: <->"name:Latin Modern
+(fontspec)             Roman:mode=harf;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.: <->"name:Latin Modern
+(fontspec)             Roman/B:mode=harf;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.: <->"name:Latin
+(fontspec)             Modern
+(fontspec)             Roman/I:mode=harf;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"name:Latin
+(fontspec)             Modern
+(fontspec)             Roman/BI:mode=harf;script=latn;language=dflt;+tlig;"
+
+
+("C:/Program Files/MiKTeX/tex/latex/amsmath/amscd.sty"
+Package: amscd 2017/04/14 v2.1 AMS Commutative Diagrams
+\athelp@=\toks53
+\minaw@=\dimen325
+\bigaw@=\dimen326
+\minCDarrowwidth=\dimen327
+)
+("C:/Program Files/MiKTeX/tex/latex/float/float.sty"
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count380
+\float@exts=\toks54
+\float@box=\box117
+\@float@everytoks=\toks55
+\@floatcapt=\box118
+)
+("C:/Program Files/MiKTeX/tex/latex/caption/subcaption.sty"
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count381
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count382
+Package caption Info: New subtype `subillustration' on input line 238.
+\c@subillustration=\count383
+)
+("C:/Program Files/MiKTeX/tex/latex/tools/longtable.sty"
+Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
+\LTleft=\skip81
+\LTright=\skip82
+\LTpre=\skip83
+\LTpost=\skip84
+\LTchunksize=\count384
+\LTcapwidth=\dimen328
+\LT@head=\box119
+\LT@firsthead=\box120
+\LT@foot=\box121
+\LT@lastfoot=\box122
+\LT@gbox=\box123
+\LT@cols=\count385
+\LT@rows=\count386
+\c@LT@tables=\count387
+\c@LT@chunks=\count388
+\LT@p@ftn=\toks56
+)
+("C:/Program Files/MiKTeX/tex/latex/tools/tabularx.sty"
+Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
+\TX@col@width=\dimen329
+\TX@old@table=\dimen330
+\TX@old@col=\dimen331
+\TX@target=\dimen332
+\TX@delta=\dimen333
+\TX@cols=\count389
+\TX@ftn=\toks57
+)
+("C:/Program Files/MiKTeX/tex/latex/multirow/multirow.sty"
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip85
+\multirow@cntb=\count390
+\multirow@dima=\skip86
+\bigstrutjot=\dimen334
+)
+("C:/Program Files/MiKTeX/tex/latex/listings/listings.sty"
+\lst@mode=\count391
+\lst@gtempboxa=\box124
+\lst@token=\toks58
+\lst@length=\count392
+\lst@currlwidth=\dimen335
+\lst@column=\count393
+\lst@pos=\count394
+\lst@lostspace=\dimen336
+\lst@width=\dimen337
+\lst@newlines=\count395
+\lst@lineno=\count396
+\lst@maxwidth=\dimen338
+
+("C:/Program Files/MiKTeX/tex/latex/listings/lstpatch.sty"
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+("C:/Program Files/MiKTeX/tex/latex/listings/lstmisc.sty"
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count397
+\lst@skipnumbers=\count398
+\lst@framebox=\box125
+)
+("C:/Program Files/MiKTeX/tex/latex/listings/listings.cfg"
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+("C:/Program Files/MiKTeX/tex/latex/enumitem/enumitem.sty"
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip87
+\enit@outerparindent=\dimen339
+\enit@toks=\toks59
+\enit@inbox=\box126
+\enit@count@id=\count399
+\enitdp@description=\count400
+)
+("C:/Program Files/MiKTeX/tex/latex/cancel/cancel.sty"
+Package: cancel 2013/04/12 v2.2 Cancel math terms
+)
+("C:/Program Files/MiKTeX/tex/latex/bbm/bbm.sty"
+Package: bbm 1999/03/15 V 1.2 provides fonts for set symbols - TH
+LaTeX Font Info:    Overwriting math alphabet `\mathbbm' in version `bold'
+(Font)                  U/bbm/m/n --> U/bbm/bx/n on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathbbmss' in version `bold'
+(Font)                  U/bbmss/m/n --> U/bbmss/bx/n on input line 35.
+)
+("C:/Program Files/MiKTeX/tex/latex/doublestroke/dsfont.sty"
+Package: dsfont 1995/08/01 v0.1 Double stroke roman fonts
+)
+("C:/Program Files/MiKTeX/tex/latex/subfiles/subfiles.sty"
+Package: subfiles 2020/11/14 v2.2 Multi-file projects (package)
+
+("C:/Program Files/MiKTeX/tex/latex/import/import.sty"
+Package: import 2020/04/01  v 6.2
+))
+("C:/Program Files/MiKTeX/tex/latex/cite/cite.sty"
+LaTeX Info: Redefining \cite on input line 302.
+LaTeX Info: Redefining \nocite on input line 332.
+Package: cite 2015/02/27  v 5.5
+))
+("C:/Program Files/MiKTeX/tex/lualatex/plantuml/plantuml.sty"
+Package: plantuml 2025/05/13 v0.6.0 Embed PlantUML diagrams in latex documents.
+
+
+("C:/Program Files/MiKTeX/tex/latex/fancyvrb/fancyvrb.sty"
+Package: fancyvrb 2025/07/28 4.6 verbatim text (tvz,hv)
+\FV@CodeLineNo=\count401
+\FV@InFile=\read5
+\FV@TabBox=\box127
+\c@FancyVerbLine=\count402
+\FV@StepNumber=\count403
+\FV@OutFile=\write6
+)
+("C:/Program Files/MiKTeX/tex/latex/l3packages/l3keys2e/l3keys2e.sty"
+Package: l3keys2e 2025-10-09 LaTeX2e option processing using LaTeX3 keys
+)
+("C:/Program Files/MiKTeX/tex/latex/adjustbox/adjustbox.sty"
+Package: adjustbox 2025/02/26 v1.3c Adjusting TeX boxes (trim, clip, ...)
+
+("C:/Program Files/MiKTeX/tex/latex/adjustbox/adjcalc.sty"
+Package: adjcalc 2012/05/16 v1.1 Provides advanced setlength with multiple back
+-ends (calc, etex, pgfmath)
+)
+("C:/Program Files/MiKTeX/tex/latex/adjustbox/trimclip.sty"
+Package: trimclip 2025/02/21 v1.2a Trim and clip general TeX material
+
+("C:/Program Files/MiKTeX/tex/latex/collectbox/collectbox.sty"
+Package: collectbox 2022/10/17 v0.4c Collect macro arguments as boxes
+\collectedbox=\box128
+)
+\tc@llx=\dimen340
+\tc@lly=\dimen341
+\tc@urx=\dimen342
+\tc@ury=\dimen343
+Package trimclip Info: Using driver 'tc-luatex.def'.
+
+("C:/Program Files/MiKTeX/tex/latex/adjustbox/tc-luatex.def"
+File: tc-luatex.def 2025/02/26 v1.1 Clipping driver for luatex
+
+("C:/Program Files/MiKTeX/tex/latex/adjustbox/tc-pdftex.def"
+File: tc-pdftex.def 2025/02/26 v2.3 Clipping driver for pdftex
+)))
+\adjbox@Width=\dimen344
+\adjbox@Height=\dimen345
+\adjbox@Depth=\dimen346
+\adjbox@Totalheight=\dimen347
+\adjbox@pwidth=\dimen348
+\adjbox@pheight=\dimen349
+\adjbox@pdepth=\dimen350
+\adjbox@ptotalheight=\dimen351
+
+("C:/Program Files/MiKTeX/tex/latex/ifoddpage/ifoddpage.sty"
+Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
+\c@checkoddpage=\count404
+))
+\c@PlantUmlFigureNumberSVG=\count405
+\c@PlantUmlFigureNumber=\count406
+
+("C:/Program Files/MiKTeX/tex/lualatex/luacode/luacode.sty"
+Package: luacode 2012/01/23 v1.2a lua-in-tex helpers (mpg)
+
+("C:/Program Files/MiKTeX/tex/luatex/luatexbase/luatexbase.sty"
+Package: luatexbase 2015/10/04 v1.3 luatexbase interface to LuaTeX 
+
+("C:/Program Files/MiKTeX/tex/luatex/ctablestack/ctablestack.sty"
+Package: ctablestack 2015/10/01 v1.0 Catcode table stable support
+\@catcodetablestackcnt=\count407
+)
+\CatcodeTableOther=\catcodetable16
+\CatcodeTableExpl=\catcodetable17
+)
+\luacode@lines=\toks60
+\luacode@table@soft=\catcodetable18
+)
+Restricted shell escape. PlantUML cannot be called. Start pdflatex/lualatex wit
+h -shell-escape.) (./preamble/layout.tex) (./preamble/commands.tex)
+Package hyperref Info: Option `colorlinks' set `true' on input line 84.
+Package hyperref Info: Option `unicode' set `true' on input line 84.
+
+("C:/Program Files/MiKTeX/tex/generic/stringenc/se-ascii-print.def"
+File: se-ascii-print.def 2019/11/29 v1.12 stringenc: Printable ASCII characters
+
+)
+("C:/Program Files/MiKTeX/tex/latex/hypcap/hypcap.sty"
+Package: hypcap 2024-07-26 v1.13 Adjusting the anchors of captions (HO)
+
+("C:/Program Files/MiKTeX/tex/latex/letltxmacro/letltxmacro.sty"
+Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
+))
+
+LaTeX Warning: Unused global option(s):
+    [openany].
+
+No file main.aux.
+
+\openout1 = main.aux
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+("C:/Program Files/MiKTeX/tex/context/base/mkii/supp-pdf.mkii"
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count408
+\scratchdimen=\dimen352
+\scratchbox=\box129
+\nofMPsegments=\count409
+\nofMParguments=\count410
+\everyMPshowfont=\toks61
+\MPscratchCnt=\count411
+\MPscratchDim=\dimen353
+\MPnumerator=\count412
+\makeMPintoPDFobject=\count413
+\everyMPtoPDFconversion=\toks62
+)
+Package newfloat Info: `float' package detected.
+Package hyperref Info: Link coloring ON on input line 84.
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
+Package caption Info: hypcap package is loaded.
+Package caption Info: listings package is loaded.
+Package caption Info: longtable package is loaded.
+ ("C:/Program Files/MiKTeX/tex/latex/caption/ltcaption.sty"
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)
+Package caption Info: End \AtBeginDocument code.
+
+Package fontspec Info: 
+(fontspec)             Adjusting the maths setup (use [no-math] to avoid
+(fontspec)             this).
+
+\symlegacymaths=\mathgroup7
+LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 84.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 84.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 84.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 84.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 84.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 84.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 84.
+LaTeX Font Info:    Redeclaring math accent \check on input line 84.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 84.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 84.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 84.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 84.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 84.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 84.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 84.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 84.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 84.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 84.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 84.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 84.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 84.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 84.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 84.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 84.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `normal' on input line 84.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> TU/LatinModernRoman(0)/m/n on input lin
+e 84.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `bold' on input line 84.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> TU/LatinModernRoman(0)/m/n on input li
+ne 84.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  TU/LatinModernRoman(0)/m/n --> TU/LatinModernRoman(0)/m
+/n on input line 84.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> TU/LatinModernRoman(0)/m/it on input l
+ine 84.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> TU/LatinModernRoman(0)/b/n on input li
+ne 84.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 84.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 84.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  TU/LatinModernRoman(0)/m/n --> TU/LatinModernRoman(0)/b
+/n on input line 84.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> TU/LatinModernRoman(0)/b/it on input 
+line 84.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 84.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 84.
+\c@lstlisting=\count414
+<figures/images/LOGO.png, id=6, 401.5pt x 152.57pt>
+File: figures/images/LOGO.png Graphic file (type png)
+<use figures/images/LOGO.png>
+Package luatex.def Info: figures/images/LOGO.png  used on input line 90.
+(luatex.def)             Requested size: 71.13188pt x 27.0284pt.
+
+
+LaTeX Font Warning: Font shape `TU/LatinModernRoman(0)/m/sc' undefined
+(Font)              using `TU/LatinModernRoman(0)/m/n' instead on input line 90
+.
+
+<figures/images/PIEN.png, id=7, 237.88875pt x 106.3975pt>
+File: figures/images/PIEN.png Graphic file (type png)
+<use figures/images/PIEN.png>
+Package luatex.def Info: figures/images/PIEN.png  used on input line 90.
+(luatex.def)             Requested size: 85.35826pt x 38.17642pt.
+
+! LaTeX Error: There's no line here to end.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.90 
+     
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+[1
+
+
+{C:/Users/pctur/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}<./figures/imag
+es/LOGO.png><./figures/images/PIEN.png>] [2
+
+]
+File: figures/images/LOGO.png Graphic file (type png)
+<use figures/images/LOGO.png>
+Package luatex.def Info: figures/images/LOGO.png  used on input line 90.
+(luatex.def)             Requested size: 56.9055pt x 21.62271pt.
+
+Overfull \hbox (28.45274pt too wide) in paragraph at lines 90--90
+[][] 
+ []
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 90.
+
+("C:/Program Files/MiKTeX/tex/latex/amsfonts/umsa.fd"
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 90.
+
+
+("C:/Program Files/MiKTeX/tex/latex/amsfonts/umsb.fd"
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for U+lasy on input line 90
+.
+
+("C:/Program Files/MiKTeX/tex/latex/base/ulasy.fd"
+File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
+) [3]
+\openout2 = frontmatter/preface.aux
+
+(./frontmatter/preface.tex
+Overfull \hbox (2.61295pt too wide) in paragraph at lines 5--6
+[]\TU/LatinModernRoman(0)/m/n/10.95 Ce document présente notre démarche, depui
+s l’analyse des besoins jusqu’à la réalisation technique,
+ []
+
+)
+warning  (pdf backend): ignoring duplicate destination with the name 'page.1'
+[1
+
+
+]
+\openout2 = frontmatter/abstract.aux
+ (./frontmatter/abstract.tex
+warning  (pdf backend): ignoring duplicate destination with the name 'page.2'
+[2
+
+
+
+
+]
+Overfull \hbox (8.25215pt too wide) in paragraph at lines 2--4
+\TU/LatinModernRoman(0)/m/n/10.95 définitivement fermés, plusieurs articles pu
+bliés par \TU/LatinModernRoman(0)/m/it/10.95 Nam-Haïti \TU/LatinModernRoman(0
+)/m/n/10.95 et \TU/LatinModernRoman(0)/m/it/10.95 Ayibopost \TU/LatinModernRoma
+n(0)/m/n/10.95 font état d’interruptions
+ []
+
+
+Overfull \hbox (11.31941pt too wide) in paragraph at lines 5--6
+[]\TU/LatinModernRoman(0)/m/n/10.95 Ainsi, ces dernières années, le système 
+éducatif haïtien s’est trouvé fortement fragilisé par l’insécurité.
+ []
+
+
+warning  (pdf backend): ignoring duplicate destination with the name 'page.3'
+[3])
+\openout2 = frontmatter/remerciements.aux
+ (./frontmatter/remerciements.tex [4
+
+
+
+
+]) [5] [6
+
+
+
+]
+No file main.toc.
+\tf@toc=\write7
+
+\openout7 = main.toc
+[7] [8
+
+]
+No file main.lof.
+\tf@lof=\write8
+
+\openout8 = main.lof
+[9] [10
+
+]
+No file main.lot.
+\tf@lot=\write9
+
+\openout9 = main.lot
+! Undefined control sequence.
+l.104 \endfrontmatter
+                     
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+[11] [12
+
+]
+Chapitre 1.
+(./chapters/presentation/introduction.tex
+Package lettrine.sty Info: Targeted height = 21.03941pt
+(lettrine.sty)             (for loversize=0, accent excluded),
+(lettrine.sty)             Lettrine height = 21.13179pt (\color {blue!55!green!
+70!black}\scalebox {1.0}{\textbf {D}});
+(lettrine.sty)             reported on input line 4.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [13]
+Overfull \hbox (4.39783pt too wide) in paragraph at lines 31--32
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Le projet doit également prendre en consid
+ération les difficultés rencontrées en Haïti, notamment
+ []
+
+) [14]
+Chapitre 2.
+(./chapters/presentation/presentation_enseignement.tex
+Package lettrine.sty Info: Targeted height = 21.03941pt
+(lettrine.sty)             (for loversize=0, accent excluded),
+(lettrine.sty)             Lettrine height = 21.13179pt (\color {blue!55!green!
+70!black}\scalebox {1.0}{\textbf {L}});
+(lettrine.sty)             reported on input line 4.
+ [15
+
+]
+Overfull \hbox (6.64256pt too wide) in paragraph at lines 32--33
+[]\TU/LatinModernRoman(0)/m/sc/10.95 La pédagogie nouvelle place l’apprenant au centre du processus 
+éducatif, en valorisant des approches
+ []
+
+[16]
+Overfull \hbox (10.59181pt too wide) in paragraph at lines 50--51
+\TU/LatinModernRoman(0)/m/sc/10.95 des exercices pratiques. De plus, les outils num
+ériques facilitent la personnalisation de l’apprentissage
+ []
+
+
+Overfull \hbox (0.84886pt too wide) in paragraph at lines 50--51
+\TU/LatinModernRoman(0)/m/sc/10.95 autres espaces d’échange en ligne encourag
+ent également le travail collaboratif et la co-construction
+ []
+
+) [17] [18
+
+]
+Chapitre 3.
+(./chapters/presentation/stateofart.tex
+Package lettrine.sty Info: Targeted height = 21.03941pt
+(lettrine.sty)             (for loversize=0, accent excluded),
+(lettrine.sty)             Lettrine height = 21.56305pt (\color {blue!55!green!
+70!black}\scalebox {1.0}{\textbf {A}});
+(lettrine.sty)             reported on input line 4.
+
+Overfull \hbox (20.09523pt too wide) in paragraph at lines 7--8
+\TU/LatinModernRoman(0)/m/sc/10.95 processus d’enseignement. Il se caractéris
+e principalement par la séparation physique entre l’enseignant
+ []
+
+
+Overfull \hbox (0.19176pt too wide) in paragraph at lines 7--8
+\TU/LatinModernRoman(0)/m/sc/10.95 utilisées dans l’enseignement forment ce 
+que l’on appelle les TICE, les technologies de l’information
+ []
+
+[19]
+Overfull \hbox (1.23206pt too wide) in paragraph at lines 16--17
+\TU/LatinModernRoman(0)/m/sc/10.95 Internet permettant d’accéder aux supports
+ ou plateformes sur lesquels se trouvent les contenus. 
+ []
+
+
+Overfull \hbox (31.77158pt too wide) in paragraph at lines 20--21
+[]\TU/LatinModernRoman(0)/b/n/10.95 Approche technologique : \TU/LatinModernRom
+an(0)/m/sc/10.95 Le système d’enseignement en ligne repose sur les progrès 
+technologiques
+ []
+
+
+Overfull \hbox (8.74498pt too wide) in paragraph at lines 34--35
+\TU/LatinModernRoman(0)/m/sc/10.95 plus, les universitaires et les responsables de l
+’éducation se sont montrés réfractaires à l’enseignement
+ []
+
+[20]
+Overfull \hbox (6.00258pt too wide) in paragraph at lines 43--44
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’écosystème de l’apprentissage num
+érique est vaste. Les solutions d’enseignement en ligne couvrent
+ []
+
+
+Overfull \hbox (1.7489pt too wide) in paragraph at lines 61--63
+[]\TU/LatinModernRoman(0)/b/n/10.95 PLE (Personal Learning Environment) – Envi
+ronnement personnel d’apprentissage 
+ []
+
+[21]) [22]
+Chapitre 4.
+(./chapters/presentation/consideration_technologique.tex
+Package lettrine.sty Info: Targeted height = 21.03941pt
+(lettrine.sty)             (for loversize=0, accent excluded),
+(lettrine.sty)             Lettrine height = 21.13179pt (\color {blue!55!green!
+70!black}\scalebox {1.0}{\textbf {L}});
+(lettrine.sty)             reported on input line 4.
+
+Overfull \hbox (15.19138pt too wide) in paragraph at lines 4--6
+\TU/LatinModernRoman(0)/m/sc/10.95 Dans cette section, nous allons nous intéres
+ser à ces dernières et voir comment elles interviennent
+ []
+
+[23
+
+] [24] [25]
+Overfull \hbox (3.10689pt too wide) in paragraph at lines 109--112
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’\TU/LatinModernRoman(0)/m/it/10.95 Hype
+rtext Transfer Protocol \TU/LatinModernRoman(0)/m/sc/10.95 (HTTP) est un protoco
+le de communication client-serveur développé
+ []
+
+
+Overfull \hbox (44.0483pt too wide) in paragraph at lines 129--130
+[]\TU/LatinModernRoman(0)/b/n/10.95 Compatibilité multiplateforme \TU/LatinMod
+ernRoman(0)/m/sc/10.95 : L’application web fonctionne sur différents système
+s d’exploitation; 
+ []
+
+[26]
+Overfull \hbox (12.99359pt too wide) in paragraph at lines 141--143
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Une base de données est un système organi
+sé permettant de stocker, gérer et accéder aux informations
+ []
+
+[27]
+Overfull \hbox (0.4746pt too wide) in paragraph at lines 211--212
+[]\TU/LatinModernRoman(0)/b/n/10.95 Accessibilité \TU/LatinModernRoman(0)/m/sc
+/10.95 : Les services sont accessibles depuis n’importe quel appareil connect
+é à Internet; 
+ []
+
+[28]
+Overfull \hbox (24.42413pt too wide) in paragraph at lines 220--221
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Ce conteneur peut s’exécuter sur n’imp
+orte quelle infrastructure informatique et offre un environnement
+ []
+
+
+Overfull \hbox (4.88937pt too wide) in paragraph at lines 222--223
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisation de la conteneurisation appo
+rte des améliorations significatives en termes de portabilité,
+ []
+
+) [29] [30
+
+]
+Chapitre 5.
+(./chapters/presentation/presentation_gle.tex
+Package lettrine.sty Info: Targeted height = 21.03941pt
+(lettrine.sty)             (for loversize=0, accent excluded),
+(lettrine.sty)             Lettrine height = 21.13179pt (\color {blue!55!green!
+70!black}\scalebox {1.0}{\textbf {L}});
+(lettrine.sty)             reported on input line 4.
+
+Overfull \hbox (33.41817pt too wide) in paragraph at lines 4--5
+\TU/LatinModernRoman(0)/m/sc/10.95 à divers besoins de l’éducation en ligne.
+ C’est un écosystème pédagogique qui facilite l’apprentissage,
+ []
+
+) [31] [32
+
+]
+Chapitre 6.
+(./chapters/presentation/methodologie_gle.tex
+Package lettrine.sty Info: Targeted height = 21.03941pt
+(lettrine.sty)             (for loversize=0, accent excluded),
+(lettrine.sty)             Lettrine height = 21.56305pt (\color {blue!55!green!
+70!black}\scalebox {1.0}{\textbf {A}});
+(lettrine.sty)             reported on input line 4.
+
+Overfull \hbox (7.27272pt too wide) in paragraph at lines 8--9
+[]\TU/LatinModernRoman(0)/b/n/10.95 Les méthodologies prédictives (en cascade)
+ \TU/LatinModernRoman(0)/m/sc/10.95 : Approche linéaire privilégiant la planif
+ication. 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [33]
+<figures/images/methodologie.png, id=208, 719.68875pt x 368.87813pt>
+File: figures/images/methodologie.png Graphic file (type png)
+<use figures/images/methodologie.png>
+Package luatex.def Info: figures/images/methodologie.png  used on input line 40
+.
+(luatex.def)             Requested size: 368.74904pt x 189.00903pt.
+)
+[34<./figures/images/methodologie.png>]
+Chapitre 7.
+(./chapters/presentation/cahierdecharge.tex
+Package lettrine.sty Info: Targeted height = 21.03941pt
+(lettrine.sty)             (for loversize=0, accent excluded),
+(lettrine.sty)             Lettrine height = 21.50143pt (\color {blue!55!green!
+70!black}\scalebox {1.0}{\textbf {C}});
+(lettrine.sty)             reported on input line 4.
+
+Overfull \hbox (6.52449pt too wide) in paragraph at lines 4--5
+\TU/LatinModernRoman(0)/m/sc/10.95 développement. Ces exigences sont classées en deux cat
+égories distinctes : les \TU/LatinModernRoman(0)/b/n/10.95 besoins fonctionnels
+
+ []
+
+
+Overfull \hbox (14.71878pt too wide) in paragraph at lines 20--21
+[]\TU/LatinModernRoman(0)/b/n/10.95 Mode Hors-ligne \TU/LatinModernRoman(0)/m/s
+c/10.95 : Les étudiants doivent pouvoir télécharger les ressources pour une 
+consultation
+ []
+
+[35
+
+]
+Overfull \hbox (2.62994pt too wide) in paragraph at lines 26--27
+[]\TU/LatinModernRoman(0)/b/n/10.95 Messagerie privée \TU/LatinModernRoman(0)/
+m/sc/10.95 : Système de communication directe entre les enseignants et les appr
+enants. 
+ []
+
+
+Overfull \hbox (3.95734pt too wide) in paragraph at lines 35--36
+[]\TU/LatinModernRoman(0)/b/n/10.95 Analyse et Statistiques \TU/LatinModernRoma
+n(0)/m/sc/10.95 : Génération de tableaux de bord (KPI) pour le suivi de la pro
+gression
+ []
+
+
+Overfull \hbox (12.22829pt too wide) in paragraph at lines 45--46
+[]\TU/LatinModernRoman(0)/b/n/10.95 Sécurité \TU/LatinModernRoman(0)/m/sc/10.
+95 : Garantir la confidentialité des données (RGPD) et la robustesse face aux cyberattaques
+ []
+
+
+Overfull \hbox (4.45126pt too wide) in paragraph at lines 46--47
+[]\TU/LatinModernRoman(0)/b/n/10.95 Interopérabilité et Adaptabilité \TU/Lat
+inModernRoman(0)/m/sc/10.95 : Conception \TU/LatinModernRoman(0)/m/it/10.95 Resp
+onsive \TU/LatinModernRoman(0)/m/sc/10.95 assurant une expérience homogène
+ []
+
+) [36]
+Chapitre 8.
+(./chapters/presentation/description_detaille.tex
+Package lettrine.sty Info: Targeted height = 21.03941pt
+(lettrine.sty)             (for loversize=0, accent excluded),
+(lettrine.sty)             Lettrine height = 21.56305pt (\color {blue!55!green!
+70!black}\scalebox {1.0}{\textbf {A}});
+(lettrine.sty)             reported on input line 4.
+
+Overfull \hbox (1.94847pt too wide) in paragraph at lines 10--11
+[]\TU/LatinModernRoman(0)/b/n/10.95 Conformité OWASP \TU/LatinModernRoman(0)/m
+/sc/10.95 : Le projet suit les recommandations de l’\TU/LatinModernRoman(0)/b
+/n/10.95 OWASP ASVS \TU/LatinModernRoman(0)/m/sc/10.95 (Application
+ []
+
+[37
+
+]
+Overfull \hbox (12.80113pt too wide) in paragraph at lines 34--35
+[]\TU/LatinModernRoman(0)/b/n/10.95 MFA Adaptatif \TU/LatinModernRoman(0)/m/sc/
+10.95 : déclenchement d’une authentification multi-facteurs en cas de comport
+ement
+ []
+
+
+Underfull \vbox (badness 1092) has occurred while \output is active []
+
+ [38]
+Overfull \hbox (5.19653pt too wide) in paragraph at lines 92--93
+[]\TU/LatinModernRoman(0)/b/n/10.95 Red \TU/LatinModernRoman(0)/m/sc/10.95 : 
+Écriture d’un test unitaire décrivant le comportement attendu; le test écho
+ue initialement. 
+ []
+
+[39]) [40] [41
+
+] [42]
+Chapitre 9.
+(./chapters/conception/cas_utilisation.tex
+Package lettrine.sty Info: Targeted height = 21.03941pt
+(lettrine.sty)             (for loversize=0, accent excluded),
+(lettrine.sty)             Lettrine height = 21.13179pt (\color {blue!55!green!
+70!black}\scalebox {1.0}{\textbf {P}});
+(lettrine.sty)             reported on input line 4.
+<figures/images/cas1.png, id=282, 393.47pt x 467.7475pt>
+File: figures/images/cas1.png Graphic file (type png)
+<use figures/images/cas1.png>
+Package luatex.def Info: figures/images/cas1.png  used on input line 29.
+(luatex.def)             Requested size: 230.46727pt x 273.97018pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [43
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 43--44
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisateur accède à l’écran propo
+sant les actions de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 50--51
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisateur accède à l’écran propo
+sant les actions de
+ []
+
+
+Overfull \hbox (2.15182pt too wide) in alignment at lines 34--67
+ [][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [44<./figures/ima
+ges/cas1.png>]
+Overfull \hbox (2.15182pt too wide) in alignment at lines 69--102
+ [][] 
+ []
+
+
+Underfull \hbox (badness 1688) in paragraph at lines 115--116
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisateur choisit le compte à désac
+tiver puis clique sur
+ []
+
+
+Overfull \hbox (2.15182pt too wide) in alignment at lines 104--129
+ [][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [45]
+Overfull \hbox (2.15182pt too wide) in alignment at lines 131--148
+ [][] 
+ []
+
+<figures/images/cas2.png, id=304, 485.815pt x 512.91624pt>
+File: figures/images/cas2.png Graphic file (type png)
+<use figures/images/cas2.png>
+Package luatex.def Info: figures/images/cas2.png  used on input line 154.
+(luatex.def)             Requested size: 230.46727pt x 243.31686pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [46]
+Underfull \hbox (badness 10000) in paragraph at lines 169--170
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisateur accède à l’écran propo
+sant les actions de
+ []
+
+
+Underfull \hbox (badness 2096) in paragraph at lines 176--177
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisateur remplit le formulaire sans remplir les champs
+ []
+
+
+Overfull \hbox (2.15182pt too wide) in alignment at lines 159--184
+ [][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 200--201
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisateur accède à l’écran propo
+sant les actions de
+ []
+
+
+Overfull \hbox (2.15182pt too wide) in alignment at lines 186--212
+ [][] 
+ []
+
+[47<./figures/images/cas2.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 224--225
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisateur accède à l’écran propo
+sant les actions de
+ []
+
+
+Underfull \hbox (badness 2096) in paragraph at lines 231--232
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisateur remplit le formulaire sans remplir les champs
+ []
+
+
+Overfull \hbox (2.15182pt too wide) in alignment at lines 214--239
+ [][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [48]
+Underfull \hbox (badness 10000) in paragraph at lines 251--252
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisateur accède à l’écran propo
+sant les actions de
+ []
+
+
+Underfull \hbox (badness 1215) in paragraph at lines 260--261
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisateur choisit le fichier CSV cont
+enant les données à
+ []
+
+
+Underfull \hbox (badness 2096) in paragraph at lines 266--267
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisateur remplit le formulaire sans remplir les champs
+ []
+
+
+Overfull \hbox (2.15182pt too wide) in alignment at lines 241--274
+ [][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 285--286
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisateur accède à l’écran propo
+sant les actions de
+ []
+
+
+Overfull \hbox (2.15182pt too wide) in alignment at lines 276--300
+ [][] 
+ []
+
+[49]
+<figures/images/cas3.png, id=329, 407.5225pt x 598.235pt>
+File: figures/images/cas3.png Graphic file (type png)
+<use figures/images/cas3.png>
+Package luatex.def Info: figures/images/cas3.png  used on input line 305.
+(luatex.def)             Requested size: 230.46727pt x 338.32289pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [50]
+Underfull \hbox (badness 1565) in paragraph at lines 320--321
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisateur clique sur l’une des clas
+ses disponibles sur sa
+ []
+
+
+Overfull \hbox (2.15182pt too wide) in alignment at lines 311--331
+ [][] 
+ []
+
+
+Overfull \hbox (2.15182pt too wide) in alignment at lines 333--353
+ [][] 
+ []
+
+[51<./figures/images/cas3.png>]
+Overfull \hbox (2.15182pt too wide) in alignment at lines 355--374
+ [][] 
+ []
+
+
+Underfull \hbox (badness 1072) in paragraph at lines 382--382
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 L’utilisateur doit avoir au moins une le
+çon disponible sur la
+ []
+
+
+Overfull \hbox (2.15182pt too wide) in alignment at lines 376--388
+ [][] 
+ []
+
+
+Overfull \hbox (2.15182pt too wide) in alignment at lines 390--404
+ [][] 
+ []
+
+[52]
+Overfull \hbox (2.15182pt too wide) in alignment at lines 406--420
+ [][] 
+ []
+
+
+Overfull \hbox (2.15182pt too wide) in alignment at lines 422--434
+ [][] 
+ []
+
+<figures/images/cas4.png, id=350, 507.8975pt x 743.77875pt>
+File: figures/images/cas4.png Graphic file (type png)
+<use figures/images/cas4.png>
+Package luatex.def Info: figures/images/cas4.png  used on input line 439.
+(luatex.def)             Requested size: 230.46727pt x 337.50058pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [53]
+Overfull \hbox (2.15182pt too wide) in alignment at lines 444--463
+ [][] 
+ []
+
+
+Overfull \hbox (2.15182pt too wide) in alignment at lines 465--485
+ [][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [54<./figures/ima
+ges/cas4.png>]
+Overfull \hbox (2.15182pt too wide) in alignment at lines 487--507
+ [][] 
+ []
+
+
+Overfull \hbox (2.15182pt too wide) in alignment at lines 509--529
+ [][] 
+ []
+
+) [55] [56
+
+]
+Chapitre 10.
+(./chapters/conception/architecture.tex
+Overfull \hbox (17.65456pt too wide) in paragraph at lines 4--5
+\TU/LatinModernRoman(0)/m/sc/10.95 techniques dudit système. Dans notre projet,
+ nous avons d’une part un large éventail de fonctionnalités
+ []
+
+<figures/images/architecture0.png, id=377, 483.30562pt x 317.68687pt>
+File: figures/images/architecture0.png Graphic file (type png)
+<use figures/images/architecture0.png>
+Package luatex.def Info: figures/images/architecture0.png  used on input line 2
+1.
+(luatex.def)             Requested size: 230.46727pt x 151.48936pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [57]
+Overfull \hbox (2.09589pt too wide) in paragraph at lines 29--30
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Par le passé, l’architecture dominante 
+était l’architecture monolithique. Dans ce modèle, l’ensemble
+ []
+
+
+Overfull \hbox (4.49146pt too wide) in paragraph at lines 29--30
+\TU/LatinModernRoman(0)/m/sc/10.95 du code et des fonctionnalités est implémen
+té dans un seul programme. À l’inverse, les microservices
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [58<./figures/images/architecture0.png>]
+<figures/images/architecture1.png, id=398, 640.64343pt x 490.08093pt>
+File: figures/images/architecture1.png Graphic file (type png)
+<use figures/images/architecture1.png>
+Package luatex.def Info: figures/images/architecture1.png  used on input line 9
+0.
+(luatex.def)             Requested size: 230.46727pt x 176.30188pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [59])
+[60<./figures/images/architecture1.png>]
+Chapitre 11.
+(./chapters/conception/frontend.tex
+Overfull \hbox (0.92546pt too wide) in paragraph at lines 5--6
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Le frontend de la plateforme est conçu com
+me une application monopage (Single Page Application)
+ []
+
+
+Overfull \hbox (21.00896pt too wide) in paragraph at lines 11--12
+[]\TU/LatinModernRoman(0)/b/n/10.95 Interface Enseignant : \TU/LatinModernRoman
+(0)/m/sc/10.95 Orientée vers la gestion pédagogique, elle permet la création d
+’évaluations,
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [61
+
+])
+(./chapters/conception/passerelle.tex
+Overfull \hbox (21.29364pt too wide) in paragraph at lines 14--15
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Lorsqu’une requête est reçue, la passer
+elle évalue son chemin (\TU/LatinModernRoman(0)/m/it/10.95 path\TU/LatinModern
+Roman(0)/m/sc/10.95 ) par rapport aux configurations
+ []
+
+
+Overfull \hbox (15.71764pt too wide) in paragraph at lines 23--24
+[]\TU/LatinModernRoman(0)/m/sc/10.95 La passerelle vérifie systématiquement la
+ présence d’un jeton JWT dans l’en-tête \TU/lmtt/m/n/10.95 Authorization
+ []
+
+
+Overfull \hbox (10.44212pt too wide) in paragraph at lines 24--25
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Si le jeton est absent ou invalide, la requ
+ête est rejetée avec un code d’erreur \TU/lmtt/m/n/10.95 401 \TU/LatinModer
+nRoman(0)/m/sc/10.95 (\TU/LatinModernRoman(0)/m/it/10.95 Unauthorized\TU/LatinM
+odernRoman(0)/m/sc/10.95 ). 
+ []
+
+[62]
+Overfull \hbox (19.66702pt too wide) in paragraph at lines 36--37
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Gérer les pré-requêtes \TU/lmtt/m/n/10.
+95 OPTIONS \TU/LatinModernRoman(0)/m/sc/10.95 (\TU/LatinModernRoman(0)/m/it/10.
+95 preflight requests\TU/LatinModernRoman(0)/m/sc/10.95 ) envoyées automatiquem
+ent par les navigateurs. 
+ []
+
+
+Overfull \hbox (5.14116pt too wide) in paragraph at lines 78--79
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Les requêtes de connexion (\TU/LatinModer
+nRoman(0)/m/it/10.95 login\TU/LatinModernRoman(0)/m/sc/10.95 ) destinées au ser
+vice de gestion des utilisateurs sont autorisées
+ []
+
+[63]) (./chapters/conception/service_decouverte.tex
+Overfull \hbox (10.4629pt too wide) in paragraph at lines 21--22
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Le service de découverte expose trois fonc
+tionnalités principales aux autres services de l’architecture : 
+ []
+
+
+Overfull \hbox (6.30922pt too wide) in paragraph at lines 24--27
+\TU/LatinModernRoman(0)/m/sc/10.95 Chaque service qui démarre s’enregistre au
+tomatiquement auprès du registre. Cet enregistrement
+ []
+
+
+Overfull \hbox (23.79028pt too wide) in paragraph at lines 31--32
+\TU/LatinModernRoman(0)/m/sc/10.95 Ce processus est entièrement transparent pou
+r les services, nécessitant uniquement une configuration
+ []
+
+[64]
+Overfull \hbox (7.55742pt too wide) in paragraph at lines 47--48
+[]\TU/LatinModernRoman(0)/b/n/10.95 Évolutivité horizontale \TU/LatinModernRo
+man(0)/m/sc/10.95 : L’ajout ou la suppression d’instances d’un service est
+ immédiatement
+ []
+
+
+Overfull \hbox (16.85892pt too wide) in paragraph at lines 51--52
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Ainsi, le service de découverte constitue le socle de la communication inter-services dans l
+’architecture,
+ []
+
+
+Overfull \hbox (16.18971pt too wide) in paragraph at lines 51--52
+\TU/LatinModernRoman(0)/m/sc/10.95 fournissant un mécanisme de localisation fia
+ble et dynamique qui sous-tend la résilience et l’évolutivité
+ []
+
+) (./chapters/conception/service_comm_ext.tex
+Overfull \hbox (8.02109pt too wide) in paragraph at lines 7--9
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Les messages transmis par ce service prenne
+nt principalement la forme de notifications automatiques
+ []
+
+[65]
+Overfull \hbox (4.99516pt too wide) in paragraph at lines 19--20
+[]\TU/LatinModernRoman(0)/b/n/10.95 Ciblage : \TU/LatinModernRoman(0)/m/sc/10.9
+5 identification des utilisateurs concernés et récupération de leurs coordonn
+ées (adresses
+ []
+
+) (./chapters/conception/service_comm_int.tex [66]
+Overfull \hbox (2.49126pt too wide) in paragraph at lines 28--29
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Chaque service peut agir en tant que produc
+teur d’événements et s’abonner (\TU/LatinModernRoman(0)/m/it/10.95 subscri
+be\TU/LatinModernRoman(0)/m/sc/10.95 ) uniquement
+ []
+
+
+Overfull \hbox (6.44429pt too wide) in paragraph at lines 32--33
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Le service de communication interne assure 
+également la transmission des notifications à destination
+ []
+
+) (./chapters/conception/service_gestion_cours.tex
+Underfull \vbox (badness 1769) has occurred while \output is active []
+
+ [67]
+Overfull \hbox (1.53986pt too wide) in paragraph at lines 15--17
+\TU/LatinModernRoman(0)/m/sc/10.95 publié, le système notifie instantanément les 
+étudiants concernés via le service de communication. 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [68])
+(./chapters/conception/service_visio.tex
+Overfull \hbox (19.42719pt too wide) in paragraph at lines 9--10
+[]\TU/LatinModernRoman(0)/b/n/10.95 Serveur de média : \TU/LatinModernRoman(0)
+/m/sc/10.95 une instance auto-hébergée de \TU/LatinModernRoman(0)/b/n/10.95 Ji
+tsi Meet \TU/LatinModernRoman(0)/m/sc/10.95 qui assure le pont de visioconféren
+ce
+ []
+
+
+Overfull \hbox (3.81914pt too wide) in paragraph at lines 19--21
+\TU/LatinModernRoman(0)/b/n/10.95 (JSON Web Token) \TU/LatinModernRoman(0)/m/sc
+/10.95 est créé; il contient les droits de l’utilisateur (modérateur ou par
+ticipant). 
+ []
+
+
+Overfull \hbox (13.39868pt too wide) in paragraph at lines 22--24
+\TU/LatinModernRoman(0)/m/sc/10.95 Le service de visioconference publie un év
+énement, déclenchant l’envoi d’e-mails ou de notifications
+ []
+
+[69]) (./chapters/conception/service_gestion_util.tex
+Overfull \hbox (4.66417pt too wide) in paragraph at lines 4--5
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Le \TU/LatinModernRoman(0)/b/n/10.95 servic
+e de gestion des utilisateurs \TU/LatinModernRoman(0)/m/sc/10.95 est responsable
+ de l’\TU/LatinModernRoman(0)/b/n/10.95 authentification\TU/LatinModernRoman(
+0)/m/sc/10.95 , de l’\TU/LatinModernRoman(0)/b/n/10.95 autorisation
+ []
+
+[70]
+Overfull \hbox (2.24301pt too wide) in paragraph at lines 14--15
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Un \TU/LatinModernRoman(0)/b/n/10.95 lien 
+d’activation éphémère \TU/LatinModernRoman(0)/m/sc/10.95 est transmis par 
+e-mail. L’activation effective et la finalisation
+ []
+
+
+Overfull \hbox (1.11763pt too wide) in paragraph at lines 16--17
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Chaque compte est identifié par un \TU/La
+tinModernRoman(0)/b/n/10.95 identifiant unique (UUID) \TU/LatinModernRoman(0)/m
+/sc/10.95 et associé à un \TU/LatinModernRoman(0)/b/n/10.95 rôle \TU/LatinMo
+dernRoman(0)/m/sc/10.95 spécifique
+ []
+
+[71]) (./chapters/conception/service_evaluation.tex [72]
+Overfull \hbox (9.55399pt too wide) in paragraph at lines 34--37
+[]\TU/LatinModernRoman(0)/b/n/10.95 Dispositifs anti-triche : \TU/LatinModernRo
+man(0)/m/sc/10.95 Le service intègre des mécanismes de sécurisation de l’en
+vironnement
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [73])
+(./chapters/conception/service_gestion_academique.tex
+Overfull \hbox (0.79034pt too wide) in paragraph at lines 4--5
+\TU/LatinModernRoman(0)/m/sc/10.95 fondamentaux de l’organisation pédagogique
+. Il définit le référentiel central au sein duquel évoluent
+ []
+
+[74]) (./chapters/conception/service_messagerie.tex [75])
+(./chapters/conception/service_fichiers_multimedia.tex [76]
+Overfull \hbox (23.09186pt too wide) in paragraph at lines 26--27
+[]\TU/LatinModernRoman(0)/b/n/10.95 Streaming et téléchargement : \TU/LatinMo
+dernRoman(0)/m/sc/10.95 le service supporte la consultation directe (streaming 
+vidéo/audio)
+ []
+
+) (./chapters/conception/service_analyse_donnee.tex
+Overfull \hbox (18.20453pt too wide) in paragraph at lines 4--5
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Le \TU/LatinModernRoman(0)/b/n/10.95 servic
+e d’analyse de données \TU/LatinModernRoman(0)/m/sc/10.95 exploite les inform
+ations générées par l’ensemble des microservices
+ []
+
+[77] [78]) [79] [80
+
+]
+Chapitre 12.
+(./chapters/conception/technologies_utilise.tex
+Overfull \hbox (6.98328pt too wide) in paragraph at lines 15--16
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Enfin, l’architecture orientée composant
+s de React favorise la réutilisation du code, la maintenabilité
+ []
+
+
+Underfull \vbox (badness 1132) has occurred while \output is active []
+
+ [81]
+Overfull \hbox (8.20847pt too wide) in paragraph at lines 30--31
+\TU/LatinModernRoman(0)/m/sc/10.95 permet de réduire la complexité liée à la
+ propagation de l’état entre composants, tout en garantissant
+ []
+
+[82] [83]
+Overfull \hbox (1.10666pt too wide) in paragraph at lines 82--83
+[]\TU/LatinModernRoman(0)/m/sc/10.95 AWS sert d’infrastructure cloud pour l
+’hébergement. L’utilisation de services tels que EC2 (calcul),
+ []
+
+[84]) [85] [86
+
+]
+Chapitre 13.
+
+Overfull \hbox (15.41353pt too wide) in paragraph at lines 204--207
+\TU/LatinModernRoman(0)/m/sc/10.95 internes du système, ce chapitre s’appuie sur plusieurs diagrammes UML. Ces diagrammes permettent
+ []
+
+
+Overfull \hbox (25.05075pt too wide) in paragraph at lines 208--208
+|[]\TU/LatinModernRoman(0)/b/n/14.4 Fonctionnement et flux techniques du service
+ de communication
+ []
+
+(./chapters/flux/flux-comm-intern.tex
+Overfull \hbox (9.50055pt too wide) in paragraph at lines 23--24
+\TU/LatinModernRoman(0)/m/sc/10.95 émet un événement sans connaître l’iden
+tité ou l’état des consommateurs, garantissant indépendance
+ []
+
+[87]
+Overfull \hbox (29.30414pt too wide) in paragraph at lines 29--30
+[]\TU/LatinModernRoman(0)/b/n/10.95 Publication : \TU/LatinModernRoman(0)/m/sc/
+10.95 Le service publie l’événement sur un ”Topic” spécifique en s’ad
+ressant à l’**application
+ []
+
+[88]
+Overfull \hbox (19.0794pt too wide) in paragraph at lines 91--92
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’établissement d’une connexion Server
+-Sent Events (SSE) passe systématiquement par la **Passerelle
+ []
+
+[89])
+Overfull \hbox (27.26833pt too wide) in paragraph at lines 211--211
+|[]\TU/LatinModernRoman(0)/b/n/14.4 Fonctionnement et flux du service de communi
+cation decouverte| 
+ []
+
+(./chapters/flux/flux-decouverte.tex [90])
+Overfull \hbox (3.40753pt too wide) in paragraph at lines 214--214
+|[]\TU/LatinModernRoman(0)/b/n/14.4 Fonctionnement et flux du service de communi
+cation externe| 
+ []
+
+(./chapters/flux/flux-comm-extern.tex
+Overfull \hbox (9.2925pt too wide) in paragraph at lines 5--6
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Le service de communication externe est con
+çu comme un microservice léger et spécialisé, s’appuyant
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [91]
+Overfull \hbox (10.98845pt too wide) in paragraph at lines 17--18
+[]\TU/LatinModernRoman(0)/m/sc/10.95 L’architecture est strictement \TU/Latin
+ModernRoman(0)/b/n/10.95 stateless \TU/LatinModernRoman(0)/m/sc/10.95 : aucune 
+donnée n’est persistée localement. Cette conception
+ []
+
+[92]) (./chapters/flux/flux-journalisation.tex
+Overfull \hbox (5.07063pt too wide) in paragraph at lines 12--13
+[]\TU/LatinModernRoman(0)/b/n/10.95 Normalisation : \TU/LatinModernRoman(0)/m/s
+c/10.95 traitement et enrichissement des logs avec des métadonnées (ID de corr
+élation,
+ []
+
+[93]
+Overfull \hbox (22.1368pt too wide) in paragraph at lines 33--35
+\TU/LatinModernRoman(0)/m/sc/10.95 Lorsqu’un service rencontre un événement significatif, il 
+émet un signal vers le bus de communication
+ []
+
+)
+Overfull \hbox (46.98192pt too wide) in paragraph at lines 220--220
+|[]\TU/LatinModernRoman(0)/b/n/14.4 Fonctionnement et flux technique du service de gestion acad
+émique| 
+ []
+
+(./chapters/flux/flux-academique.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [94]
+Overfull \hbox (0.57864pt too wide) in paragraph at lines 10--11
+[]\TU/LatinModernRoman(0)/b/n/10.95 Base de données relationnelle \TU/LatinMod
+ernRoman(0)/m/sc/10.95 : assure la persistance et l’intégrité référentiell
+e des structures
+ []
+
+[95]
+Overfull \hbox (0.66142pt too wide) in paragraph at lines 61--62
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Le service des utilisateurs retourne un \T
+U/LatinModernRoman(0)/b/n/10.95 UUID \TU/LatinModernRoman(0)/m/sc/10.95 (identif
+iant unique) après avoir initié la procédure
+ []
+
+) (./chapters/flux/flux-utilisateur.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [96]
+Overfull \hbox (14.94873pt too wide) in paragraph at lines 27--28
+[]\TU/LatinModernRoman(0)/b/n/10.95 Suppression : \TU/LatinModernRoman(0)/m/sc/
+10.95 action définitive purgeant les données d’identification conformément aux politiques
+ []
+
+[97]
+Overfull \hbox (10.71225pt too wide) in paragraph at lines 47--48
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Un \TU/LatinModernRoman(0)/m/it/10.95 Refre
+sh Token \TU/LatinModernRoman(0)/m/sc/10.95 persistant, utilisé pour renouveler
+ la session sans redemander les identifiants. 
+ []
+
+) (./chapters/flux/flux-fichier.tex
+Overfull \hbox (9.627pt too wide) in paragraph at lines 4--5
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Le \TU/LatinModernRoman(0)/b/n/10.95 servic
+e de gestion des fichiers multimédias \TU/LatinModernRoman(0)/m/sc/10.95 assure
+ l’administration centralisée des ressources
+ []
+
+
+Overfull \hbox (16.6131pt too wide) in paragraph at lines 4--5
+\TU/LatinModernRoman(0)/m/sc/10.95 numériques de la plateforme. Il orchestre le
+ cycle de vie des fichiers via trois opérations fondamentales :
+ []
+
+[98]
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10.95> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 20.
+ [99]) (./chapters/flux/flux-gestion-cours.tex [100]
+Underfull \vbox (badness 3792) has occurred while \output is active []
+
+ [101])
+Overfull \hbox (36.59956pt too wide) in paragraph at lines 232--232
+|[]\TU/LatinModernRoman(0)/b/n/14.4 Fonctionnement et description technique du 
+service d’évaluation| 
+ []
+
+(./chapters/flux/flux-evaluation.tex [102]
+Overfull \hbox (8.41528pt too wide) in paragraph at lines 49--51
+\TU/LatinModernRoman(0)/m/sc/10.95 Les durées des épreuves sont contrôlées 
+côté serveur afin de garantir l’équité entre les participants. 
+ []
+
+[103]
+Overfull \hbox (4.12646pt too wide) in paragraph at lines 97--98
+[]\TU/LatinModernRoman(0)/b/n/10.95 Soumission : \TU/LatinModernRoman(0)/m/sc/1
+0.95 Cette charge utile complète est transmise au \TU/LatinModernRoman(0)/m/it
+/10.95 Service d’évaluation \TU/LatinModernRoman(0)/m/sc/10.95 via la passere
+lle. 
+ []
+
+
+Overfull \hbox (6.82382pt too wide) in paragraph at lines 105--106
+[]\TU/LatinModernRoman(0)/b/n/10.95 Persistance : \TU/LatinModernRoman(0)/m/sc/
+10.95 L’évaluation et l’intégralité de ses questions sont enregistrées 
+de façon permanente
+ []
+
+
+Overfull \hbox (12.30006pt too wide) in paragraph at lines 106--107
+\TU/LatinModernRoman(0)/m/it/10.95 d’événements\TU/LatinModernRoman(0)/m/sc
+/10.95 . Cela permet d’informer les micro-services tiers (notifications, moteu
+rs de recherche)
+ []
+
+[104]
+Overfull \hbox (2.33562pt too wide) in paragraph at lines 124--125
+[][]\TU/LatinModernRoman(0)/b/n/10.95 Objectif du flux[] \TU/LatinModernRoman(0
+)/m/sc/10.95 Permettre la passation d’une évaluation en temps réel, assurer l
+’enregistrement
+ []
+
+
+Overfull \hbox (10.88266pt too wide) in paragraph at lines 142--143
+[]\TU/LatinModernRoman(0)/b/n/10.95 Récupération du contenu : \TU/LatinModern
+Roman(0)/m/sc/10.95 Les questions et ressources associées sont transmises à l
+’application
+ []
+
+[105] [106]
+Overfull \hbox (11.07237pt too wide) in paragraph at lines 201--202
+[]\TU/LatinModernRoman(0)/b/n/10.95 Notification système : \TU/LatinModernRoma
+n(0)/m/sc/10.95 Un événement \TU/lmtt/m/n/10.95 PublicationRésultats \TU/Lat
+inModernRoman(0)/m/sc/10.95 est émis sur le \TU/LatinModernRoman(0)/m/it/10.95
+ Bus d’événements
+ []
+
+) (./chapters/flux/flux-messagerie.tex [107] [108]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [109]
+Overfull \hbox (13.8659pt too wide) in paragraph at lines 94--96
+\TU/LatinModernRoman(0)/m/sc/10.95 du service de messagerie. La requête contien
+t le contenu du message, l’identifiant de la conversation
+ []
+
+[110])
+Overfull \hbox (44.65092pt too wide) in paragraph at lines 238--238
+|[]\TU/LatinModernRoman(0)/b/n/14.4 Fonctionnement, composants et flux du servic
+e de visioconférence| 
+ []
+
+(./chapters/flux/flux-visioconference.tex [111]
+Overfull \hbox (17.39545pt too wide) in paragraph at lines 34--35
+\TU/LatinModernRoman(0)/m/sc/10.95 des utilisateurs, valide les jetons JWT si l
+’authentification est activée, et coordonne les informations
+ []
+
+[112]
+Overfull \hbox (11.54205pt too wide) in paragraph at lines 36--37
+\TU/LatinModernRoman(0)/m/sc/10.95 depuis un navigateur. Elle envoie et reçoit les flux WebRTC et interagit avec Jicofo et Videobridge. 
+ []
+
+[113] [114]) [115] [116
+
+]
+Chapitre 14.
+(./chapters/conception/modele_donnees.tex
+<figures/images/modd1.png, id=965, 477.785pt x 287.0725pt>
+File: figures/images/modd1.png Graphic file (type png)
+<use figures/images/modd1.png>
+Package luatex.def Info: figures/images/modd1.png  used on input line 13.
+(luatex.def)             Requested size: 230.46727pt x 138.47218pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [117]
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+[]|\TU/LatinModernRoman(0)/b/n/10.95 Contraintes
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+\TU/LatinModernRoman(0)/b/n/10.95 / Valeur par
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 27--27
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 mot_-de_-passe_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 28--28
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Numéro de téléphone de
+ []
+
+
+Underfull \hbox (badness 5189) in paragraph at lines 29--29
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Indique si l’authentification à
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 30--30
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 ENUM (INACTIF,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 31--31
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 ENUM
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 31--31
+\TU/LatinModernRoman(0)/m/sc/10.95 (ADMINISTRATEUR,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 31--31
+\TU/LatinModernRoman(0)/m/sc/10.95 ENSEIGNANT,
+ []
+
+
+Underfull \hbox (badness 6691) in paragraph at lines 31--31
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Rôle de l’utilisateur dans le
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 32--32
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 notifications_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 CURRENT_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--34
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 CURRENT_-
+ []
+
+
+Overfull \hbox (49.99994pt too wide) in alignment at lines 19--36
+ [][][][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [118<./figures/im
+ages/modd1.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 46--46
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Clé primaire,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 47--47
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 FK →
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 49--49
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 ENUM
+ []
+
+
+Overfull \hbox (41.30667pt too wide) in paragraph at lines 49--49
+\TU/LatinModernRoman(0)/m/sc/10.95 (RAFRAICHISSEMENT,
+ []
+
+
+Overfull \hbox (11.10658pt too wide) in paragraph at lines 49--49
+\TU/LatinModernRoman(0)/m/sc/10.95 CHANGEMENT_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 49--49
+\TU/LatinModernRoman(0)/m/sc/10.95 MOT_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 49--49
+\TU/LatinModernRoman(0)/m/sc/10.95 DE_-PASSE,
+ []
+
+
+Overfull \hbox (34.7476pt too wide) in paragraph at lines 49--49
+\TU/LatinModernRoman(0)/m/sc/10.95 AUTHENTIFICATION,
+ []
+
+
+Overfull \hbox (11.47887pt too wide) in paragraph at lines 49--49
+\TU/LatinModernRoman(0)/m/sc/10.95 VERIFICATION_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 54--54
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Informations sur
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 54--54
+\TU/LatinModernRoman(0)/m/sc/10.95 l’agent utilisateur
+ []
+
+
+Overfull \hbox (62.3859pt too wide) in alignment at lines 40--55
+ [][][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 67--67
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant unique de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 67--67
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Clé primaire,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 68--68
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 FK →
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 69--69
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 mot_-de_-
+ []
+
+
+Underfull \hbox (badness 2253) in paragraph at lines 70--70
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date du changement de
+ []
+
+
+Overfull \hbox (62.3859pt too wide) in alignment at lines 61--71
+ [][][][][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [119]
+<figures/images/modd2.png, id=987, 484.30937pt x 311.66437pt>
+File: figures/images/modd2.png Graphic file (type png)
+<use figures/images/modd2.png>
+Package luatex.def Info: figures/images/modd2.png  used on input line 78.
+(luatex.def)             Requested size: 230.46727pt x 148.31317pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 91--91
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant unique de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 91--91
+\TU/LatinModernRoman(0)/m/sc/10.95 l’action effectuée par
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 94--94
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Type d’événement
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 95--95
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 ENUM
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 95--95
+\TU/LatinModernRoman(0)/m/sc/10.95 (SUCCES,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 95--95
+\TU/LatinModernRoman(0)/m/sc/10.95 BLOQUE,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 95--95
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Résultat de l’action
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 96--96
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 FK →
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 97--97
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Contexte détaillé de
+ []
+
+
+Underfull \hbox (badness 2096) in paragraph at lines 98--98
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant de corrélation
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 98--98
+\TU/LatinModernRoman(0)/m/sc/10.95 pour le suivi d’une
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 99--99
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 adresse_-ip_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 100--100
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Informations sur
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 100--100
+\TU/LatinModernRoman(0)/m/sc/10.95 l’agent utilisateur
+ []
+
+
+Overfull \hbox (62.3859pt too wide) in alignment at lines 85--101
+ [][][][][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [120<./figures/im
+ages/modd2.png>]
+Overfull \hbox (8.87642pt too wide) in paragraph at lines 103--105
+\TU/LatinModernRoman(0)/m/sc/10.95 Cette table contient les actions automatiques
+ réalisées par le système, comme l’envoi de notifications,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Informations contextuelles
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 115--115
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Service ou composant
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 115--115
+\TU/LatinModernRoman(0)/m/sc/10.95 système ayant exécuté
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 116--116
+\TU/LatinModernRoman(0)/m/sc/10.95 BLOQUE,
+ []
+
+
+Overfull \hbox (26.95181pt too wide) in alignment at lines 105--117
+ [][][][] 
+ []
+
+
+Underfull \hbox (badness 4608) in paragraph at lines 129--129
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant unique du log
+ []
+
+
+Underfull \hbox (badness 2564) in paragraph at lines 131--131
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Pile d’exécution ou détail
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 ENUM (INFO,
+ []
+
+
+Overfull \hbox (5.78413pt too wide) in paragraph at lines 132--132
+\TU/LatinModernRoman(0)/m/sc/10.95 AVERTISSEMENT,
+ []
+
+
+Underfull \hbox (badness 2229) in paragraph at lines 132--132
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Niveau de gravité du log
+ []
+
+
+Overfull \hbox (26.95181pt too wide) in alignment at lines 123--134
+ [][][][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [121]
+<figures/images/modd3.png, id=1002, 563.60562pt x 377.41pt>
+File: figures/images/modd3.png Graphic file (type png)
+<use figures/images/modd3.png>
+Package luatex.def Info: figures/images/modd3.png  used on input line 142.
+(luatex.def)             Requested size: 230.46727pt x 154.33022pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 157--157
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant unique de la
+ []
+
+
+Underfull \hbox (badness 7796) in paragraph at lines 159--159
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant de l’utilisateur
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 160--160
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 début_-
+ []
+
+
+Underfull \hbox (badness 5036) in paragraph at lines 161--161
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Horodatage du démarrage
+ []
+
+
+Underfull \hbox (badness 4366) in paragraph at lines 162--162
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Horodatage de fin de la
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 163--163
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 durée_-estimée_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 167--167
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 enregistrement_-
+ []
+
+
+Underfull \hbox (badness 2941) in paragraph at lines 167--167
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Indique si l’enregistrement
+ []
+
+
+Overfull \hbox (3.90369pt too wide) in alignment at lines 151--168
+ [][][][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [122<./figures/im
+ages/modd3.png>]
+Underfull \hbox (badness 1824) in paragraph at lines 179--179
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant unique du
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 179--179
+\TU/LatinModernRoman(0)/m/sc/10.95 participant dans la
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 180--180
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 FK → video_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 181--181
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 182--182
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 182--182
+\TU/LatinModernRoman(0)/m/sc/10.95 l’invitation du
+ []
+
+
+Overfull \hbox (62.39993pt too wide) in alignment at lines 173--183
+ [][][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 197--197
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de début de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 199--199
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 taille_-fichier_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 200--200
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de création de
+ []
+
+
+Overfull \hbox (40.77226pt too wide) in alignment at lines 188--201
+ [][][][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [123]
+Underfull \hbox (badness 10000) in paragraph at lines 217--217
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 ENUM
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 217--217
+\TU/LatinModernRoman(0)/m/sc/10.95 (REJOINDRE,
+ []
+
+
+Overfull \hbox (40.77226pt too wide) in alignment at lines 208--218
+ [][][][] 
+ []
+
+<figures/images/modd4.png, id=1017, 455.20062pt x 242.40562pt>
+File: figures/images/modd4.png Graphic file (type png)
+<use figures/images/modd4.png>
+Package luatex.def Info: figures/images/modd4.png  used on input line 225.
+(luatex.def)             Requested size: 230.46727pt x 122.7301pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 229--230
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 238--238
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant unique du
+ []
+
+
+Underfull \hbox (badness 3199) in paragraph at lines 240--240
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Chemin de stockage du
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 242--242
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Type MIME du
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 242--242
+\TU/LatinModernRoman(0)/m/sc/10.95 fichier (ex. image/png,
+ []
+
+
+Underfull \hbox (badness 1910) in paragraph at lines 244--244
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Hachage du fichier pour
+ []
+
+
+Overfull \hbox (62.3859pt too wide) in alignment at lines 232--245
+ [][][][][] 
+ []
+
+[124<./figures/images/modd4.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 255--255
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant unique de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 256--256
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure du
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 257--257
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Référence à
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 258--258
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant du média
+ []
+
+
+Overfull \hbox (62.3859pt too wide) in alignment at lines 249--259
+ [][][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 269--269
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant unique de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 270--270
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure du
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 271--271
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Référence à
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 272--272
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Nom du service ou
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 272--272
+\TU/LatinModernRoman(0)/m/sc/10.95 module ayant initié le
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant du média
+ []
+
+
+Underfull \hbox (badness 3724) in paragraph at lines 274--274
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Nom original du fichier
+ []
+
+
+Overfull \hbox (62.3859pt too wide) in alignment at lines 263--275
+ [][][][][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [125]
+<figures/images/modd5.png, id=1033, 1082.0425pt x 580.1675pt>
+File: figures/images/modd5.png Graphic file (type png)
+<use figures/images/modd5.png>
+Package luatex.def Info: figures/images/modd5.png  used on input line 281.
+(luatex.def)             Requested size: 230.46727pt x 123.56502pt.
+
+Overfull \hbox (4.01338pt too wide) in paragraph at lines 285--287
+\TU/LatinModernRoman(0)/m/sc/10.95 Cette table enregistre l’ensemble des fili
+ères et/ou parcours diplômants proposés par l’établissement
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de création de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 300--300
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de la dernière
+ []
+
+
+Overfull \hbox (40.77226pt too wide) in alignment at lines 287--301
+ [][][][] 
+ []
+
+[126<./figures/images/modd5.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 314--314
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de création de
+ []
+
+
+Overfull \hbox (40.77226pt too wide) in alignment at lines 305--316
+ [][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 318--320
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 324--324
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Nom de la matière (ex.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 325--325
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant de l’enseignant
+ []
+
+
+Underfull \hbox (badness 1043) in paragraph at lines 326--326
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de création de
+ []
+
+
+Underfull \hbox (badness 1472) in paragraph at lines 328--328
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de la dernière
+ []
+
+
+Underfull \hbox (badness 1484) in paragraph at lines 329--329
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de suppression
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 320--330
+ [][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 332--334
+
+ []
+
+
+Underfull \hbox (badness 1264) in paragraph at lines 338--338
+\TU/LatinModernRoman(0)/m/sc/10.95 la classe est associée (FK →
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 339--339
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Référence vers la matière
+ []
+
+
+Underfull \hbox (badness 3291) in paragraph at lines 339--339
+\TU/LatinModernRoman(0)/m/sc/10.95 associée à la classe (FK →
+ []
+
+
+Underfull \hbox (badness 1043) in paragraph at lines 345--345
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de création de
+ []
+
+
+Underfull \hbox (badness 1472) in paragraph at lines 346--346
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de la dernière
+ []
+
+
+Underfull \hbox (badness 1484) in paragraph at lines 347--347
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de suppression
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 334--348
+ [][][][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [127]
+Underfull \hbox (badness 10000) in paragraph at lines 350--352
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 355--355
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant unique de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 356--356
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Référence vers la classe à
+ []
+
+
+Underfull \hbox (badness 1043) in paragraph at lines 358--358
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de création de
+ []
+
+
+Underfull \hbox (badness 1472) in paragraph at lines 359--359
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de la dernière
+ []
+
+
+Underfull \hbox (badness 1484) in paragraph at lines 360--360
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date et heure de suppression
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 352--361
+ [][][][] 
+ []
+
+<figures/images/modd6.png, id=1049, 892.08281pt x 518.6878pt>
+File: figures/images/modd6.png Graphic file (type png)
+<use figures/images/modd6.png>
+Package luatex.def Info: figures/images/modd6.png  used on input line 368.
+(luatex.def)             Requested size: 230.46727pt x 134.00087pt.
+[128]
+Underfull \hbox (badness 10000) in paragraph at lines 374--376
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 385--385
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 competences_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 387--387
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 resultats_-
+ []
+
+
+Underfull \hbox (badness 6364) in paragraph at lines 388--388
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date avant laquelle tout le
+ []
+
+
+Underfull \hbox (badness 5161) in paragraph at lines 390--390
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Ordre d’affichage du module
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 377--392
+ [][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 395--397
+
+ []
+
+
+Underfull \hbox (badness 2644) in paragraph at lines 402--402
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Obligatoire, FK →
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 407--407
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 competences_-
+ []
+
+
+Underfull \hbox (badness 1102) in paragraph at lines 407--407
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Compétences développées dans
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 409--409
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 resultats_-
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 398--411
+ [][][][] 
+ []
+
+[129<./figures/images/modd6.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 413--415
+
+ []
+
+
+Underfull \hbox (badness 2644) in paragraph at lines 420--420
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Obligatoire, FK →
+ []
+
+
+Underfull \hbox (badness 6125) in paragraph at lines 423--423
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Indique si cette version est
+ []
+
+
+Underfull \hbox (badness 2846) in paragraph at lines 423--423
+\TU/LatinModernRoman(0)/m/sc/10.95 actuellement publiée pour les
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 416--425
+ [][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 427--429
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 434--434
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 contenu_-lecon_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 434--434
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Référence vers version_-
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 430--436
+ [][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 438--440
+
+ []
+
+[130]
+Overfull \hbox (13.11731pt too wide) in alignment at lines 441--451
+ [][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 453--455
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 458--458
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant unique du
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 460--460
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant de l’auteur du
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 461--461
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Référence vers un autre
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 461--461
+\TU/LatinModernRoman(0)/m/sc/10.95 commentaire (commentaire
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 455--464
+ [][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 465--467
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 470--470
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant unique du
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 472--472
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Identifiant de l’auteur du
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 473--473
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Référence vers un autre
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 473--473
+\TU/LatinModernRoman(0)/m/sc/10.95 commentaire (commentaire
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 467--476
+ [][][][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [131]
+Underfull \hbox (badness 10000) in paragraph at lines 477--479
+
+ []
+
+
+Underfull \hbox (badness 1354) in paragraph at lines 487--487
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Détermine si le groupe existe
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 479--489
+ [][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 491--493
+
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 493--500
+ [][][][] 
+ []
+
+<figures/images/modd7.png, id=1078, 752.8125pt x 501.37312pt>
+File: figures/images/modd7.png Graphic file (type png)
+<use figures/images/modd7.png>
+Package luatex.def Info: figures/images/modd7.png  used on input line 511.
+(luatex.def)             Requested size: 230.46727pt x 153.48853pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [132]
+Underfull \hbox (badness 10000) in paragraph at lines 515--517
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 526--526
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date/heure de fermeture /
+ []
+
+
+Underfull \hbox (badness 2644) in paragraph at lines 528--528
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Obligatoire, FK →
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 529--529
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Référence externe vers un
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 532--532
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 date_-mise_-a_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 533--533
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Détermine si
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 518--535
+ [][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 537--539
+
+ []
+
+
+Underfull \vbox (badness 1874) has occurred while \output is active []
+
+ [133<./figures/images/modd7.png>]
+Underfull \hbox (badness 2644) in paragraph at lines 544--544
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Obligatoire, FK →
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 550--550
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Ordre d’affichage dans
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 540--552
+ [][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 556--558
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 562--562
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Référence vers la table
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 563--563
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Groupe auquel est assigné
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 565--565
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Élève à qui est assignée
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 558--566
+ [][][][] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 569--571
+
+ []
+
+
+Underfull \hbox (badness 2644) in paragraph at lines 576--576
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Obligatoire, FK →
+ []
+
+
+Underfull \hbox (badness 2644) in paragraph at lines 577--577
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Obligatoire, FK →
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 581--581
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Commentaire général du
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 582--582
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 soumission_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 583--583
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Date de création de
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 572--584
+ [][][][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [134]
+Underfull \hbox (badness 10000) in paragraph at lines 586--588
+
+ []
+
+
+Underfull \hbox (badness 2644) in paragraph at lines 593--593
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Obligatoire, FK →
+ []
+
+
+Underfull \hbox (badness 2644) in paragraph at lines 594--594
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 Obligatoire, FK →
+ []
+
+
+Overfull \hbox (13.11731pt too wide) in alignment at lines 589--599
+ [][][][] 
+ []
+
+<figures/images/modd8.png, id=1100, 509.40312pt x 333.74687pt>
+File: figures/images/modd8.png Graphic file (type png)
+<use figures/images/modd8.png>
+Package luatex.def Info: figures/images/modd8.png  used on input line 605.
+(luatex.def)             Requested size: 230.46727pt x 150.99442pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [135]
+Underfull \hbox (badness 10000) in paragraph at lines 620--620
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 metadonnee.classe_-
+ []
+
+
+Overfull \hbox (3.2649pt too wide) in paragraph at lines 621--621
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 metadonnee.groupe_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 623--623
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 dernier_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 624--624
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 dernier_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 625--625
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 dernier_-
+ []
+
+
+Overfull \hbox (37.59996pt too wide) in alignment at lines 611--626
+ [][][] 
+ []
+
+
+Overfull \hbox (1.65526pt too wide) in paragraph at lines 642--642
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 messages.fichiers.type| 
+ []
+
+
+Overfull \hbox (8.03911pt too wide) in paragraph at lines 645--645
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 messages.statut.recu_-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 646--646
+[]|\TU/LatinModernRoman(0)/m/sc/10.95 messages.statut.lu_-
+ []
+
+
+Overfull \hbox (37.59996pt too wide) in alignment at lines 629--647
+ [][][] 
+ []
+
+ignored error Infinite glue shrinkage found in box being split [136<./figures/im
+ages/modd8.png>]
+Overfull \hbox (37.59996pt too wide) in alignment at lines 649--658
+ [][][] 
+ []
+
+
+Overfull \hbox (37.59996pt too wide) in alignment at lines 661--673
+ [][][] 
+ []
+
+) [137] [138
+
+]
+Chapitre 15.
+(./chapters/conception/deploiement.tex [139]
+Overfull \hbox (8.3751pt too wide) in paragraph at lines 67--68
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Construction des images Docker : chaque ser
+vice dispose d’un Dockerfile précisant l’environnement
+ []
+
+[140]
+Overfull \hbox (16.3005pt too wide) in paragraph at lines 74--76
+\TU/LatinModernRoman(0)/m/sc/10.95 déployée pour stocker les données relation
+nelles avec haute disponibilité, sauvegardes automatiques
+ []
+
+[141]) [142]
+Chapitre 16.
+(./annexes/ra_rv.tex
+Package lettrine.sty Info: Targeted height = 21.03941pt
+(lettrine.sty)             (for loversize=0, accent excluded),
+(lettrine.sty)             Lettrine height = 21.13179pt (\color {blue!55!green!
+70!black}\scalebox {1.0}{\textbf {D}});
+(lettrine.sty)             reported on input line 4.
+
+Overfull \hbox (3.87225pt too wide) in paragraph at lines 8--11
+\TU/LatinModernRoman(0)/m/sc/10.95 ainsi mieux comprendre des concepts abstraits
+ ou difficiles à visualiser, comme l’électromagnétisme.
+ []
+
+[143
+
+]
+Overfull \hbox (18.86641pt too wide) in paragraph at lines 18--19
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Ajout d’annotations interactives : il ser
+a possible d’ajouter des commentaires, repères ou explications
+ []
+
+) [144] (./main.bbl
+Underfull \hbox (badness 10000) in paragraph at lines 64--68
+\TU/LatinModernRoman(0)/m/sc/10.95 developpement/numeros/ead-562001/formation-de
+s-adultes-a-luniversite/lrsquoeducation-
+ []
+
+[145
+
+
+] [146]
+Underfull \hbox (badness 4391) in paragraph at lines 238--241
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Red Hat. Qu’est-ce qu’une architecture logicielle? [Online].
+ []
+
+[147]
+Underfull \hbox (badness 1194) in paragraph at lines 337--341
+[]\TU/LatinModernRoman(0)/m/sc/10.95 CFTL. (2016) L’ingénierie des exigences pour les nuls. [Online].
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 348--351
+\TU/LatinModernRoman(0)/m/sc/10.95 en/assets/public/files/research/students_proj
+ects/master/Master_Thavarajasingam_
+ []
+
+
+Underfull \hbox (badness 1242) in paragraph at lines 354--357
+[]\TU/LatinModernRoman(0)/m/sc/10.95 Owasp application security verification sta
+ndard. [Online]. Available :
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 354--357
+[][]$\TU/LatinModernRoman(0)/m/sc/10.95 https://github.com/OWASP/ASVS/raw/v5.0.0
+/5.0/OWASP_Application_Security_
+ []
+
+[148]) [149] [150
+
+] (./main.aux (./frontmatter/preface.aux)
+(./frontmatter/abstract.aux) (./frontmatter/remerciements.aux))
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-29>
+ ***********
+
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+)
+
+Here is how much of LuaTeX's memory you used:
+ 35792 strings out of 476081
+ 125094,1373583 words of node,token memory allocated
+ 8160 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 567 glue, 5 kern, 6 penalty, 1 glyph, 1126 attribut
+e, 69 glue_spec, 565 attribute_list, 2 write, 42 pdf_action nodes
+   avail lists: 1:1,2:2418,3:661,4:146,5:581,6:160,7:6749,8:154,9:2295,10:16,11:
+50
+ 55999 multiletter control sequences out of 65536+600000
+ 69 fonts using 9946215 bytes
+ 101i,13n,128p,1027b,1062s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/program files/miktex/fonts/opentype/public/lm/lmmonolt10-bold.otf><c:/progra
+m files/miktex/fonts/opentype/public/lm/lmmono10-regular.otf><C:/Program Files/M
+iKTeX/fonts/opentype/public/lm/lmroman10-bolditalic.otf><C:/Program Files/MiKTeX
+/fonts/opentype/public/lm/lmroman10-italic.otf><C:/Program Files/MiKTeX/fonts/op
+entype/public/lm/lmroman10-bold.otf><C:/Program Files/MiKTeX/fonts/opentype/publ
+ic/lm/lmroman10-regular.otf><C:/Program Files/MiKTeX/fonts/opentype/public/lm/lm
+roman12-italic.otf><C:/Program Files/MiKTeX/fonts/opentype/public/lm/lmroman12-b
+old.otf><C:/Program Files/MiKTeX/fonts/opentype/public/lm/lmroman12-regular.otf>
+<C:/Program Files/MiKTeX/fonts/opentype/public/lm/lmroman17-regular.otf><C:/Prog
+ram Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Program Files/MiKT
+eX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
+Output written on main.pdf (153 pages, 1631062 bytes).
+
+PDF statistics: 2206 PDF objects out of 2487 (max. 8388607)
+ 766 named destinations out of 1000 (max. 1048576)
+ 1904 words of extra memory for PDF output out of 10000 (max. 100000000)
+

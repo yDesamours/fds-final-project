@@ -1,0 +1,43 @@
+
+class Video_meeting{
+    +id : int
+  +titre : int
+  +id_hote : uuid
+  +debut_programme : timestamp
+  +demarre_le: timestamp
+  +fini_le: timestamp
+  +duree_estimee_minutes: int
+  +cree_le : timestamp
+  +jeton_acces: varchar
+  +url_salle:text 
+  +enregistrement_active:boolean
+ +creerMeeting(v:Video_meeting): Video_meeting
+  +EnregisrerMeeting(id:int)
+}
+
+class Video_recordings{
+    +id : int
+  +id_reunion : int
+  +debute_le: timestamp
+  +termine_le: timestamp
+  +taille_fichier_mb: int
+  +cree_le : timestamp
+ +accederEnregistrement(id:int): Video_recordings
+}
+class Video_meeeting_participants{
+    +id : int
+  +id_reunion : int
+  +id_participant : int
+  +invite_le : timestamp
+ +accederEnregistrement(id:int): Video_recordings
+}
+class Evenements_meeeting{
+    +id : int
+  +id_reunion : int
+  +id_participant : int
+  +actions: enum
+ +accederEnregistrement(id:int): Video_recordings
+}
+Video_meeting "1"--"0...*"Video_meeeting_participants 
+Video_meeting "1"--"1" Video_recordings
+Video_meeting "1"--"0...*"Evenements_meeeting 

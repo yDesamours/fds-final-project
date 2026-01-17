@@ -1,0 +1,16 @@
+participant "Application Cliente" as Client
+participant "Passerelle API" as Gateway
+participant "Service Communication" as CommService
+
+Client -> Gateway: 1. GET /api/notifications/stream-url\n(Token Auth)
+Gateway -> CommService: 2. Routage requête\n(avec ID utilisateur)
+CommService -> CommService: 3. Génération URL SSE\ntokenisée
+CommService -> Gateway: 4. Retour URL SSE\n(/api/notifications/stream?token=xxx)
+Gateway -> Client: 5. Réponse avec URL SSE
+
+Note over Client, Gateway: Connexion SSE établie
+
+Client -> Gateway: 6. EventSource.connect(URL SSE)
+Gateway -> CommService: 7. Établissement tunnel\nproxy SSE
+CommService -> CommService: 8. Enregistrement connexion\ndans registre
+CommService -> Client: 9. Connexion SSE active\n(prête à recevoir)

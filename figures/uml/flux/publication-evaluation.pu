@@ -1,0 +1,52 @@
+title Flux technique de correction et publication des résultats
+
+actor Enseignant as Teacher
+
+participant "Application cliente\n(Interface enseignant)" as App
+participant "Passerelle API" as Gateway
+participant "Service de gestion\ndes évaluations" as EvalService
+participant "Base de données" as DB
+participant "Bus d’événements" as EventBus
+
+
+Teacher -> App : Demande de correction de l’évaluation
+App -> Gateway : Requête récupération réponses
+Gateway -> EvalService : Demande réponses évaluation
+EvalService -> DB : Charger réponses des étudiants
+DB --> EvalService : Réponses récupérées
+EvalService --> Gateway : Réponses
+Gateway --> App : Affichage des réponses
+
+
+EvalService -> EvalService : Correction automatique\n(QCM, Vrai/Faux)
+EvalService -> DB : Enregistrer notes automatiques
+
+
+loop Pour chaque copie avec questions ouvertes
+    Teacher -> App : Saisie notes manuelles
+    App -> Gateway : Envoi notes manuelles
+    Gateway -> EvalService : Transmettre notes
+    EvalService -> DB : Enregistrer notes manuelles
+end
+
+
+EvalService -> EvalService : Combiner notes automatiques\net manuelles
+EvalService -> EvalService : Calculer note finale
+EvalService -> EvalService : Valider résultats
+
+
+EvalService -> DB : Enregistrer notes finales
+DB --> EvalService : Résultats persistés
+
+
+alt Publication immédiate
+    EvalService -> DB : Marquer résultats comme publiés
+else Publication différée
+    EvalService -> EvalService : Planifier publication
+    EvalService -> DB : Marquer résultats comme planifiés
+end
+
+
+EvalService -> EventBus : Événement PublicationRésultats
+
+

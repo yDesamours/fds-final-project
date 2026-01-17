@@ -1,0 +1,45 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+\InitialCharacter{A}vant toute réalisation technique, il est essentiel de définir une stratégie de conduite de projet permettant d’organiser les différentes phases de travail, d’assurer une répartition claire des responsabilités et de structurer la progression du système selon un cadre rigoureux. La gestion de projet informatique exige l’adoption d’une méthodologie de développement adaptée pour orchestrer la mise en œuvre technique en fonction des besoins spécifiques, du degré de flexibilité requis et des contraintes organisationnelles.
+
+Les méthodologies de développement logiciel peuvent être classées en trois paradigmes majeurs :
+\begin{itemize}[label=\textbullet]
+      \item \textbf{Les méthodologies prédictives (en cascade)} : Approche linéaire privilégiant la planification.
+      \item \textbf{Les méthodologies agiles} : Approche itérative axée sur le changement et le feedback continu.
+      \item \textbf{La culture DevOps} : Approche visant l'unification du développement et des opérations pour un déploiement continu.
+\end{itemize}
+
+
+
+Les méthodologies en cascade reposent sur une approche séquentielle où chaque étape doit être validée pour permettre le passage à la suivante. Cette structure offre une excellente visibilité sur le planning et convient parfaitement aux projets dont les exigences sont clairement définies dès le départ et peu sujettes à des évolutions majeures en cours de réalisation.
+
+Parmi les variantes de ce modèle (Cascade traditionnelle, Cycle en V, Modèle en spirale), l'équipe de réalisation a opté pour la \textbf{méthodologie traditionnelle en cascade} en raison de sa simplicité opérationnelle et de sa pertinence pour structurer les livrables de ce projet.
+
+Le cycle de vie du projet a ainsi été segmenté en cinq phases distinctes :
+
+\begin{enumerate}
+      \item \textbf{Phase d’initiation (Analyse des besoins)} \\
+            Cette étape cruciale vise à définir le périmètre du projet. À travers des entretiens avec des acteurs du secteur éducatif, les défis pédagogiques ont été identifiés, menant à la rédaction du \textit{Cahier des Charges Fonctionnel}.
+
+      \item \textbf{Phase de conception} \\
+            L'objectif est de modéliser l'architecture du système (diagrammes UML, schéma de base de données, maquettage UI/UX) afin de répondre aux spécifications. Ces décisions sont consignées dans le \textit{Dossier de Conception Technique}.
+
+      \item \textbf{Phase de développement (Implémentation)} \\
+            Traduction des modèles en code source. Le livrable principal est le code fonctionnel, structuré en microservices, accompagné de sa documentation technique.
+
+      \item \textbf{Phase de validation (Tests)} \\
+            Vérification de la conformité du logiciel par rapport aux attentes. Cette phase inclut les tests unitaires, d'intégration et d'acceptation utilisateur (UAT), aboutissant à un rapport de tests et une version stable du produit.
+
+      \item \textbf{Phase de déploiement} \\
+            Mise en production de la plateforme sur l'infrastructure cloud et mise à disposition des utilisateurs finaux.
+\end{enumerate}
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.8\textwidth]{methodologie.png}
+      \caption{Modèle de développement en cascade retenu pour le projet}
+      \label{fig:modele_en_cascade}
+\end{figure}
+
+\end{document}

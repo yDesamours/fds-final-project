@@ -1,0 +1,59 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces \xpg@aux {}{french}\ignorespaces Modèle de développement en cascade retenu pour le projet}}{34}{figure.caption.7}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {9.1}{\ignorespaces \xpg@aux {}{french}\ignorespaces Cas d'utilisation module gestion d'accès}}{44}{figure.caption.9}%
+\contentsline {figure}{\numberline {9.2}{\ignorespaces \xpg@aux {}{french}\ignorespaces Cas d'utilisation module configuration}}{47}{figure.caption.10}%
+\contentsline {figure}{\numberline {9.3}{\ignorespaces \xpg@aux {}{french}\ignorespaces Cas d'utilisation module gestion de cours}}{51}{figure.caption.11}%
+\contentsline {figure}{\numberline {9.4}{\ignorespaces \xpg@aux {}{french}\ignorespaces Cas d'utilisation module gestion d'évaluations}}{54}{figure.caption.12}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {10.1}{\ignorespaces \xpg@aux {}{french}\ignorespaces Architecture à trois niveaux}}{58}{figure.caption.13}%
+\contentsline {figure}{\numberline {10.2}{\ignorespaces \xpg@aux {}{french}\ignorespaces Architecture backend}}{60}{figure.caption.14}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {11.1}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de classe du service de gestion des cours}}{69}{figure.caption.15}%
+\contentsline {figure}{\numberline {11.2}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de classe du service de visioconférence}}{70}{figure.caption.16}%
+\contentsline {figure}{\numberline {11.3}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de classe du service de gestion des utilisateurs}}{72}{figure.caption.17}%
+\contentsline {figure}{\numberline {11.4}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de classe du service d’évaluation}}{74}{figure.caption.18}%
+\contentsline {figure}{\numberline {11.5}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de classe du service de gestion académique}}{75}{figure.caption.19}%
+\contentsline {figure}{\numberline {11.6}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de classe du service de messagerie}}{76}{figure.caption.20}%
+\contentsline {figure}{\numberline {11.7}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de classe du service de gestion multimédia}}{78}{figure.caption.21}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {13.1}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux de communication entre les microservices du backend}}{88}{figure.caption.22}%
+\contentsline {figure}{\numberline {13.2}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux d'envoi de notification}}{89}{figure.caption.23}%
+\contentsline {figure}{\numberline {13.3}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux d'établissement de la connexion SSE}}{90}{figure.caption.24}%
+\contentsline {figure}{\numberline {13.4}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux de notification externe}}{93}{figure.caption.25}%
+\contentsline {figure}{\numberline {13.5}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux de journalisation centralisé}}{94}{figure.caption.26}%
+\contentsline {figure}{\numberline {13.6}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux de configuration académique}}{96}{figure.caption.27}%
+\contentsline {figure}{\numberline {13.7}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux flux d’enregistrement}}{96}{figure.caption.28}%
+\contentsline {figure}{\numberline {13.8}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux de téléversement}}{99}{figure.caption.29}%
+\contentsline {figure}{\numberline {13.9}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux de récupération}}{100}{figure.caption.30}%
+\contentsline {figure}{\numberline {13.10}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux de suppression}}{100}{figure.caption.31}%
+\contentsline {figure}{\numberline {13.11}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux de création de contenu}}{101}{figure.caption.32}%
+\contentsline {figure}{\numberline {13.12}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux modification de contenu}}{102}{figure.caption.33}%
+\contentsline {figure}{\numberline {13.13}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux de publication}}{105}{figure.caption.34}%
+\contentsline {figure}{\numberline {13.14}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux de passation d'une evaluation}}{106}{figure.caption.35}%
+\contentsline {figure}{\numberline {13.15}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux de correction d'évaluation}}{107}{figure.caption.36}%
+\contentsline {figure}{\numberline {13.16}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux d'établissement de connexion}}{109}{figure.caption.37}%
+\contentsline {figure}{\numberline {13.17}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux d'envoi de message sans pièces jointes}}{110}{figure.caption.38}%
+\contentsline {figure}{\numberline {13.18}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux d'envoi de message avec pièces jointes}}{111}{figure.caption.39}%
+\contentsline {figure}{\numberline {13.19}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux de planification de réunion}}{113}{figure.caption.40}%
+\contentsline {figure}{\numberline {13.20}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux de participation à une réunion}}{114}{figure.caption.41}%
+\contentsline {figure}{\numberline {13.21}{\ignorespaces \xpg@aux {}{french}\ignorespaces Flux d'enregistrement de réunion}}{115}{figure.caption.42}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {14.1}{\ignorespaces \xpg@aux {}{french}\ignorespaces Modèles de données service de gestion des utilisateurs}}{118}{figure.caption.43}%
+\contentsline {figure}{\numberline {14.2}{\ignorespaces \xpg@aux {}{french}\ignorespaces Modèles de données service de journalisation}}{120}{figure.caption.44}%
+\contentsline {figure}{\numberline {14.3}{\ignorespaces \xpg@aux {}{french}\ignorespaces Modèles de données service de visioconférence}}{122}{figure.caption.45}%
+\contentsline {figure}{\numberline {14.4}{\ignorespaces \xpg@aux {}{french}\ignorespaces Modèles de données service de gestion multimédia}}{124}{figure.caption.46}%
+\contentsline {figure}{\numberline {14.5}{\ignorespaces \xpg@aux {}{french}\ignorespaces Modèles de données service de gestion académique}}{126}{figure.caption.47}%
+\contentsline {figure}{\numberline {14.6}{\ignorespaces \xpg@aux {}{french}\ignorespaces Gestion de cours}}{129}{figure.caption.48}%
+\contentsline {figure}{\numberline {14.7}{\ignorespaces \xpg@aux {}{french}\ignorespaces Gestion d'evaluation}}{133}{figure.caption.49}%
+\contentsline {figure}{\numberline {14.8}{\ignorespaces \xpg@aux {}{french}\ignorespaces Service messagerie}}{136}{figure.caption.50}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }

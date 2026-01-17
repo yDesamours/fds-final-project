@@ -1,0 +1,54 @@
+
+title Passation d'une Évaluation
+
+actor Étudiant as Client
+
+participant "Application cliente" as App
+participant "Passerelle d’API" as Gateway
+participant "Service d’évaluation" as EvalService
+participant "Base de données" as DB
+participant "Bus d’événements" as EventBus
+
+Client -> App : Demande d’accès à l’épreuve
+App -> Gateway : Requête d’accès
+Gateway -> EvalService : Vérifier accès évaluation
+
+EvalService -> DB : Vérifier droits, période,\nétat de l’épreuve
+DB --> EvalService : Résultat validation
+
+alt Accès autorisé
+    EvalService -> DB : Créer session de passation\n(état=EN_COURS, durée)
+    DB --> EvalService : Session créée
+    EvalService --> Gateway : Contenu de l’épreuve
+    Gateway --> App : Questions de l’épreuve
+    note over App
+      Les réponses sont conservées
+      côté client jusqu’à la soumission
+    end note
+
+    alt Soumission manuelle
+        Client -> App : Soumettre l’épreuve
+        App -> Gateway : Soumission des réponses
+        Gateway -> EvalService : Transmettre réponses
+    else Temps imparti écoulé
+        EvalService -> EvalService : Détection fin du temps
+        EvalService -> Gateway : Demande soumission automatique
+        Gateway -> App : Récupérer réponses saisies
+        App -> Gateway : Réponses partielles
+        Gateway -> EvalService : Transmettre réponses
+    end
+
+    EvalService -> DB : Enregistrer toutes les réponses
+    EvalService -> DB : Clôturer session\n(état=CLOTURÉE)
+    DB --> EvalService : Session clôturée
+
+    EvalService -> EventBus : Événement FinPassation
+    EvalService --> Gateway : Confirmation
+    Gateway --> App : Fin de l’épreuve
+
+else Accès refusé
+    EvalService --> Gateway : Erreur d’accès
+    Gateway --> App : Accès refusé
+end
+
+

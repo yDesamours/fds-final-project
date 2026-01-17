@@ -1,0 +1,95 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+L’architecture du logiciel décrit l’organisation des éléments qui composent le logiciel et la façon dont ils interagissent ; d’elle va dépendre la fiabilité du système. L’architecture doit être définie de manière à parfaitement s’aligner sur les objectifs fixés, les besoins metiers et les contraintes techniques dudit système. Dans notre projet, nous avons d’une part un large éventail de fonctionnalités qui en font un système complexe. D’autre part, il y a la nécessité d’en faire une application multiplateforme hautement disponible et sécurisée. La facilité de développement et de déploiement sont aussi des critères cruciaux.
+
+\section{Architecture 3-tiers}
+Il s’agit d’une architecture où les responsabilités sont distribuées sur trois niveaux :
+\begin{enumerate}
+      \item \textbf{Le serveur web pour le niveau de présentation} \\
+            Ce niveau est responsable de la gestion des requêtes et de l'hébergement du frontend.
+      \item \textbf{Le serveur d’application pour le niveau d’application} \\
+            Ce niveau héberge la logique métier du logiciel. Il traite les requêtes, manipule les données et génère les réponses.
+      \item \textbf{Le serveur de base de données pour le niveau de données} \\
+            Ce niveau est responsable du stockage des informations nécessaires au fonctionnement du logiciel. \\
+            Les niveaux d’application et de données représentent le backend de notre application.
+\end{enumerate}
+
+Nous pouvons élargir notre représentation vers ce schéma.
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.5\textwidth]{architecture0.png}
+      \caption{Architecture à trois niveaux}
+      \label{fig:architecture_trois_niveaux}
+\end{figure}
+
+\section{Architecture du Backend}
+\par À présent, nous allons nous pencher plus en détail sur le backend, tant au niveau de l’application qu’au niveau des données, afin de définir son architecture.
+\par Il existe plusieurs architectures couramment utilisées pour concevoir le backend d’une application web, les plus populaires étant l’architecture monolithique et l’architecture en microservices.
+\par Par le passé, l’architecture dominante était l’architecture monolithique. Dans ce modèle, l'ensemble du code et des fonctionnalités est implémenté dans un seul programme. À l’inverse, les microservices décomposent l’application en plusieurs programmes plus petits et indépendants les uns des autres, chacun étant responsable d’une fonction bien précise.
+\par Pour ce projet, nous avons opté pour une architecture en microservices. Plusieurs raisons nous poussent à adopter cette architecture :
+\begin{enumerate}
+      \item \textbf{La complexité du système} \\
+            Les microservices simplifient la gestion de la complexité en permettant de développer et de modifier un service sans impacter les autres.
+
+      \item \textbf{Liberté technologique} \\
+            Les microservices offrent une plus grande liberté dans le choix des technologies. Chaque service peut utiliser la technologie la plus adaptée à ses besoins, sans être contraint par un choix global.
+
+      \item \textbf{Meilleure scalabilité} \\
+            Les microservices permettent de mieux répondre aux fortes charges. Plutôt que de mettre à l’échelle toute l’application, on peut ajuster uniquement les services les plus sollicités, optimisant ainsi l’utilisation des ressources.
+
+      \item \textbf{Meilleure résilience} \\
+            Les microservices offrent une meilleure résilience. Une panne dans un service n’entraîne pas la défaillance de tout le système, garantissant ainsi une meilleure disponibilité.
+\end{enumerate}
+
+Chaque service contiendra alors la logique métier de son domaine fonctionnel et aura sa propre base de données, garantissant ainsi son indépendance et sa flexibilité. \\
+L'ensemble des fonctionnalités du système sera géré par l’ensemble de services suivants :
+\begin{enumerate}
+      \item \textbf{Passerelle API} \\
+            C’est le point d'entrée central pour la communication entre le frontend et les microservices.
+
+      \item \textbf{Service de communication externe} \\
+            Ce service gère l’envoi des notifications et des e-mails aux utilisateurs.
+
+      \item \textbf{Service de gestion des cours} \\
+            Ce service permet la création, la gestion et la visualisation des cours numériques.
+
+      \item \textbf{Service de visioconférence} \\
+            Ce service doit faciliter la communication vidéo en temps réel pour les utilisateurs.
+
+      \item \textbf{Service d’évaluations} \\
+            Ce service doit gérer les évaluations, y compris la création et la correction des examens.
+
+      \item \textbf{Service de gestion des utilisateurs} \\
+            Ce service sert à l'administration des utilisateurs.
+
+      \item \textbf{Service de gestion académique} \\
+            Gère les inscriptions, les classes, les matières et le suivi académique.
+
+      \item \textbf{Service de messagerie} \\
+            Permet la communication instantanée et la collaboration entre utilisateurs.
+
+      \item \textbf{Service de gestion des fichiers multimédias} \\
+            Gère le stockage et la distribution des fichiers multimédias.
+
+      \item \textbf{Service d’analyse de données} \\
+            Fournit des outils d’analyse pour suivre les progrès et les tendances des utilisateurs.
+
+      \item \textbf{Service de journalisation} \\
+            Gère de manière centralisée le stockage et le traitement des journaux d'événements.
+
+      \item \textbf{Service de communication interne} \\
+            Fournit un bus d'événement pour la communication asynchrone entre les services et gère l'envoi de notifications à l'application cliente.
+
+\end{enumerate}
+
+Chacun de ces services sera décrit de manière détaillée dans les chapitres qui suivent, en précisant leur rôle, leur structure interne, les technologies utilisées ainsi que leur mode d’interaction avec les autres composants du système. \\
+Le schéma ci-dessous illustre notre représentation du backend.
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.5\textwidth]{architecture1.png}
+      \caption{Architecture backend}
+      \label{fig:architecture_backend}
+\end{figure}
+
+\end{document}

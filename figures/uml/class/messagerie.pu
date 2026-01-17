@@ -1,0 +1,106 @@
+' =======================
+' ====== CLASSES ========
+' =======================
+
+class Conversation {
+  +ObjectId _id
+  +Date horodatage
+  +Integer[] administrateurs
+  +Integer[] participants
+  +initierConversation(
+  participants :[*]Integer,
+  administrateurs :[*]Integer,
+  metadonnee : Metadonnee = null
+) : Conversation
+
+
+}
+
+class Metadonnee {
+  String type
+  String nom
+  Integer classe_id
+  Integer groupe_id
+}
+
+class DernierMessage {
+  String contenu
+  Integer auteur
+  Date horodatage
+}
+
+Conversation *-- Metadonnee
+Conversation *-- DernierMessage
+
+
+' ==========================
+' ====== SEAU MESSAGES =====
+' ==========================
+
+class SeauMessage {
+  ObjectId _id
+  ObjectId conversation_id
+  Date horodatage
+  Integer nombre_message
+}
+
+class Message {
+  ObjectId id
+  Integer auteur
+  Date horodatage
+  String contenu
+  +posterMessage(idConvo:ObjectId,m:Message):void
+}
+
+class Fichier {
+  String type
+  String url
+}
+
+class Statut {
+  Integer[] recu_par
+  Integer[] lu_par
+}
+
+SeauMessage *-- "0..*" Message
+Message *-- "0..*" Fichier
+Message *-- Statut
+
+
+' Relation logique avec Conversation
+Conversation "1" -- "0..*" SeauMessage
+
+
+' =======================
+' ====== FORUMS =========
+' =======================
+
+class Forum {
+  ObjectId _id
+  String titre
+  String[] sujets
+  Integer createur
+  Date horodatage
+  Boolean est_ouvert
+  +creerForum(String titre, Boolean:est_ouvert):Forum
+}
+
+class ForumPoste {
+  ObjectId _id
+  ObjectId forum_id
+  ObjectId parent_id
+  Integer auteur
+  Text contenu
+  Date horodatage
+}
+
+Forum "1" -- "0..*" ForumPoste
+
+' Auto-référence pour réponses
+ForumPoste "1" -- "0..*" ForumPoste : répond à
+
+
+' Fichiers attachés aux posts
+ForumPoste *-- "0..*" Fichier
+
+

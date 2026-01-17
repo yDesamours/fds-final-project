@@ -1,0 +1,31 @@
+%% ============================================================
+%% Mise en page
+%% ============================================================
+
+% Marges
+\setlength{\oddsidemargin}{-0.2cm}
+\setlength{\evensidemargin}{-0.2cm}
+\setlength{\textwidth}{16.2cm}
+
+% Paragraphes
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+% Flottants
+\floatplacement{figure}{H}
+
+\setlist[itemize]{%
+    nosep,                   % Supprime tous les espaces verticaux (topsep, partopsep, itemsep, parsep)
+    topsep=0.2em,            % Ajoute un micro-espace avant la liste pour la lisibilité
+    itemsep=0.1em,           % Espace minimal entre les puces
+    leftmargin=*,            % Aligne les puces sur la marge de gauche (gain de place horizontal)
+    label=\textbullet        % Définit la puce standard
+}
+
+\setlist[enumerate]{%
+    nosep,
+    topsep=0.2em,
+    itemsep=0.1em,
+    leftmargin=*,
+    font=\bfseries           % Met les numéros en gras par défaut
+}

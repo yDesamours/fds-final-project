@@ -1,0 +1,213 @@
+Ce chapitre décrit le fonctionnement interne du service d’évaluation ainsi que les flux techniques associés. Après avoir présenté les composants de la plateforme dans le chapitre précédent, nous détaillons ici l’architecture du service, les interfaces exposées, les principes de fonctionnement et les principaux scénarios d’utilisation.
+
+\subsection{Architecture du service}
+
+Le service d’évaluation repose sur deux composants principaux :
+
+\begin{itemize}
+    \item \textbf{Application d’évaluation (backend)} \\
+          Elle implémente la logique métier liée aux évaluations, notamment la création, la passation, la correction, la publication des résultats et le contrôle des règles pédagogiques et temporelles.
+          Elle expose une API REST utilisée par les applications clientes ainsi que par les autres services de la plateforme.
+
+    \item \textbf{Base de données} \\
+          Elle assure la persistance des données relatives aux évaluations, aux tentatives des étudiants, aux réponses enregistrées et aux résultats obtenus.
+          Elle garantit la cohérence des données, la traçabilité des actions et la reprise d’état en cas d’interruption du service.
+\end{itemize}
+
+\subsection{Interfaces exposées et intégrations}
+
+Le service d’évaluation expose et consomme les interfaces suivantes :
+
+\begin{itemize}
+    \item \textbf{API REST} \\
+          Utilisée pour :
+          \begin{itemize}
+              \item la création et la gestion des évaluations ;
+              \item l’accès aux épreuves par les étudiants ;
+              \item la soumission des réponses ;
+              \item la consultation des résultats.
+          \end{itemize}
+
+    \item \textbf{Bus d’événements / service de communication interne} \\
+          Utilisé pour publier des événements liés au cycle de vie des évaluations, tels que la publication d’une épreuve ou la mise à disposition des résultats.
+
+    \item \textbf{Services externes}
+          \begin{itemize}
+              \item \textbf{Service de gestion des fichiers} : utilisé pour le stockage et l’accès aux ressources associées aux questions ;
+              \item \textbf{Service de communication externe} : utilisé pour l’envoi de notifications aux utilisateurs.
+          \end{itemize}
+\end{itemize}
+
+\subsection{Principes de fonctionnement}
+
+Sur le plan technique, le service d’évaluation repose sur les principes suivants :
+
+\begin{itemize}
+    \item \textbf{Persistance fiable des données} \\
+          Les réponses et tentatives sont enregistrées de manière incrémentale afin de limiter les pertes de données en cas d’incident.
+
+    \item \textbf{Gestion stricte du temps} \\
+          Les durées des épreuves sont contrôlées côté serveur afin de garantir l’équité entre les participants.
+
+    \item \textbf{Traçabilité des actions} \\
+          Les événements significatifs (début de passation, soumission, correction, publication) sont systématiquement journalisés.
+
+    \item \textbf{Découplage par événements} \\
+          Les notifications et traitements transverses sont déclenchés via des événements, limitant ainsi les dépendances directes entre services.
+\end{itemize}
+
+\subsection{Flux principaux du service}
+
+Le fonctionnement du service d’évaluation s’articule autour de trois flux techniques majeurs :
+
+\begin{itemize}
+    \item le flux de création et de publication d’une évaluation ;
+    \item le flux de passation d’une évaluation par un étudiant ;
+    \item le flux de correction et de publication des résultats.
+\end{itemize}
+
+\subsubsection{Flux de Création et Publication d'une Évaluation}
+
+\paragraph{Objectif du flux}
+Orchestrer les échanges entre les composants du système afin de créer et persister une évaluation, incluant les ressources fichiers associées, via une passerelle unique d’accès aux services backend.
+
+\paragraph{Composants impliqués}
+\begin{itemize}
+    \item Application cliente ;
+    \item Passerelle d’API ;
+    \item Service de gestion des fichiers ;
+    \item Service de gestion des évaluations ;
+    \item Base de données ;
+    \item Système de messagerie / événements.
+\end{itemize}
+
+\paragraph*{Phase 1 : Gestion des Ressources Multimédias}
+Avant de créer l'évaluation elle-même, le système prépare les fichiers (images, documents, vidéos) nécessaires.
+
+\begin{itemize}
+    \item \textbf{Upload et Routage :} L'enseignant téléverse les fichiers via la \textit{Passerelle d'API}, qui les redirige immédiatement vers le \textit{Service de gestion des fichiers}.
+    \item \textbf{Stockage et Indexation :} Le service stocke physiquement les ressources et génère des \textbf{URLs d'accès} ou des identifiants uniques. Ces références sont renvoyées à l'interface client pour la suite du processus.
+\end{itemize}
+
+\paragraph*{Phase 2 : Composition et Validation Métier}
+Une fois les ressources prêtes, l'évaluation peut être formellement créée.
+
+\begin{itemize}
+    \item \textbf{Assemblage des données :} L'application cliente combine le contenu textuel (format JSON) avec les URLs des fichiers précédemment obtenues.
+    \item \textbf{Soumission :} Cette charge utile complète est transmise au \textit{Service d'évaluation} via la passerelle.
+    \item \textbf{Contrôle d'intégrité :} Le service effectue une double validation : \textbf{technique} (structure du schéma) et \textbf{métier} (validité des paramètres et des liens associés).
+\end{itemize}
+
+\paragraph*{Phase 3 : Persistance et Communication Système}
+C'est l'étape de finalisation qui garantit la cohérence des données à travers la plateforme.
+
+\begin{itemize}
+    \item \textbf{Persistance :} L'évaluation et l'intégralité de ses questions sont enregistrées de façon permanente dans la \textit{Base de données}.
+    \item \textbf{Notification asynchrone :} Le service émet un événement \texttt{ÉvaluationCréée} sur le \textit{Bus d'événements}. Cela permet d'informer les micro-services tiers (notifications, moteurs de recherche) sans bloquer l'expérience utilisateur.
+    \item \textbf{Confirmation :} Un message de succès est renvoyé à l'enseignant, confirmant que l'évaluation est désormais disponible et opérationnelle.
+\end{itemize}
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/flux/creation-evaluation.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Flux de publication}
+    \label{seq:pub_eval}
+\end{figure}
+
+
+\subsubsection{Flux technique de passation d’une évaluation}
+
+\paragraph{Objectif du flux}
+Permettre la passation d’une évaluation en temps réel, assurer l’enregistrement progressif des réponses et publier les événements associés via la passerelle d’accès aux services backend.
+
+\paragraph{Composants impliqués}
+\begin{itemize}
+    \item Application cliente ;
+    \item Passerelle d’API ;
+    \item Service d’évaluation ;
+    \item Base de données ;
+    \item Système de messagerie / événements.
+\end{itemize}
+
+
+\subsection*{Phase 1 : Contrôle d'Accès et Initialisation}
+Avant d'exposer le contenu de l'épreuve, le système vérifie la légitimité de la requête.
+
+\begin{itemize}
+    \item \textbf{Vérification des droits :} L'Étudiant sollicite l'accès via l'\textit{Application cliente}. Le \textit{Service d'évaluation} interroge la \textit{Base de données} pour valider les droits d'accès, la période de validité et l'état actuel de l'épreuve.
+    \item \textbf{Création de session :} Si l'accès est autorisé, le service initialise une session de passation (état \texttt{EN\_COURS}) avec une contrainte de durée spécifique.
+    \item \textbf{Récupération du contenu :} Les questions et ressources associées sont transmises à l'application cliente pour l'affichage.
+\end{itemize}
+
+\subsection*{Phase 2 : Déroulement et Soumission}
+Le flux gère deux scénarios de finalisation de l'épreuve :
+
+\begin{itemize}
+    \item \textbf{Soumission manuelle :} L'étudiant transmet volontairement ses réponses via la \textit{Passerelle d'API} avant la fin du temps imparti.
+    \item \textbf{Temps imparti écoulé :} En cas de dépassement du délai, le \textit{Service d'évaluation} détecte automatiquement la fin du temps. Il force la récupération des réponses partielles conservées côté client pour garantir qu'aucun travail n'est perdu.
+\end{itemize}
+
+\subsection*{Phase 3 : Clôture et Notification}
+Une fois les réponses collectées, le système sécurise les données et informe l'écosystème.
+
+\begin{itemize}
+    \item \textbf{Persistance finale :} Toutes les réponses sont enregistrées de manière permanente en base de données.
+    \item \textbf{Verrouillage de session :} La session de passation est officiellement clôturée (état \texttt{CLOTURÉE}), empêchant toute modification ultérieure.
+    \item \textbf{Événement de fin :} Un événement \texttt{FinPassation} est publié sur le \textit{Bus d'événements} pour déclencher les processus de correction ou de notification.
+    \item \textbf{Confirmation :} L'étudiant reçoit une confirmation visuelle de la fin de son épreuve.
+\end{itemize}
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/flux/passation-evaluation.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Flux de passation d'une evaluation}
+    \label{seq:pass_lesson}
+
+\end{figure}
+
+\subsubsection{Flux technique de correction et de publication des résultats}
+
+\paragraph{Objectif du flux}
+Ce processus assure la consolidation des évaluations en traitant les corrections automatisées et manuelles, calcule les scores finaux et gère la stratégie de publication des résultats.
+
+\subsection*{Phase 1 : Récupération et Correction Automatique}
+Le processus commence par l'extraction des données et le traitement des questions fermées.
+
+\begin{itemize}
+    \item \textbf{Extraction des réponses :} L'Enseignant sollicite la correction via l'\textit{Application cliente}. Le \textit{Service de gestion des évaluations} récupère les copies stockées dans la \textit{Base de données} via la \textit{Passerelle d'API}.
+    \item \textbf{Correction QCM/Vrai-Faux :} Le service exécute immédiatement la correction automatique pour les questions à choix multiples et enregistre ces notes préliminaires.
+\end{itemize}
+
+\subsection*{Phase 2 : Évaluation Humaine}
+Pour chaque copie nécessitant une intervention, l'enseignant intervient pour les questions ouvertes.
+
+\begin{itemize}
+    \item \textbf{Saisie manuelle :} Pour chaque copie concernée, l'enseignant saisit les notes manuellement sur l'interface.
+    \item \textbf{Transmission et Persistance :} Ces notes sont transmises au service via la passerelle et enregistrées pour compléter le dossier de l'étudiant.
+\end{itemize}
+
+\subsection*{Phase 3 : Consolidation et Publication}
+Une fois toutes les composantes de la note réunies, le système finalise le processus.
+
+\begin{itemize}
+    \item \textbf{Calcul du score final :} Le service combine les notes automatiques et manuelles, calcule la note globale et valide les résultats.
+    \item \textbf{Stratégie de diffusion :} Selon le choix de l'enseignant, le système marque les résultats comme \textit{publiés immédiatement} ou \textit{planifiés} pour une date ultérieure.
+    \item \textbf{Notification système :} Un événement \texttt{PublicationRésultats} est émis sur le \textit{Bus d'événements} pour alerter les autres modules (services de messagerie, bulletins, etc.).
+\end{itemize}
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/flux/planification-meeting.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Flux de correction d'évaluation}
+    \label{seq:corriger_eval}
+
+\end{figure}

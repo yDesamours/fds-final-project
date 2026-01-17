@@ -1,0 +1,55 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Le \textbf{service de gestion académique (SGA)} assure la structuration et la gestion des éléments fondamentaux de l’organisation pédagogique. Il définit le référentiel central au sein duquel évoluent les enseignants et les apprenants en orchestrant les relations entre les filières, les matières et les classes.
+
+\subsection{Fonctionnalités}
+
+\begin{enumerate}
+    \item \textbf{Structuration des parcours éducatifs}
+          \begin{itemize}[label=-]
+              \item L’administrateur définit l’architecture globale de l’établissement en créant des cycles (ex. : Secondaire, Supérieur) et des filières académiques (ex. : Sciences informatiques, Gestion).
+          \end{itemize}
+
+    \item \textbf{Gestion des échelons et niveaux}
+          \begin{itemize}[label=-]
+              \item Au sein de chaque cycle ou filière, l’administrateur configure les étapes de progression, telles que les années d'études ou les semestres.
+          \end{itemize}
+
+    \item \textbf{Référentiel des matières}
+          \begin{itemize}[label=-]
+              \item Le service permet de centraliser le catalogue des matières pouvant être enseignées au sein de l'institution, indépendamment de leur affectation immédiate à une classe.
+          \end{itemize}
+
+    \item \textbf{Définition des unités de cours}
+          \begin{itemize}[label=-]
+              \item L’administrateur instancie les cours en associant une matière à un échelon spécifique du système (ex. : « Mathématiques » pour le niveau « Première année »).
+          \end{itemize}
+
+    \item \textbf{Constitution des classes et assignation}
+          \begin{itemize}[label=-]
+              \item La création d’une classe résulte de l’assignation d’un cours à un enseignant pour une année académique donnée. Cette relation est dynamique et peut être révisée par l’administrateur en cas de changement de corps professoral.
+          \end{itemize}
+
+    \item \textbf{Gestion des effectifs (Inscriptions)}
+          \begin{itemize}[label=-]
+              \item L’administrateur gère l'enrôlement des étudiants dans les classes. Cette affectation constitue le point de contrôle des droits d'accès : elle autorise l'apprenant à consulter les ressources, participer aux visioconférences et soumettre des évaluations spécifiques à sa classe.
+          \end{itemize}
+\end{enumerate}
+
+
+
+\subsection{Modélisation structurelle}
+Les diagrammes de classes présentés ci-après décrivent le modèle structurel du service à travers ses classes, leurs responsabilités et leurs relations.
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/class/sga.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Diagramme de classe du service de gestion académique}
+    \label{fig:diagramme_classe_sga}
+\end{figure}
+
+\end{document}

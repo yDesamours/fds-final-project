@@ -1,0 +1,96 @@
+
+  class Evaluations {
+ 
+  +id : int
+  +titre : varchar
+  +type: varchar
+  +description : varchar
+  +date_ouverture : timestamp
+  +date_fermeture : timestamp
+  +duree_minutes : timestamp
+  +est_publie : bool
+  +assigne_classe : bool
+    +date_creation : timestamp
+  +date_mise_a_jour : timestamp
+  +cours_id : int
+  +module_id : int
+
++creerEvaluation(e :Evaluation):Evaluation
++modifierEvaluation(id :int):Evaluation
++publierEvaluation(id:int):boolean
++annulerEvaluation(id :int):void
++passerEvaluation(id:int):void
++soumettreReponseEvaluation(id:int):void
++corrigerEvaluation(id:int):void
++consulterCorrection(id:int):void
+}
+
+class Question {
+  +id : int
+  +evaluation_id : int
+  +enonce : varchar
+  +directive : varchar
+  +type : VARCHAR
+  +options : enum
+  +points : decimal
+  +ordre : INT
+  +date_creation : timestamp
+  +ajouterQuestion(q:Question):Question
+  +repondreQuestion(idQuestion:int,r:Reponse):void
+  +modifierReponse(id:int,r:Reponse):Reponse
+
+}
+
+class EvaluationAssignation {
+  +id : int
+  +evaluation_id : int
+  +groupe_id : int
+  +eleve_id : int
+  +est_supprime : boolean
+  +modifierAssignation(id:int, modif:int):void
+}
+
+class Tentative {
+  +id : int
+  +evaluation_id : int
+  +etudiant_id : int
+  +date_debut : timestamp
+  +date_tentative : timestamp
+  +statut : VARCHAR
+  +feedback_global : varchar
+  +tentative_numero : INT
+  +date_creation : timestamp
+}
+
+class Reponse {
+  +id : int
+  +tentative_id : int
+  +question_id : int
+  +reponse : enum
+  +est_correcte : boolean
+  +points_obtenus : decimal
+  +date_creation : timestamp
+
+
+}
+
+' =========================
+'  RELATIONS (FK)
+' =========================
+
+' Evaluation contient Questions
+Evaluations "1" -- "0..*" Question 
+
+' Evaluation assignée à groupes/élèves
+Evaluations "1" -- "0..*" EvaluationAssignation 
+
+' Evaluation possède tentatives
+Evaluations "1" -- "0..*" Tentative 
+
+' tentative possède Réponses
+Tentative "1" -- "0..*" Reponse 
+
+' Question reliée aux réponses
+Question "1" -- "0..*" Reponse 
+
+

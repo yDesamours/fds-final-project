@@ -1,0 +1,56 @@
+
+' =========================
+' ENUMS
+' =========================
+enum ResultatAction {
+  SUCCES
+  BLOQUE
+  ECHEC
+}
+
+enum GraviteLog {
+  INFO
+  AVERTISSEMENT
+  ERREUR
+}
+
+' =========================
+' CLASSES
+' =========================
+
+
+class ActionsUtilisateur {
+  +id : BIGINT
+  +horodatage : DATETIME
+  +nom_service : VARCHAR
+  +type_evenement : VARCHAR
+  +resultat : ResultatAction
+  +contexte : JSON
+  +identifiant_trace : VARCHAR
+  +adresse_ip_origine : VARCHAR
+  +agent_utilisateur : TEXT
+   +recupererInfo(id:int):ActionsUtilisateur
+}
+
+class ActionsSysteme {
+  +id : BIGINT
+  +type : VARCHAR
+  +contexte : JSON
+  +horodatage : DATETIME
+  +service : VARCHAR
+  +resultat : ResultatAction
+   +recupererInfo(id:int):ActionsSysteme
+}
+
+class LogsSysteme {
+  +id : BIGINT
+  +service : VARCHAR
+  +stacktrace : TEXT
+  +gravite : GraviteLog
+  +horodatage : DATETIME
+  +recupererInfo(id:int):LogsSysteme
+}
+
+
+
+

@@ -1,0 +1,303 @@
+\xpg@aux {}{french}
+\xpg@aux {}{french}
+\contentsline {chapter}{Préface}{1}{chapter*.1}%
+\addvspace {1em}
+\contentsline {chapter}{Abstract}{3}{chapter*.2}%
+\contentsline {chapter}{Remerciement}{5}{chapter*.3}%
+\contentsline {chapter}{\numberline {1}Introduction}{13}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Limites du projet}{14}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Contraintes}{14}{section.1.2}%
+\contentsline {chapter}{\numberline {2}Enseignement}{15}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Les objectifs de l’enseignement}{15}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Transmission de la connaissance et transfert de compétences}{15}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Formation de la pensée critique}{15}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Développement des aptitudes sociales et comportementales}{16}{subsection.2.1.3}%
+\contentsline {section}{\numberline {2.2}La pédagogie nouvelle}{16}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Principe de la pédagogie nouvelle}{16}{subsection.2.2.1}%
+\contentsline {section}{\numberline {2.3}L’enseignement en ligne}{16}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Histoire}{16}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Comparaison avec les approches traditionnelle et nouvelle}{17}{subsection.2.3.2}%
+\contentsline {chapter}{\numberline {3}Enseignement en ligne}{19}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Définition de l’enseignement en ligne}{19}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Pourquoi enseigner en ligne ?}{19}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Caractéristiques de l’enseignement en ligne}{19}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Avantages de l'enseignement en ligne}{20}{section.3.4}%
+\contentsline {section}{\numberline {3.5}L’enseignement en ligne dans les établissements scolaires}{20}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Catégorisation des solutions existantes}{21}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Le cas d'Haïti}{21}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Consid\'erations Technologiques}{23}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Internet}{23}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Les services d’Internet}{23}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}La notion de protocole}{24}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Le World Wide Web}{24}{subsection.4.1.3}%
+\contentsline {subsubsection}{Présentation générale}{24}{subsection.4.1.3}%
+\contentsline {subsubsection}{Les sites web}{24}{subsection.4.1.3}%
+\contentsline {subsubsection}{Les technologies du Web}{24}{subsection.4.1.3}%
+\contentsline {paragraph}{Le HTML}{24}{subsection.4.1.3}%
+\contentsline {paragraph}{Le JavaScript}{25}{subsection.4.1.3}%
+\contentsline {paragraph}{Le CSS}{25}{subsection.4.1.3}%
+\contentsline {subsubsection}{Le navigateur}{25}{subsection.4.1.3}%
+\contentsline {subsubsection}{Le serveur web}{25}{subsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.1.4}L’URL}{25}{subsection.4.1.4}%
+\contentsline {subsubsection}{Le nom de domaine}{26}{subsection.4.1.4}%
+\contentsline {subsubsection}{HTTP et HTTPS}{26}{subsection.4.1.4}%
+\contentsline {subsubsection}{Les applications web}{26}{subsection.4.1.4}%
+\contentsline {subsection}{\numberline {4.1.5}Le format JSON}{26}{subsection.4.1.5}%
+\contentsline {section}{\numberline {4.2}Les bases de données}{27}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}SGBD}{27}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Modèles de base de données}{27}{subsection.4.2.2}%
+\contentsline {subsubsection}{Le modèle relationnel}{27}{subsection.4.2.2}%
+\contentsline {paragraph}{Avantages du modèle relationnel}{27}{subsection.4.2.2}%
+\contentsline {paragraph}{SQL}{28}{subsection.4.2.2}%
+\contentsline {subsubsection}{Le modèle NoSQL}{28}{subsection.4.2.2}%
+\contentsline {paragraph}{Avantages du modèle NoSQL}{28}{subsection.4.2.2}%
+\contentsline {section}{\numberline {4.3}Cloud Computing}{28}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Présentation du cloud computing}{28}{subsection.4.3.1}%
+\contentsline {section}{\numberline {4.4}La conteneurisation}{29}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Présentation g\'en\'erale du système}{31}{chapter.5}%
+\contentsline {chapter}{\numberline {6}Méthodologie Générale}{33}{chapter.6}%
+\contentsline {chapter}{\numberline {7}Cahier de charge}{35}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Besoins fonctionnels}{35}{section.7.1}%
+\contentsline {subsection}{\numberline {7.1.1}Administration et Gestion des Comptes}{35}{subsection.7.1.1}%
+\contentsline {subsection}{\numberline {7.1.2}Enseignement et Diffusion}{35}{subsection.7.1.2}%
+\contentsline {subsection}{\numberline {7.1.3}Collaboration et Communication}{36}{subsection.7.1.3}%
+\contentsline {subsection}{\numberline {7.1.4}Évaluation et Suivi}{36}{subsection.7.1.4}%
+\contentsline {section}{\numberline {7.2}Besoins non fonctionnels}{36}{section.7.2}%
+\contentsline {chapter}{\numberline {8}Description technique d\'etaill\'ee}{37}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Sécurité}{37}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Accessibilité (A11y)}{38}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Résilience et Mode Dégradé (PWA)}{38}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Journalisation et Observabilité}{39}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Qualité Logicielle : Test Driven Development (TDD)}{39}{section.8.5}%
+\contentsline {subsection}{\numberline {8.5.1}Cycle Red-Green-Refactor}{39}{subsection.8.5.1}%
+\contentsline {section}{\numberline {8.6}Architecture Cloud-Native}{39}{section.8.6}%
+\contentsline {subsection}{\numberline {8.6.1}Conteneurisation (Docker)}{39}{subsection.8.6.1}%
+\contentsline {subsection}{\numberline {8.6.2}Services Managés}{39}{subsection.8.6.2}%
+\contentsline {part}{I\hspace {1em}Conception}{41}{section*.8}%
+\contentsline {chapter}{\numberline {9}Cas d’utilisation}{43}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Module de Gestion d’accès}{43}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Module Configuration}{46}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Module de Gestion des Cours}{51}{section.9.3}%
+\contentsline {section}{\numberline {9.4}Module de Gestion des Évaluations}{54}{section.9.4}%
+\contentsline {chapter}{\numberline {10}Architecture logicielle}{57}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Architecture 3-tiers}{57}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Architecture du Backend}{58}{section.10.2}%
+\contentsline {chapter}{\numberline {11}Description des services}{61}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Application cliente (Frontend)}{61}{section.11.1}%
+\contentsline {subsection}{\numberline {11.1.1}Segmentation des Interfaces Utilisateurs}{61}{subsection.11.1.1}%
+\contentsline {subsection}{\numberline {11.1.2}Navigation et Ergonomie}{62}{subsection.11.1.2}%
+\contentsline {section}{\numberline {11.2}Passerelle API}{62}{section.11.2}%
+\contentsline {subsection}{Passerelle API}{62}{section.11.2}%
+\contentsline {subsection}{\numberline {11.2.1}Fonctionnalités de la passerelle API}{62}{subsection.11.2.1}%
+\contentsline {paragraph}{Principe de fonctionnement :}{63}{Item.43}%
+\contentsline {paragraph}{Règles de validation :}{63}{Item.43}%
+\contentsline {subsection}{\numberline {11.2.2}Caractéristiques générales :}{63}{subsection.11.2.2}%
+\contentsline {section}{\numberline {11.3}Service de découverte}{64}{section.11.3}%
+\contentsline {subsection}{Service de découverte}{64}{section.11.3}%
+\contentsline {subsection}{\numberline {11.3.1}Fonctionnement général du service de découverte}{64}{subsection.11.3.1}%
+\contentsline {subsection}{\numberline {11.3.2}Fonctionnalités offertes aux autres services}{64}{subsection.11.3.2}%
+\contentsline {subsection}{\numberline {11.3.3}Avantages pour l'architecture microservices}{65}{subsection.11.3.3}%
+\contentsline {section}{\numberline {11.4}Service de communication externe}{65}{section.11.4}%
+\contentsline {subsection}{Service de communication externe}{65}{section.11.4}%
+\contentsline {subsection}{\numberline {11.4.1}Rôle du service}{65}{subsection.11.4.1}%
+\contentsline {subsection}{\numberline {11.4.2}Principe de fonctionnement}{66}{subsection.11.4.2}%
+\contentsline {subsection}{\numberline {11.4.3}Caractéristiques générales}{66}{subsection.11.4.3}%
+\contentsline {section}{\numberline {11.5}Service de communication interne}{66}{section.11.5}%
+\contentsline {subsection}{Service de communication interne}{66}{section.11.5}%
+\contentsline {subsection}{\numberline {11.5.1}Rôle du service dans le système}{66}{subsection.11.5.1}%
+\contentsline {subsection}{\numberline {11.5.2}Communication interne entre services}{67}{subsection.11.5.2}%
+\contentsline {subsection}{\numberline {11.5.3}Diffusion des notifications vers l’application web}{67}{subsection.11.5.3}%
+\contentsline {subsection}{\numberline {11.5.4}Cache distribué}{67}{subsection.11.5.4}%
+\contentsline {section}{\numberline {11.6}Service de gestion des cours}{68}{section.11.6}%
+\contentsline {subsection}{Service de gestion des cours}{68}{section.11.6}%
+\contentsline {subsection}{\numberline {11.6.1}Fonctionnalités}{68}{subsection.11.6.1}%
+\contentsline {subsection}{\numberline {11.6.2}Modélisation structurelle}{69}{subsection.11.6.2}%
+\contentsline {section}{\numberline {11.7}Service de visioconférence}{69}{section.11.7}%
+\contentsline {subsection}{Service de visioconférence}{69}{section.11.7}%
+\contentsline {subsection}{\numberline {11.7.1}Principe de fonctionnement}{69}{subsection.11.7.1}%
+\contentsline {subsection}{\numberline {11.7.2}Fonctionnalités}{70}{subsection.11.7.2}%
+\contentsline {subsection}{\numberline {11.7.3}Caractéristiques générales}{70}{subsection.11.7.3}%
+\contentsline {subsection}{\numberline {11.7.4}Modélisation structurelle}{70}{subsection.11.7.4}%
+\contentsline {section}{\numberline {11.8}Service de gestion des utilisateurs}{70}{section.11.8}%
+\contentsline {subsection}{Service de gestion des utilisateurs}{70}{section.11.8}%
+\contentsline {subsection}{\numberline {11.8.1}Fonctionnalités}{71}{subsection.11.8.1}%
+\contentsline {subsubsection}{Gestion des comptes}{71}{subsection.11.8.1}%
+\contentsline {paragraph}{Création et activation de comptes}{71}{subsection.11.8.1}%
+\contentsline {paragraph}{Modification et mise à jour}{71}{subsection.11.8.1}%
+\contentsline {paragraph}{Suspension et suppression}{71}{subsection.11.8.1}%
+\contentsline {subsubsection}{Sécurité des secrets (Mots de passe)}{71}{subsection.11.8.1}%
+\contentsline {subsubsection}{Authentification et contrôle d'accès}{72}{subsection.11.8.1}%
+\contentsline {paragraph}{Mécanisme de session}{72}{subsection.11.8.1}%
+\contentsline {paragraph}{Déconnexion}{72}{subsection.11.8.1}%
+\contentsline {subsubsection}{Gestion des préférences et personnalisation}{72}{subsection.11.8.1}%
+\contentsline {subsection}{\numberline {11.8.2}Modélisation structurelle}{72}{subsection.11.8.2}%
+\contentsline {section}{\numberline {11.9}Service d’évaluation}{72}{section.11.9}%
+\contentsline {subsection}{Service d’évaluation}{72}{section.11.9}%
+\contentsline {subsection}{\numberline {11.9.1}Fonctionnalités}{73}{subsection.11.9.1}%
+\contentsline {subsection}{\numberline {11.9.2}Modélisation structurelle}{74}{subsection.11.9.2}%
+\contentsline {section}{\numberline {11.10}Service de gestion académique}{74}{section.11.10}%
+\contentsline {subsection}{Service de gestion académique}{74}{section.11.10}%
+\contentsline {subsection}{\numberline {11.10.1}Fonctionnalités}{74}{subsection.11.10.1}%
+\contentsline {subsection}{\numberline {11.10.2}Modélisation structurelle}{75}{subsection.11.10.2}%
+\contentsline {section}{\numberline {11.11}Service de messagerie}{75}{section.11.11}%
+\contentsline {subsection}{Service de messagerie}{75}{section.11.11}%
+\contentsline {subsection}{\numberline {11.11.1}Types de conversations prises en charge}{75}{subsection.11.11.1}%
+\contentsline {subsection}{\numberline {11.11.2}Fonctionnalités principales}{75}{subsection.11.11.2}%
+\contentsline {subsection}{\numberline {11.11.3}Caractéristiques techniques et sécurité}{76}{subsection.11.11.3}%
+\contentsline {subsection}{\numberline {11.11.4}Modélisation structurelle}{76}{subsection.11.11.4}%
+\contentsline {section}{\numberline {11.12}Service de fichiers multimédia}{76}{section.11.12}%
+\contentsline {subsection}{Service de fichiers multimédia}{76}{section.11.12}%
+\contentsline {subsection}{\numberline {11.12.1}Principe de fonctionnement}{76}{subsection.11.12.1}%
+\contentsline {subsection}{\numberline {11.12.2}Fonctionnalités}{77}{subsection.11.12.2}%
+\contentsline {subsection}{\numberline {11.12.3}Types de fichiers pris en charge}{77}{subsection.11.12.3}%
+\contentsline {subsection}{\numberline {11.12.4}Caractéristiques générales}{77}{subsection.11.12.4}%
+\contentsline {subsection}{\numberline {11.12.5}Modélisation structurelle}{77}{subsection.11.12.5}%
+\contentsline {section}{\numberline {11.13}Service d’analyse de données}{78}{section.11.13}%
+\contentsline {subsection}{Service d’analyse de données}{78}{section.11.13}%
+\contentsline {chapter}{\numberline {12}Choix technologiques}{81}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Technologies frontend}{81}{section.12.1}%
+\contentsline {subsection}{\numberline {12.1.1}React JS}{81}{subsection.12.1.1}%
+\contentsline {subsection}{\numberline {12.1.2}Tailwind CSS}{82}{subsection.12.1.2}%
+\contentsline {subsection}{\numberline {12.1.3}React Router}{82}{subsection.12.1.3}%
+\contentsline {subsection}{\numberline {12.1.4}Zustand}{82}{subsection.12.1.4}%
+\contentsline {section}{\numberline {12.2}Technologies backend}{82}{section.12.2}%
+\contentsline {subsection}{\numberline {12.2.1}Spring Boot}{82}{subsection.12.2.1}%
+\contentsline {subsection}{\numberline {12.2.2}Go (Golang)}{83}{subsection.12.2.2}%
+\contentsline {section}{\numberline {12.3}Bases de données}{83}{section.12.3}%
+\contentsline {subsection}{\numberline {12.3.1}PostgreSQL}{83}{subsection.12.3.1}%
+\contentsline {subsection}{\numberline {12.3.2}MongoDB}{83}{subsection.12.3.2}%
+\contentsline {subsection}{\numberline {12.3.3}Redis}{83}{subsection.12.3.3}%
+\contentsline {section}{\numberline {12.4}Communication et Services tiers}{84}{section.12.4}%
+\contentsline {subsection}{\numberline {12.4.1}WebSocket}{84}{subsection.12.4.1}%
+\contentsline {subsection}{\numberline {12.4.2}Jitsi}{84}{subsection.12.4.2}%
+\contentsline {section}{\numberline {12.5}Qualité et Infrastructure}{84}{section.12.5}%
+\contentsline {subsection}{\numberline {12.5.1}Tests}{84}{subsection.12.5.1}%
+\contentsline {subsection}{\numberline {12.5.2}Docker}{84}{subsection.12.5.2}%
+\contentsline {subsection}{\numberline {12.5.3}AWS (Amazon Web Services)}{84}{subsection.12.5.3}%
+\contentsline {subsection}{\numberline {12.5.4}ClamAV}{85}{subsection.12.5.4}%
+\contentsline {chapter}{\numberline {13}Fonctionnement et flux des services}{87}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Fonctionnement et flux techniques du service de communication interne}{87}{section.13.1}%
+\contentsline {subsection}{\numberline {13.1.1}Architecture technique}{87}{subsection.13.1.1}%
+\contentsline {subsection}{\numberline {13.1.2}Flux de communication inter-services}{88}{subsection.13.1.2}%
+\contentsline {subsubsection}{Principe général}{88}{subsection.13.1.2}%
+\contentsline {subsubsection}{Déroulement du flux}{88}{subsection.13.1.2}%
+\contentsline {subsection}{\numberline {13.1.3}Flux d'envoi des notifications vers l'application web}{88}{subsection.13.1.3}%
+\contentsline {subsubsection}{Principe général}{88}{subsection.13.1.3}%
+\contentsline {subsubsection}{Déroulement du flux}{88}{subsection.13.1.3}%
+\contentsline {subsection}{\numberline {13.1.4}Flux d'utilisation du cache distribué}{89}{subsection.13.1.4}%
+\contentsline {subsubsection}{Principe général}{89}{subsection.13.1.4}%
+\contentsline {subsubsection}{Déroulement du flux}{89}{subsection.13.1.4}%
+\contentsline {subsection}{\numberline {13.1.5}Flux d'établissement de la connexion SSE}{89}{subsection.13.1.5}%
+\contentsline {subsubsection}{Principe général}{89}{subsection.13.1.5}%
+\contentsline {subsubsection}{Services impliqués}{90}{subsection.13.1.5}%
+\contentsline {subsubsection}{Déroulement du flux}{90}{subsection.13.1.5}%
+\contentsline {section}{\numberline {13.2}Fonctionnement et flux du service de communication decouverte}{90}{section.13.2}%
+\contentsline {section}{\numberline {13.3}Service de découverte}{90}{section.13.3}%
+\contentsline {subsection}{\numberline {13.3.1}Architecture technique}{91}{subsection.13.3.1}%
+\contentsline {subsection}{\numberline {13.3.2}Flux techniques}{91}{subsection.13.3.2}%
+\contentsline {subsubsection}{Enregistrement d'une instance}{91}{subsection.13.3.2}%
+\contentsline {subsubsection}{Découverte d'un service}{91}{Item.97}%
+\contentsline {subsection}{\numberline {13.3.3}Avantages techniques}{91}{subsection.13.3.3}%
+\contentsline {section}{\numberline {13.4}Fonctionnement et flux du service de communication externe}{92}{section.13.4}%
+\contentsline {subsection}{\numberline {13.4.1}Composants du service}{92}{subsection.13.4.1}%
+\contentsline {subsection}{\numberline {13.4.2}Interfaces et connecteurs}{92}{subsection.13.4.2}%
+\contentsline {subsection}{\numberline {13.4.3}Fonctionnement général}{92}{subsection.13.4.3}%
+\contentsline {section}{\numberline {13.5}Fonctionnement, composants et flux technique du service de journalisation}{93}{section.13.5}%
+\contentsline {subsection}{\numberline {13.5.1}Composants du service}{93}{subsection.13.5.1}%
+\contentsline {subsubsection}{Application backend (Collecteur)}{93}{subsection.13.5.1}%
+\contentsline {subsubsection}{Base de données (Stockage immuable)}{93}{subsection.13.5.1}%
+\contentsline {subsection}{\numberline {13.5.2}Flux de journalisation des événements}{94}{subsection.13.5.2}%
+\contentsline {subsection}{\numberline {13.5.3}Exposition et exploitation des données}{94}{subsection.13.5.3}%
+\contentsline {section}{\numberline {13.6}Fonctionnement et flux technique du service de gestion académique}{95}{section.13.6}%
+\contentsline {subsection}{\numberline {13.6.1}Composants du service}{95}{subsection.13.6.1}%
+\contentsline {subsection}{\numberline {13.6.2}Fonctionnement général et flux de configuration}{95}{subsection.13.6.2}%
+\contentsline {subsubsection}{Composants impliqués}{95}{subsection.13.6.2}%
+\contentsline {subsubsection}{Étapes du flux de configuration}{95}{subsection.13.6.2}%
+\contentsline {subsection}{\numberline {13.6.3}Enregistrement des élèves et des enseignants}{96}{subsection.13.6.3}%
+\contentsline {subsubsection}{Principe de synchronisation}{96}{subsection.13.6.3}%
+\contentsline {subsubsection}{Déroulement du flux d’enregistrement}{96}{subsection.13.6.3}%
+\contentsline {section}{\numberline {13.7}Fonctionnement du service de gestion des utilisateurs}{97}{section.13.7}%
+\contentsline {subsection}{\numberline {13.7.1}Création et activation d’un compte}{97}{subsection.13.7.1}%
+\contentsline {subsection}{\numberline {13.7.2}Modification et cycle de vie du compte}{97}{subsection.13.7.2}%
+\contentsline {subsection}{\numberline {13.7.3}Gestion des secrets}{97}{subsection.13.7.3}%
+\contentsline {subsection}{\numberline {13.7.4}Flux d'authentification et sessions}{98}{subsection.13.7.4}%
+\contentsline {section}{\numberline {13.8}Fonctionnement et flux du service de gestion des fichiers multimédias}{98}{section.13.8}%
+\contentsline {subsection}{\numberline {13.8.1}Composants du service}{98}{subsection.13.8.1}%
+\contentsline {subsection}{\numberline {13.8.2}Flux principaux du service}{99}{subsection.13.8.2}%
+\contentsline {subsubsection}{Flux de téléversement (\texttt {upload})}{99}{subsection.13.8.2}%
+\contentsline {subsubsection}{Flux de récupération (\texttt {get})}{99}{figure.caption.29}%
+\contentsline {subsubsection}{Flux de suppression (\texttt {delete})}{100}{figure.caption.30}%
+\contentsline {section}{\numberline {13.9}Fonctionnement et flux du service de gestion de cours}{100}{section.13.9}%
+\contentsline {subsection}{\numberline {13.9.1}Composants du service de gestion de contenus}{100}{subsection.13.9.1}%
+\contentsline {subsection}{\numberline {13.9.2}Flux de sauvegarde d’un contenu de leçon}{100}{subsection.13.9.2}%
+\contentsline {subsubsection}{Étapes du processus}{101}{subsection.13.9.2}%
+\contentsline {subsection}{\numberline {13.9.3}Flux de modification d’un contenu existant}{101}{subsection.13.9.3}%
+\contentsline {subsubsection}{Gestion du cycle de vie des ressources}{101}{subsection.13.9.3}%
+\contentsline {subsection}{\numberline {13.9.4}Flux de sauvegarde de ressources pédagogiques (fichiers)}{102}{subsection.13.9.4}%
+\contentsline {subsubsection}{Étapes clés}{102}{subsection.13.9.4}%
+\contentsline {section}{\numberline {13.10}Fonctionnement et description technique du service d’évaluation}{102}{section.13.10}%
+\contentsline {subsection}{\numberline {13.10.1}Architecture du service}{102}{subsection.13.10.1}%
+\contentsline {subsection}{\numberline {13.10.2}Interfaces exposées et intégrations}{103}{subsection.13.10.2}%
+\contentsline {subsection}{\numberline {13.10.3}Principes de fonctionnement}{103}{subsection.13.10.3}%
+\contentsline {subsection}{\numberline {13.10.4}Flux principaux du service}{103}{subsection.13.10.4}%
+\contentsline {subsubsection}{Flux de Création et Publication d'une Évaluation}{104}{subsection.13.10.4}%
+\contentsline {paragraph}{Objectif du flux}{104}{subsection.13.10.4}%
+\contentsline {paragraph}{Composants impliqués}{104}{subsection.13.10.4}%
+\contentsline {subsubsection}{Flux technique de passation d’une évaluation}{105}{figure.caption.34}%
+\contentsline {paragraph}{Objectif du flux}{105}{figure.caption.34}%
+\contentsline {paragraph}{Composants impliqués}{105}{figure.caption.34}%
+\contentsline {subsubsection}{Flux technique de correction et de publication des résultats}{106}{figure.caption.35}%
+\contentsline {paragraph}{Objectif du flux}{106}{figure.caption.35}%
+\contentsline {section}{\numberline {13.11}Fonctionnement et flux du service de messagerie}{107}{section.13.11}%
+\contentsline {section}{\numberline {13.12}Flux et interactions des composants}{107}{section.13.12}%
+\contentsline {subsection}{\numberline {13.12.1}Création de la connexion WebSocket}{107}{subsection.13.12.1}%
+\contentsline {subsubsection}{Composants du système impliqués}{108}{subsection.13.12.1}%
+\contentsline {section}{\numberline {13.13}Interfaces de communication exposées par le service}{108}{section.13.13}%
+\contentsline {subsection}{\numberline {13.13.1}Interface HTTP (API REST)}{108}{subsection.13.13.1}%
+\contentsline {subsection}{\numberline {13.13.2}Interface WebSocket}{108}{subsection.13.13.2}%
+\contentsline {section}{\numberline {13.14}Flux et interactions des composants}{108}{section.13.14}%
+\contentsline {subsection}{\numberline {13.14.1}Création de la connexion WebSocket}{108}{subsection.13.14.1}%
+\contentsline {subsubsection}{Composants du système impliqués}{109}{subsection.13.14.1}%
+\contentsline {subsubsection}{Étapes d’établissement de la connexion}{109}{subsection.13.14.1}%
+\contentsline {section}{\numberline {13.15}Envoi d’un message texte sans pièce jointe}{110}{section.13.15}%
+\contentsline {subsection}{\numberline {13.15.1}Composants du système impliqués}{110}{subsection.13.15.1}%
+\contentsline {subsection}{\numberline {13.15.2}Étapes du processus}{110}{subsection.13.15.2}%
+\contentsline {section}{\numberline {13.16}Envoi d’un message avec pièce jointe}{111}{section.13.16}%
+\contentsline {subsection}{\numberline {13.16.1}Composants du système impliqués}{111}{subsection.13.16.1}%
+\contentsline {subsection}{\numberline {13.16.2}Étapes du processus}{111}{subsection.13.16.2}%
+\contentsline {section}{\numberline {13.17}Fonctionnement, composants et flux du service de visioconférence}{112}{section.13.17}%
+\contentsline {subsection}{\numberline {13.17.1}Interface exposée par l’application web}{112}{subsection.13.17.1}%
+\contentsline {subsection}{\numberline {13.17.2}Jitsi Meet comme moteur de visioconférence}{112}{subsection.13.17.2}%
+\contentsline {subsubsection}{Composants principaux de Jitsi}{112}{subsection.13.17.2}%
+\contentsline {subsection}{\numberline {13.17.3}Flux de planification d’une réunion}{113}{subsection.13.17.3}%
+\contentsline {subsection}{\numberline {13.17.4}Flux de participation à une réunion}{113}{subsection.13.17.4}%
+\contentsline {subsection}{\numberline {13.17.5}Flux d’enregistrement d’une réunion}{114}{subsection.13.17.5}%
+\contentsline {chapter}{\numberline {14}Modèles de données}{117}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Dictionnaire de données}{117}{section.14.1}%
+\contentsline {subsection}{\numberline {14.1.1}Service de gestion des utilisateurs}{118}{subsection.14.1.1}%
+\contentsline {subsection}{\numberline {14.1.2}Service de journalisation}{120}{subsection.14.1.2}%
+\contentsline {subsection}{\numberline {14.1.3}Service de visioconférence}{122}{subsection.14.1.3}%
+\contentsline {subsection}{\numberline {14.1.4}Service de gestion multimédia}{124}{subsection.14.1.4}%
+\contentsline {subsection}{\numberline {14.1.5}Service de gestion académique}{126}{subsection.14.1.5}%
+\contentsline {subsection}{\numberline {14.1.6}Serivce de gestion de cours}{129}{subsection.14.1.6}%
+\contentsline {subsection}{\numberline {14.1.7}Service de gestion d'evaluation}{133}{subsection.14.1.7}%
+\contentsline {subsection}{\numberline {14.1.8}Service de messagerie}{135}{subsection.14.1.8}%
+\contentsline {chapter}{\numberline {15}Stratégie de déploiement}{139}{chapter.15}%
+\contentsline {section}{\numberline {15.1}Architecture cible}{139}{section.15.1}%
+\contentsline {section}{\numberline {15.2}Étapes de déploiement}{139}{section.15.2}%
+\contentsline {subsection}{\numberline {15.2.1}Préparation de l'Infrastructure AWS}{140}{subsection.15.2.1}%
+\contentsline {subsection}{\numberline {15.2.2}Conteneurisation des Microservices}{140}{subsection.15.2.2}%
+\contentsline {subsection}{\numberline {15.2.3}Déploiement des Services Managés}{141}{subsection.15.2.3}%
+\contentsline {subsection}{\numberline {15.2.4}Déploiement des Microservices}{141}{subsection.15.2.4}%
+\contentsline {subsection}{\numberline {15.2.5}Déploiement de la Passerelle API}{141}{subsection.15.2.5}%
+\contentsline {section}{\numberline {15.3}Budget Prévisionnel}{141}{section.15.3}%
+\contentsline {chapter}{\numberline {16}Intégration de Réalité Virtuelle et Augmentée}{143}{chapter.16}%
+\contentsline {section}{\numberline {16.1}Définition de la Réalité Virtuelle et de la Réalité Augmentée}{143}{section.16.1}%
+\contentsline {section}{\numberline {16.2}Réalité virtuelle/ augmentée et le domaine éducatif}{143}{section.16.2}%
+\contentsline {section}{\numberline {16.3}Approche Integration et Conception}{144}{section.16.3}%
+\contentsline {subsection}{\numberline {16.3.1}Architecture}{144}{subsection.16.3.1}%
+\contentsline {subsection}{\numberline {16.3.2}Fonctionnalités}{144}{subsection.16.3.2}%
+\contentsline {subsection}{\numberline {16.3.3}Technologies Envisagées}{144}{subsection.16.3.3}%
+\vspace \bigskipamount 
+\contentsline {chapter}{Bibliographie}{149}{chapter*.51}%
+\contentsline {subparagraph}{}{150}{chapter*.51}%

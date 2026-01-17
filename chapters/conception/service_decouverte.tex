@@ -1,0 +1,53 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Le service de découverte représente une brique fondamentale dans l'architecture backend. Son rôle est de permettre l'enregistrement automatique des autres services afin d'assurer un routage dynamique et une haute disponibilité.
+
+Il s'agit d'un registre centralisé qui tient à jour l'ensemble des services disponibles, associant à chaque service un nom logique et les adresses réseau de ses instances actives. Grâce à ce mécanisme, un service peut en contacter un autre sans avoir besoin de connaître de manière son adresse IP ou port, facilitant ainsi la mise à et améliorant la résilience du système.
+
+\subsection{Fonctionnement général du service de découverte}
+
+Le service opère selon un modèle déclaratif où chaque microservice s'annonce à son démarrage. Il maintient automatiquement un registre DNS privé des services actifs. Les instances de service s'enregistrent dynamiquement lors de leur initialisation et se désenregistrent à leur arrêt, sans intervention manuelle.
+
+Le fonctionnement repose sur trois concepts clés :
+\begin{itemize}
+      \item \textbf{Namespace} : Un domaine DNS privé qui isole l'environnement de découverte.
+      \item \textbf{Service} : Une entité logique représentant un service.
+      \item \textbf{Instance} : Une occurrence physique d'un service, correspondant généralement à un programme en cours d'exécution avec une adresse IP et un port associés.
+\end{itemize}
+
+\subsection{Fonctionnalités offertes aux autres services}
+
+Le service de découverte expose trois fonctionnalités principales aux autres services de l'architecture :
+
+\begin{enumerate}
+      \item \textbf{Enregistrement automatique des instances} \\
+            Chaque service qui démarre s'enregistre automatiquement auprès du registre. Cet enregistrement capture les métadonnées essentielles :
+            \begin{itemize}
+                  \item Nom logique du service servant d'identifiant unique ;
+                  \item Adresse IP privée et port d'écoute de ce service ;
+                  \item Statut de santé basé sur des vérifications automatiques.
+            \end{itemize}
+            Ce processus est entièrement transparent pour les services, nécessitant uniquement une configuration minimale.
+
+      \item \textbf{Découverte de service par résolution DNS} \\
+            Lorsqu'un service doit communiquer avec un autre, il utilise simplement son nom logique sous forme de nom de domaine. La résolution DNS retourne dynamiquement les adresses des instances actives et saines du service cible.
+
+      \item \textbf{Vérification continue de santé} \\
+            Le service maintient l'intégrité du registre en surveillant continuellement l'état de santé des instances. Si une instance devient non saine ou est arrêtée, elle est automatiquement retirée du registre, garantissant que le trafic n'est dirigé que vers des instances opérationnelles.
+\end{enumerate}
+
+\subsection{Avantages pour l'architecture microservices}
+
+L'adoption de ce service de découverte centralisé apporte plusieurs bénéfices structurants à l'architecture :
+
+\begin{itemize}
+      \item \textbf{Découplage fort} : Les services ne dépendent plus d'adresses IP statiques. Ils communiquent via des noms logiques, facilitant les déploiements et les changements d'infrastructure.
+      \item \textbf{Résilience intégrée} : Le retrait automatique des instances défaillantes prévient les erreurs de connexion et permet un failover transparent.
+      \item \textbf{Évolutivité horizontale} : L'ajout ou la suppression d'instances d'un service est immédiatement reflété dans le registre, permettant une mise à l'échelle automatique.
+      \item \textbf{Simplicité d'utilisation} : Les services n'ont qu'à se concentrer sur leur logique métier, la découverte étant entièrement gérée par l'infrastructure.
+\end{itemize}
+
+Ainsi, le service de découverte constitue le socle de la communication inter-services dans l'architecture, fournissant un mécanisme de localisation fiable et dynamique qui sous-tend la résilience et l'évolutivité de l'ensemble de la plateforme.
+
+\end{document}

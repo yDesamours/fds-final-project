@@ -1,0 +1,1 @@
+            !include figures/uml/flux/enregistrement-meeting.pu

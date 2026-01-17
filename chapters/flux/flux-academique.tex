@@ -1,0 +1,77 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+\par Le \textbf{service de gestion académique (SGA)} agit comme le référentiel central de l’organisation pédagogique. Il fournit aux autres services des informations fiables sur la structure académique, le catalogue des cours, ainsi que les relations hiérarchiques entre élèves, enseignants et classes. Toutes les interactions transitent par la \textbf{Passerelle API}, garantissant un point d’entrée unique, une gestion de la charge et un contrôle granulaire des accès.
+
+\subsection{Composants du service}
+L'architecture du SGA repose sur deux piliers principaux :
+\begin{itemize}
+      \item \textbf{Application backend} : moteur de logique métier responsable de la validation des règles de gestion académique et de l’exposition des points de terminaison (\textit{endpoints}) API.
+      \item \textbf{Base de données relationnelle} : assure la persistance et l’intégrité référentielle des structures académiques et des liens d'affectation entre les entités.
+\end{itemize}
+
+\subsection{Fonctionnement général et flux de configuration}
+Les opérations de configuration suivent un flux standardisé, garantissant que le service demeure l'autorité de référence pour la cohérence des données avant toute diffusion par événement.
+
+\subsubsection{Composants impliqués}
+\begin{itemize}
+      \item Application cliente (Interface d'administration)
+      \item Passerelle API (Gateway)
+      \item Microservice de gestion académique
+      \item Base de données (PostgreSQL/MySQL)
+\end{itemize}
+
+\subsubsection{Étapes du flux de configuration}
+\begin{enumerate}
+      \item L’application cliente transmet la requête de modification à la \textbf{Passerelle API}.
+      \item La passerelle effectue une première vérification de jeton (JWT) puis redirige la requête vers le service académique.
+      \item Le service valide les règles métier (ex: unicité d'une matière dans un échelon).
+      \item Les données sont persistées en base de données.
+      \item Un événement est publié sur le bus de messages (Redis) pour informer les services dépendants (ex: Service d'Analyse).
+      \item Une réponse de succès est retournée au client via la passerelle.
+\end{enumerate}
+
+\begin{figure}[!ht]
+      \centering
+      \begin{plantuml}
+            !include figures/uml/flux/gestion-academique-configuration.pu
+      \end{plantuml}
+      \vspace{10pt}
+      \caption{Flux de configuration académique}
+      \label{seq:config_acad}
+\end{figure}
+
+\subsection{Enregistrement des élèves et des enseignants}
+L’enregistrement est un flux critique et hybride : il doit synchroniser l'existence pédagogique d'un individu avec son existence technique (compte utilisateur).
+
+\subsubsection{Principe de synchronisation}
+Lorsqu'un acteur est enregistré, le système orchestre la création de deux entités liées par un identifiant commun :
+\begin{itemize}
+      \item \textbf{Entité académique} : stocke le cursus, la filière et le dossier pédagogique.
+      \item \textbf{Compte utilisateur} : stocke les informations d'authentification (e-mail, mot de passe haché) gérées par le \textbf{Service de gestion des utilisateurs}.
+\end{itemize}
+
+
+
+\subsubsection{Déroulement du flux d’enregistrement}
+\begin{enumerate}
+      \item La demande d’enregistrement est soumise via la passerelle d’API.
+      \item Le service académique valide l'admissibilité (ex: la classe n'est pas complète).
+      \item \textbf{Appel synchrone} : le service académique sollicite le service de gestion des utilisateurs pour la création sécurisée du compte.
+      \item Le service des utilisateurs retourne un \textbf{UUID} (identifiant unique) après avoir initié la procédure d'activation par e-mail.
+      \item Le service académique lie cet UUID à la fiche de l'élève ou de l'enseignant.
+      \item Les données académiques sont persistées.
+      \item Un événement de "Nouvel utilisateur académique" est diffusé pour l'initialisation des autres modules (ex: création de l'espace de stockage personnel dans le service multimédia).
+\end{enumerate}
+
+\begin{figure}[!ht]
+      \centering
+      \begin{plantuml}
+            !include figures/uml/flux/enregistrement-gestion-academique.pu
+      \end{plantuml}
+      \vspace{10pt}
+      \caption{Flux flux d’enregistrement}
+      \label{seq:enreg_acad}
+\end{figure}
+
+\end{document}

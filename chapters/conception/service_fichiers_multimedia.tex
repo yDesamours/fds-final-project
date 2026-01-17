@@ -1,0 +1,55 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Le \textbf{service de gestion des fichiers multimédias} centralise l'administration des ressources numériques de la plateforme. Il assure la réception sécurisée, la persistance en haute disponibilité et la distribution contrôlée des fichiers partagés entre les différents modules du système.
+
+\subsection{Principe de fonctionnement}
+Le service repose sur une architecture robuste articulée autour de trois composants principaux :
+\begin{itemize}[label=-]
+    \item \textbf{Une application web (Microservice) :} elle expose des API REST pour le notamment téléversement (\textit{upload}) et la récupération de fichiers.
+    \item \textbf{Une base de données :} elle gère l'indexation et les métadonnées.
+    \item \textbf{Un moteur ClamAV :} il garantit l'intégrité du système en analysant chaque fichier entrant contre les logiciels malveillants.
+\end{itemize}
+
+Ce service agit comme un fournisseur de stockage pour les autres services. Le flux de traitement d'un fichier suit les étapes suivantes :
+\begin{enumerate}
+    \item \textbf{Stockage objet :} si le fichier est sain, il est transféré vers un stocké de manière durable.
+    \item \textbf{Analyse de sécurité :} le fichier est soumis à un contrôle automatique via \textbf{ClamAV}. Tout fichier détecté comme malveillant est immédiatement rejeté avant stockage.
+    \item \textbf{Génération d'identifiants :} un identifiant unique et aléatoire est généré et les métadonnées sont persistées en base de données. L'accès ultérieur se fait via cet URL.
+\end{enumerate}
+
+
+
+\subsection{Fonctionnalités}
+\begin{itemize}[label=-]
+    \item \textbf{Gestion des téléversements :} permet le stockage de ressources privées ou publiques. Le service gère les droits d'accès pour s'assurer que seuls les utilisateurs autorisés puissent interagir avec un fichier donné.
+    \item \textbf{Streaming et téléchargement :} le service supporte la consultation directe (streaming vidéo/audio) ou le téléchargement de fichiers, selon les besoins du module appelant.
+\end{itemize}
+
+\subsection{Types de fichiers pris en charge}
+\begin{itemize}[label=-]
+    \item \textbf{Ressources pédagogiques :} documents PDF, présentations (PPTX), images (PNG/JPG), flux vidéo (MP4) et audio.
+    \item \textbf{Contenus interactifs :} enregistrements de visioconférences, pièces jointes de la messagerie instantanée et documents de soumission d'évaluations.
+\end{itemize}
+
+\subsection{Caractéristiques générales}
+\begin{itemize}[label=-]
+    \item \textbf{Traçabilité :} journalisation complète (\textit{logging}) de chaque action pour répondre aux exigences d'audit.
+    \item \textbf{Protection de l'infrastructure :} imposition de quotas de taille par fichier et par utilisateur.
+    \item \textbf{Déduplication :} utilisation de fonctions de hachage afin de générer une empreinte unique (\textit{checksum}) et éviter d'avoir un même fichier stocké plusieurs fois.
+\end{itemize}
+
+\subsection{Modélisation structurelle}
+Les diagrammes de classes présentés ci-après décrivent le modèle structurel du service à travers ses classes, leurs responsabilités et leurs relations.
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/class/multimedia.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Diagramme de classe du service de gestion multimédia}
+    \label{fig:diagramme_classe_multimedia}
+\end{figure}
+
+\end{document}

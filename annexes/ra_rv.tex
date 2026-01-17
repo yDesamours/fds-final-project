@@ -1,0 +1,39 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\InitialCharacter{D}ans cette section, nous explorerons l’intégration de la réalité virtuelle et augmentée dans notre plateforme d’éducation. Pour commencer nous présenterons brièvement les deux technologies puis nous exposerons leur place dans le domaine éducatif et enfin nous présenterons l’approche d’intégration dans la plateforme.
+\section{Définition de la Réalité Virtuelle et de la Réalité Augmentée}
+La réalité  augmentée et la réalité virtuelle sont deux technologies qui modifient expérience sensorielle des utilisateurs avec les informations numériques. La réalité augmentée superpose ces informations numériques (images,animation 3D ..)  avec le monde réel augmentant interaction des utilisateur avec ces informations. La réalité virtuelle quand a lui créé un autre environnent généré numériquement dans lequel l’utilisateur s’immerse totalement  grâce à du matériel spécialisé.
+\section{Réalité virtuelle/ augmentée et le domaine éducatif}
+La réalité virtuelle (RV) et la réalité augmentée (RA), longtemps associées au monde du jeu vidéo, connaissent depuis une dizaine d’années une adoption croissante dans le domaine éducatif. Leur impact sur l’apprentissage est particulièrement positif, car elles permettent de passer d’un enseignement passif à un apprentissage actif, plus engageant et interactif. Les apprenants peuvent ainsi mieux comprendre des concepts abstraits ou difficiles à visualiser, comme l’électromagnétisme.
+Pour l’enseignant, ces technologies offrent de nouvelles possibilités : simuler des laboratoires, recréer des environnements dangereux ou inaccessibles, ou encore gamifier les leçons afin de renforcer la motivation des étudiants.
+Cependant, l’intégration de la RV et de la RA dans les établissements éducatifs s’accompagne de défis importants. Le premier est le coût : les équipements et logiciels nécessaires représentent un investissement conséquent. S’ajoute également la question des compétences techniques, les enseignants devant parfois maîtriser des outils complexes, tels que le modélisation 3D, pour exploiter pleinement le potentiel de ces technologies.
+\section{Approche Integration et Conception}
+\subsection{Architecture}
+Le module de réalité virtuelle/augmente s’ajoutera comme un service dans notre architecture et interagira seulement avec le service de gestion de cours.
+\subsection{Fonctionnalités}
+Dans le cadre de l’intégration de l’AR/VR à notre plateforme, deux besoins fonctionnels sont envisagés : la visite virtuelle de site et la manipulation d’objets 3D. Pour les rendre possibles, les fonctionnalités suivantes seront mises en place :
+\begin{itemize}[label=-]
+    \item Téléversement de contenus immersifs : l'enseignant pourra importer des images et vidéos à $360^{\circ}$.
+    \item Ajout d’annotations interactives : il sera possible d’ajouter des commentaires, repères ou explications directement sur les contenus multimédias.
+    \item Création de scénarios pédagogiques : l'enseignant pourra concevoir des parcours interactifs pour guider l’apprenant.
+    \item Conception de modèles 3D : grâce à une bibliothèque intégrée, l’enseignant pourra générer et personnaliser facilement ses propres modèles 3D.
+\end{itemize}
+
+\subsection{Technologies Envisagées}
+Pour ce service en plus des technologies mentionnées plus tôt dans le document nous utiliserons d’autres outils spécialement dédiés a la transformation des contenus de utilisateurs en experiences AR/VR.
+\begin{itemize}[label=-]
+    \item A-Frame : C’est un framework basé sur la bibliothèque three.js qui permet la création des expériences AR/VR directement dans le navigateur web. Il offre aussi la possibilité d’utiliser des balises HTML pour créer les scènes immersives, ce qui le rend accessible à tout le monde.
+    \item SketchFab : C’est une plateforme en ligne permettant la création et le partage d’expériences 3D. Elle supporte une grande variété de formats de fichiers et est devenue la référence comme banque de modèles 3D.
+\end{itemize}
+
+\end{document}
+
+
+
+
+
+
+
+
+

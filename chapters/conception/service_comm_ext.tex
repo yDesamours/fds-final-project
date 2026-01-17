@@ -1,0 +1,33 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+\subsection{Rôle du service}
+Le service de communication externe est responsable de la diffusion des messages du système vers les utilisateurs finaux. Il assure l’envoi de communications via des canaux externes à l’application, tout en garantissant la fiabilité, la sécurité et la traçabilité des échanges.
+
+Les messages transmis par ce service prennent principalement la forme de notifications automatiques et répondent aux objectifs suivants :
+\begin{itemize}
+    \item Alerter l’utilisateur lors de la survenue d’un événement significatif ;
+    \item Rappeler un événement à venir ;
+    \item Solliciter une action de l’utilisateur au sein de la plateforme.
+\end{itemize}
+
+\subsection{Principe de fonctionnement}
+Le service de communication externe repose sur une architecture orientée événements. Il est abonné à plusieurs canaux du service de communication interne (Message Broker). Lorsqu’un événement pertinent est publié sur l’un de ces canaux, le service effectue les opérations suivantes :
+
+\begin{enumerate}
+    \item \textbf{Formatage :} génération d'un message adapté à la nature de l’événement à partir de modèles (\textit{templates}) prédéfinis ;
+    \item \textbf{Ciblage :} identification des utilisateurs concernés et récupération de leurs coordonnées (adresses électroniques) ;
+    \item \textbf{Expédition :} envoi du message via le service \textit{AWS Simple Email Service (SES)}, en tirant parti de ses mécanismes de haute délivrabilité, de scalabilité et de gestion des erreurs.
+\end{enumerate}
+
+
+
+\subsection{Caractéristiques générales}
+Le service de communication externe présente les caractéristiques suivantes :
+\begin{itemize}
+    \item \textbf{Intégration Cloud :} il s’appuie sur \textit{AWS Simple Email Service (SES)} comme canal principal de diffusion ;
+    \item \textbf{Traçabilité :} il journalise (\textit{logging}) l’ensemble des envois afin d’assurer un suivi complet des communications ;
+    \item \textbf{Asynchronisme :} il permet une diffusion asynchrone des notifications, garantissant que le processus d'envoi d'e-mail ne bloque pas l’exécution des services métier critiques.
+\end{itemize}
+
+\end{document}

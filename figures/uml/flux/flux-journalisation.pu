@@ -1,0 +1,17 @@
+actor "Service métier" as Service
+participant "Service de comm. interne" as Bus
+participant "Service de journalisation\n" as Logger
+database "Base de données\nLogs" as DB
+
+Service -> Bus : Publie un événement\n(log à produire)
+activate Bus
+
+Bus -> Logger : Diffuse l’événement
+deactivate Bus
+
+activate Logger
+Logger -> Logger : Validation / enrichissement\n(métadonnées)
+Logger -> DB : Persistance du journal
+deactivate Logger
+
+

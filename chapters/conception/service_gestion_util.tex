@@ -1,0 +1,69 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Le \textbf{service de gestion des utilisateurs} est responsable de l’\textbf{authentification}, de l’\textbf{autorisation} et de la \textbf{gestion du cycle de vie des comptes}. Il constitue le socle sécuritaire du système en contrôlant l’accès aux ressources et en assurant la persistance des identités au sein d'une \textbf{base de données} dédiée.
+
+\subsection{Fonctionnalités}
+
+\subsubsection{Gestion des comptes}
+Le service permet une administration complète des utilisateurs via les procédures suivantes :
+
+\paragraph{Création et activation de comptes}
+\begin{itemize}[label=\textbullet]
+    \item La création d’un compte est initiée par un \textbf{administrateur} à l'aide d'une adresse e-mail valide.
+    \item Un \textbf{lien d’activation éphémère} est transmis par e-mail. L'activation effective et la finalisation du profil sont à la charge de l'utilisateur final.
+    \item Lors de l’activation, le mot de passe choisi est \textbf{haché} via un algorithme robuste (type \textit{BCrypt}) avant d'être persisté, garantissant qu'aucune donnée secrète ne circule ou ne soit stockée en clair.
+    \item Chaque compte est identifié par un \textbf{identifiant unique (UUID)} et associé à un \textbf{rôle} spécifique (Étudiant, Enseignant, Administrateur) définissant ses privilèges.
+\end{itemize}
+
+\paragraph{Modification et mise à jour}
+\begin{itemize}[label=\textbullet]
+    \item Les utilisateurs peuvent mettre à jour leurs informations de profil (nom, préférences, avatar).
+    \item Toute modification de l'\textbf{adresse e-mail} déclenche une nouvelle procédure de vérification pour garantir l'intégrité du compte.
+    \item Le \textbf{rôle} est une propriété protégée : seul un administrateur possède les droits nécessaires pour modifier les privilèges d'un tiers.
+\end{itemize}
+
+\paragraph{Suspension et suppression}
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Suspension :} l’administrateur peut révoquer temporairement l’accès d’un utilisateur sans supprimer ses données pédagogiques ou son historique.
+    \item \textbf{Suppression :} action irréversible entraînant le retrait définitif des informations personnelles, conformément aux politiques de protection des données (RGPD).
+\end{itemize}
+
+\subsubsection{Sécurité des secrets (Mots de passe)}
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Changement :} nécessite la validation du mot de passe actuel pour prévenir les tentatives de détournement de session.
+    \item \textbf{Réinitialisation :} en cas d'oubli, une procédure sécurisée par jeton à usage unique (\textit{OTP}) envoyé par e-mail permet de définir un nouveau secret.
+\end{itemize}
+
+\subsubsection{Authentification et contrôle d'accès}
+
+\paragraph{Mécanisme de session}
+Le service traite les demandes de connexion et génère, après validation des identifiants, un couple de jetons :
+\begin{itemize}[label=\textbullet]
+    \item \textbf{Access Token (JWT) :} jeton de courte durée signé numériquement, porté par chaque requête HTTP pour authentifier l'utilisateur auprès des microservices.
+    \item \textbf{Refresh Token :} jeton de plus longue durée stocké de manière sécurisée en base de données, permettant d'obtenir un nouvel \textit{Access Token} sans requérir une nouvelle authentification manuelle.
+    \item \textbf{Authentification à deux facteurs (2FA) :} en cas de connexion suspecte (nouvel appareil ou IP inhabituelle), un code à usage unique est exigé pour valider l'identité.
+\end{itemize}
+
+\paragraph{Déconnexion}
+\begin{itemize}[label=\textbullet]
+    \item La déconnexion provoque l'invalidation immédiate du \textbf{Refresh Token} côté serveur et la suppression des jetons côté client, interdisant toute réutilisation ultérieure.
+\end{itemize}
+
+\subsubsection{Gestion des préférences et personnalisation}
+Le service assure également la persistance des préférences de l'utilisateur, notamment en ce qui concerne la gestion granulaire des alertes. Chaque profil dispose d'un module de configuration permettant de définir les types de notifications autorisées.
+
+\subsection{Modélisation structurelle}
+Les diagrammes de classes présentés ci-après décrivent le modèle structurel du service, détaillant les entités, leurs responsabilités et leurs interdépendances.
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/class/user.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Diagramme de classe du service de gestion des utilisateurs}
+    \label{fig:diagramme_classe_user}
+\end{figure}
+
+\end{document}

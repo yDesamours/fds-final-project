@@ -1,0 +1,99 @@
+class Programme {
+  +id : int
+  +code : varchar
+  +nom : varchar
+  +description : text
+  +duree_mois : int
+  +actif : bool
+  +cree_le : timestamp
+  +modifie_le : timestamp
+  +desactiverProgramme(id:int) : void
+}
+
+class Echelon {
+  +id : int
+  +nom : varchar
+  +cree_le : timestamp
+  +supprime_le : timestamp
+  programme_id : int
++supprimerEchelon(id:int) : void
+}
+
+class Matiere {
+  +code : int
+  +nom : varchar
+  responsable_id : int
+  enseignants : _int8
+  +cree_le : timestamp
+  +modifie_le : timestamp
+  +supprime_le : timestamp
+  +ajouterEnseignant(id:int) : Enseignant[*]
+  +retirerEnseignant(id:int) : Enseignant[*]
+  +affecterResponsable(id:int) : void
+ 
+}
+
+class Enseignant {
+  +id : int
+  +matricule : varchar
+  +nom : varchar
+  +prenom : varchar
+  +email : varchar
+  +actif : bool
+  +cree_le : timestamp
+  +modifie_le : timestamp
+  +supprime_le : timestamp
++ajouterEnseignant(e: [*]Enseignant):void
++desactiverEnseignant(id:int):void
+ 
+}
+
+class Etudiant {
+  +id : int
+  +matricule : varchar
+  +nom : varchar
+  +prenom : varchar
+  +email : varchar
+  +actif : bool
+  +cree_le : timestamp
+  +modifie_le : timestamp
+  +supprime_le : timestamp
++ajouterEtudiant(e: [*]Etudiant):void
++desactiverEtudiant(id:int):void
+ 
+}
+
+class Classe {
+  +id : int
+  +code : varchar
+  +nom : varchar
+  +description : text
+  +actif : bool
+  +annee_academique : varchar
+  +cree_le : timestamp
+  +supprime_le : timestamp
+  echelon_id : int
+  matiere_id : int
+  enseignant : int
++creerClasse(c :Classe):void
++desactiverClasse(id: int):void
++ajoutEtudiant(e:[*]int):[*]Etudiant
+}
+
+class ClasseEleves {
+  +id : int
+  +cree_le : timestamp
+  +modifie_le : timestamp
+  +supprime_le : timestamp
+  classe_id : int
+  eleve_id : int
+}
+
+Programme "1" -- "0..*" Echelon
+Echelon "1" -- "0..*" Classe
+Enseignant "1" -- "0..*" Classe
+Matiere "1" -- "0..*" Classe
+Classe "1" -- "0..*" ClasseEleves
+Etudiant "1" -- "0..*" ClasseEleves
+
+

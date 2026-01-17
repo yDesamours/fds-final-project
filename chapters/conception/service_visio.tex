@@ -1,0 +1,59 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Le service de visioconférence permet aux utilisateurs d'établir des communications audio et vidéo en temps réel. Il offre aux enseignants des interactions fluides avec leurs élèves, que ce soit pour des cours magistraux en direct, des sessions de tutorat ou des entretiens individuels.
+
+\subsection{Principe de fonctionnement}
+Le service offre aux enseignants un moyen simple d’organiser des réunions en ligne, sans limitation arbitraire du nombre de sessions. Il repose sur l’intégration des composants suivants :
+\begin{itemize}[label=-]
+    \item \textbf{Serveur de média :} une instance auto-hébergée de \textbf{Jitsi Meet} qui assure le pont de visioconférence (\textit{Jitsi Videobridge} - JVB) et la gestion des flux.
+    \item \textbf{Interface de gestion :} une application web intégrée au LMS pour la planification, la gestion des permissions et l'accès aux sessions.
+    \item \textbf{Persistance :} une base de données pour stocker les métadonnées des réunions (identifiants, logs de présence, planification).
+\end{itemize}
+
+Le cycle de vie d’une réunion s’articule autour des étapes suivantes :
+\begin{enumerate}
+    \item \textbf{Planification} \\
+          L'enseignant définit les paramètres de la réunion (objet, date, participants). L'application valide la disponibilité des créneaux et génère un identifiant unique en base de données.
+
+    \item \textbf{Génération de session sécurisée} \\
+          Au lancement, le service génère une URL éphémère. Pour garantir la sécurité, un jeton \textbf{JWT (JSON Web Token)} est créé ; il contient les droits de l'utilisateur (modérateur ou participant).
+
+    \item \textbf{Notification} \\
+          Le service de visioconference publie un événement, déclenchant l'envoi d'e-mails ou de notifications push aux participants avec les informations de connexion.
+
+    \item \textbf{Accès et contrôle} \\
+          Les participants accèdent à la réunion via leur navigateur grâce à la technologie \textbf{WebRTC}. L'application web agit comme un \textbf{Reverse Proxy} et intercepte les requêtes pour vérifier la validité des jetons d'accès, garantissant que seuls les utilisateurs authentifiés et invités rejoignent la salle.
+\end{enumerate}
+
+
+
+\subsection{Fonctionnalités}
+\begin{itemize}[label=-]
+    \item \textbf{Gestion du calendrier et des conflits} \\
+          Lors de la planification, le service vérifie automatiquement l'agenda des participants invités. Si une collision est détectée dans la même tranche horaire, le système alerte l'organisateur.
+
+    \item \textbf{Enregistrement et archivage} \\
+          L'enseignant peut déclencher l'enregistrement de la session. Une fois la réunion terminée, le fichier vidéo est traité et rendu disponible pour une consultation asynchrone par les étudiants absents ou pour révision.
+\end{itemize}
+
+\subsection{Caractéristiques générales}
+\begin{itemize}[label=-]
+    \item \textbf{Interopérabilité :} le service est enregistré auprès du service de découverte (\textit{Eureka}) pour être joignable par les autres microservices.
+    \item \textbf{Télémétrie :} le service collecte des données de présence précises (horodatage d'entrée et de sortie) pour alimenter les rapports d'assiduité.
+\end{itemize}
+
+\subsection{Modélisation structurelle}
+Les diagrammes de classes présentés ci-après décrivent le modèle structurel du service à travers ses classes, leurs responsabilités et leurs relations.
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/class/visioconference.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Diagramme de classe du service de visioconférence}
+    \label{fig:diagramme_classe_visio}
+\end{figure}
+
+\end{document}

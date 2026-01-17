@@ -1,0 +1,64 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+\par Le \textbf{service de journalisation} constitue un pilier de l'observabilité du système. Il garantit la collecte, la persistance et la consultation fiable de l’ensemble des événements produits par les microservices, assurant ainsi une traçabilité complète (\textit{Audit Trail}) nécessaire au débogage et à l'analyse de sécurité.
+
+\subsection{Composants du service}
+
+\subsubsection{Application backend (Collecteur)}
+L'application backend fait office de concentrateur de données. Elle assure les fonctions critiques suivantes :
+\begin{itemize}
+      \item \textbf{Ingestion :} réception des journaux via le bus d'événements de manière non bloquante pour les services émetteurs.
+      \item \textbf{Normalisation :} traitement et enrichissement des logs avec des métadonnées (ID de corrélation, version du service, environnement).
+      \item \textbf{Indexation :} préparation des données pour une recherche rapide dans la base de données.
+      \item \textbf{Exposition :} mise à disposition d'une API REST pour les outils de supervision et les tableaux de bord d'analyse.
+\end{itemize}
+
+\subsubsection{Base de données (Stockage immuable)}
+La base de données est optimisée pour des écritures fréquentes et des lectures analytiques. Chaque entrée respecte une structure stricte :
+\begin{itemize}
+      \item \textbf{Timestamp :} horodatage précis (ISO 8601) de l'événement.
+      \item \textbf{Source :} identifiant du service émetteur.
+      \item \textbf{Log Level :} niveau de gravité (DEBUG, INFO, WARN, ERROR, FATAL).
+      \item \textbf{Context :} données structurées (JSON) contenant le détail de l'opération.
+\end{itemize}
+
+
+
+\subsection{Flux de journalisation des événements}
+
+Le processus de traitement suit un pipeline asynchrone pour ne pas dégrader les performances globales du système :
+
+\begin{enumerate}
+      \item \textbf{Génération et émission} \\
+            Lorsqu’un service rencontre un événement significatif, il émet un signal vers le bus de communication interne sans attendre de réponse (\textit{Fire-and-forget}).
+
+      \item \textbf{Consommation} \\
+            Le service de journalisation, configuré en tant qu'abonné, récupère les messages dès leur disponibilité sur le bus interne.
+
+      \item \textbf{Enrichissement et validation} \\
+            L'application backend valide la conformité du schéma de données et injecte des informations contextuelles (par exemple, la géolocalisation IP ou l'ID de session utilisateur).
+
+      \item \textbf{Persistance} \\
+            Le journal est enregistré de façon immuable. Une politique de rétention automatique gère le cycle de vie des données pour optimiser l'espace de stockage.
+\end{enumerate}
+
+\begin{figure}[!ht]
+      \centering
+      \begin{plantuml}
+            !include figures/uml/flux/flux-journalisation.pu
+      \end{plantuml}
+      \vspace{10pt}
+      \caption{Flux de journalisation centralisé}
+      \label{seq:flux_journalisation}
+\end{figure}
+
+\subsection{Exposition et exploitation des données}
+Le service expose une API REST sécurisée. Cette interface permet aux administrateurs et aux systèmes tiers de :
+\begin{itemize}
+      \item Effectuer des recherches multicritères pour isoler des incidents précis.
+      \item Alimenter le \textbf{Service d’analyse} pour produire des indicateurs de performance (KPI).
+      \item Déclencher des mécanismes d'alerte automatique en cas de pic d'erreurs critiques.
+\end{itemize}
+
+\end{document}

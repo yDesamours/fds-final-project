@@ -1,0 +1,531 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+\InitialCharacter{P}our répondre aux principaux besoins des utilisateurs, l'application sera structurée autour de cinq modules fondamentaux.
+\begin{itemize}
+    \item[-] Module de Gestion d’Accès
+    \item[-] Module de Configuration
+    \item[-] Module de Gestion des Cours
+    \item[-] Module de Gestion des Évaluations
+    \item[-] Module Statistique
+\end{itemize}
+Ces modules serviront de base pour présenter de manière cohérente et claire les différents cas d'utilisation.
+Les utilisateurs qui interagiront avec la plateforme se retrouvent sous trois groupes :
+\begin{enumerate}
+    \item Administrateur\newline
+          Ce rôle sera attribué aux membres de la direction. Ces utilisateurs seront responsables de la configuration de la plateforme.
+
+    \item Enseignant\newline
+          Ce rôle sera attribué à toute personne dispensant un cours au sein de l’institution.
+
+    \item Étudiant\newline
+          Ce rôle sera attribué à toute personne enregistrée comme étudiant au sein de l’institution.
+\end{enumerate}
+\section{Module de Gestion d’accès}
+\par Le module de gestion d’accès gère l'accès à la plateforme.
+%\vspace{-3em} 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{cas1.png}
+    \caption{Cas d'utilisation module gestion d'accès}
+    \label{fig:Cas_utilisation_module_gestion_acces}
+\end{figure}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Création de comptes}}                                                                                                                           \\
+    \hline
+    Description          & L’utilisateur a besoin de créer des comptes pour d'autres utilisateurs.                                                                               \\ \hline
+    Acteurs              & Administrateur                                                                                                                                        \\ \hline
+    Préconditions        & L’utilisateur doit avoir un compte administrateur activé et doit être connecté.                                                                       \\ \hline
+    Scénario Nominal     &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à l'écran proposant les actions de configuration.
+        \item L'utilisateur choisit l’option de création de compte.
+        \item L’utilisateur remplit le formulaire se présentant devant lui en s’assurant de remplir les champs obligatoires.
+        \item L’utilisateur clique sur le bouton de création de compte pour confirmer la création.
+    \end{itemize}                                                          \\ \hline
+    Scénario alternatif  &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à l'écran proposant les actions de configuration.
+        \item L'utilisateur choisit l’option de création de compte.
+        \item L’utilisateur choisit l’option d’import de fichiers.
+        \item L’utilisateur choisit le fichier CSV contenant les utilisateurs à importer.
+        \item Le système valide l’importation et le traitement des données du fichier et demande à l'utilisateur de confirmer la création. \item L’utilisateur le confirme.
+    \end{itemize}           \\ \hline
+    Scénario d'exception &
+    \begin{itemize}[label=-]
+        \item L’utilisateur remplit le formulaire se présentant devant lui sans remplir les champs obligatoires (ou importe un fichier CSV avec des données obligatoires manquantes).
+        \item L’utilisateur confirme la création de compte.
+        \item Le système lui donne une erreur et lui demande de remplir les champs obligatoires tout en fournissant un journal d’erreurs.
+    \end{itemize} \\ \hline
+    Post-conditions      &
+    \begin{itemize}[label=-]
+        \item Après la création de comptes, le système enregistre les informations dans sa base de données.
+        \item Le système envoie un e-mail d’activation de compte à l'e-mail associé au compte créé.
+    \end{itemize}                                                                           \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Activation de comptes}}                                                                                     \\
+    \hline
+    Description          & L'utilisateur active son compte.                                                                                  \\ \hline
+    Acteurs              & Tous les types d'utilisateurs.                                                                                    \\ \hline
+    Préconditions        & L’utilisateur doit avoir un compte créé sur la plateforme.                                                        \\ \hline
+    Scénario Nominal     &
+    \begin{itemize}[label=-]
+        \item L’utilisateur clique sur le lien d'activation reçu par e-mail.
+        \item L’utilisateur est invité à changer de mot de passe.
+        \item L'utilisateur entre son nouveau mot de passe.
+        \item Le système lui demande de confirmer son mot de passe.
+        \item L'utilisateur le confirme.
+    \end{itemize}                                                                      \\ \hline
+    Scénario Alternatif  &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à la plateforme via un navigateur.
+        \item L'utilisateur se connecte à la plateforme avec son adresse e-mail et le mot de passe fourni dans l'e-mail d'activation de compte.
+        \item L’utilisateur est invité à changer de mot de passe en lui précisant les critères de sécurité à suivre pour le nouveau mot de passe.
+        \item L'utilisateur entre son nouveau mot de passe.
+        \item Le système lui demande de confirmer son mot de passe.
+        \item L'utilisateur le confirme.
+    \end{itemize} \\ \hline
+    Scénario d'exception &
+    \begin{itemize}[label=-]
+        \item L’utilisateur choisit un mot de passe qui ne répond pas aux critères de sécurité de la plateforme.
+        \item Le système affiche une erreur et lui demande d'entrer un autre mot de passe.
+    \end{itemize}                                  \\ \hline
+    Post-conditions      &
+    \begin{itemize}[label=-]
+        \item Le système enregistre ses modifications dans la base de données.
+    \end{itemize}                                                                    \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Désactivation de comptes}}                                                                       \\
+    \hline
+    Description          & L'utilisateur désactive un compte.                                                                     \\ \hline
+    Acteurs              & Administrateur                                                                                         \\ \hline
+    Préconditions        & Le compte de l’utilisateur qui sera désactivé doit être au préalable activé.                           \\ \hline
+    Scénario Nominal     &
+    \begin{itemize} [label=-]
+        \item L’utilisateur accède à l’écran proposant les actions de paramétrage sur la plateforme.
+        \item L’utilisateur clique sur le sous-menu de désactivation de comptes.
+        \item L’utilisateur choisit le compte à désactiver puis clique sur désactiver.
+        \item La plateforme lui demande de confirmer son action.
+        \item L’utilisateur le confirme.
+    \end{itemize}                                   \\ \hline
+    Scénario d'exception &
+    \begin{itemize} [label=-]
+        \item Le compte que l’utilisateur cherche à désactiver n’est pas actif.
+        \item Le système affiche une erreur.
+    \end{itemize}                                                        \\ \hline
+    Post-conditions      &
+    \begin{itemize} [label=-]
+        \item Le système enregistre ses modifications dans la base de données.
+        \item Le système envoie une notification de désactivation de compte par e-mail à l’utilisateur dont le compte a été désactivé.
+    \end{itemize} \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Connexion}}                                        \\
+    \hline
+    Description          & L'utilisateur se connecte à son compte.                  \\ \hline
+    Acteurs              & Tout type d’utilisateur.                                 \\ \hline
+    Préconditions        & Le compte de l’utilisateur doit être au préalable créé.  \\ \hline
+    Scénario Nominal     &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à la plateforme via un navigateur.
+        \item L’utilisateur entre ses identifiants et son mot de passe puis se connecte.
+    \end{itemize} \\ \hline
+    Scénario d'exception &
+    \begin{itemize}[label=-]
+        \item L’utilisateur commet une erreur dans ses identifiants ou son mot de passe.
+        \item Le système affiche un message d’erreur.
+    \end{itemize} \\ \hline
+\end{longtable}
+
+\section{Module Configuration}
+Le module de configuration constitue la base de la plateforme ; c'est dans ce module que les institutions enregistrent les données de base nécessaires au bon fonctionnement de la plateforme.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{cas2.png}
+    \caption{Cas d'utilisation module configuration}
+    \label{fig:Cas_utilisation_module_configuration}
+\end{figure}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Enregistrement de programme}}                                                           \\
+    \hline
+    Description          & L’utilisateur a besoin d’enregistrer un programme existant au sein de l’institution.          \\ \hline
+    Acteurs              & Administrateur                                                                                \\ \hline
+    Préconditions        & L’utilisateur doit avoir un compte administrateur activé et doit être connecté.               \\ \hline
+    Scénario Nominal     &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à la plateforme via un navigateur.
+        \item L’utilisateur accède à l'écran proposant les actions de configuration.
+        \item L'utilisateur choisit l’option d’ajout de nouveau programme.
+        \item L’utilisateur remplit le formulaire en s’assurant de remplir les champs obligatoires.
+        \item L’utilisateur clique sur le bouton de validation pour confirmer la création.
+    \end{itemize}                           \\ \hline
+    Scénario d'exception &
+    \begin{itemize}[label=-]
+        \item L’utilisateur remplit le formulaire sans remplir les champs obligatoires.
+        \item L’utilisateur clique sur le bouton de validation.
+        \item Le système affiche un message d’erreur et lui demande de remplir les champs obligatoires tout en les indiquant.
+    \end{itemize} \\ \hline
+    Post-conditions      &
+    \begin{itemize}[label=-]
+        \item Le système enregistre ces nouvelles informations dans sa base de données.
+    \end{itemize}                                       \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Désactivation de programme}}                                                                    \\
+    \hline
+    Description      & L’utilisateur a besoin de désactiver un programme qui existait au sein de l’institution.                  \\ \hline
+    Acteurs          & Administrateur                                                                                            \\ \hline
+    Préconditions    &
+    \begin{itemize}[label=-]
+        \item L’utilisateur doit avoir un compte administrateur activé et doit être connecté.
+        \item Le programme doit avoir été préalablement enregistré sur la plateforme.
+    \end{itemize}                                         \\ \hline
+    Scénario Nominal &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à la plateforme via un navigateur.
+        \item L’utilisateur accède à l'écran proposant les actions de configuration.
+        \item L'utilisateur accède à l'écran programme.
+        \item L’utilisateur effectue une recherche sur le programme grâce à son nom ou ID.
+        \item L’utilisateur clique sur désactiver.
+        \item Le système lui demande de confirmer la désactivation.
+        \item L’utilisateur le confirme.
+    \end{itemize}                                            \\ \hline
+    Post-conditions  &
+    \begin{itemize}[label=-]
+        \item Le système change le statut du programme et des niveaux associés dans sa base de données.
+        \item Le programme et les niveaux ne sont plus disponibles pour les autres cas d’utilisation nécessitant un programme/niveau.
+    \end{itemize} \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Enregistrement de niveau}}                                                               \\
+    \hline
+    Description          & L’utilisateur a besoin d’enregistrer les différents niveaux existant au sein de l’institution. \\ \hline
+    Acteurs              & Administrateur                                                                                 \\ \hline
+    Préconditions        & L’utilisateur doit avoir un compte administrateur activé et doit être connecté.                \\ \hline
+    Scénario Nominal     &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à la plateforme via un navigateur.
+        \item L’utilisateur accède à l'écran proposant les actions de configuration.
+        \item L'utilisateur choisit l’option d’ajout de niveau.
+        \item L’utilisateur remplit le formulaire en s’assurant de remplir les champs obligatoires.
+        \item L’utilisateur clique sur le bouton de validation pour confirmer la création.
+    \end{itemize}                            \\ \hline
+    Scénario d'exception &
+    \begin{itemize}[label=-]
+        \item L’utilisateur remplit le formulaire sans remplir les champs obligatoires.
+        \item L’utilisateur clique sur le bouton de création.
+        \item Le système affiche une erreur et lui demande de remplir les champs obligatoires.
+    \end{itemize}                                 \\ \hline
+    Post-conditions      &
+    \begin{itemize}[label=-]
+        \item Le système enregistre ces nouvelles informations dans sa base de données.
+    \end{itemize}                                        \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Enregistrement des matières}}                                                                          \\
+    \hline
+    Description          & L’utilisateur a besoin d’enregistrer une matière enseignée au sein de l’institution.                         \\ \hline
+    Acteurs              & Administrateur                                                                                               \\ \hline
+    Préconditions        & L’utilisateur doit avoir un compte administrateur activé et doit être connecté.                              \\ \hline
+    Scénario Nominal     &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à la plateforme via un navigateur.
+        \item L’utilisateur accède à l'écran proposant les actions de configuration.
+        \item L'utilisateur choisit l’option d’ajout de nouvelle matière.
+        \item L’utilisateur remplit le formulaire en s’assurant de remplir les champs obligatoires.
+        \item L’utilisateur valide pour confirmer la création.
+    \end{itemize}                                          \\ \hline
+    Scénario alternatif  &
+    \begin{itemize}[label=-]
+        \item L’utilisateur choisit l’option d’ajout de nouvelle matière.
+        \item L’utilisateur clique sur le bouton « Importer ».
+        \item L’utilisateur choisit le fichier CSV contenant les données à importer.
+        \item Le système valide l’importation et demande à l’utilisateur de confirmer la création.
+        \item L’utilisateur le confirme.
+    \end{itemize}                                           \\ \hline
+    Scénario d'exception &
+    \begin{itemize}[label=-]
+        \item L’utilisateur remplit le formulaire sans remplir les champs obligatoires ou importe un fichier CSV incomplet.
+        \item L’utilisateur clique sur le bouton de création.
+        \item Le système affiche un message d’erreur et demande de remplir les champs obligatoires tout en fournissant un journal d’erreurs.
+    \end{itemize} \\ \hline
+    Post-conditions      &
+    \begin{itemize}[label=-]
+        \item Le système enregistre ces nouvelles informations dans sa base de données.
+    \end{itemize}                                                      \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Création de classe}}                                                  \\
+    \hline
+    Description          & L’utilisateur crée une classe sur la plateforme.                            \\ \hline
+    Acteurs              & Administrateur                                                              \\ \hline
+    Préconditions        & L’utilisateur doit avoir un compte administrateur sur la plateforme.        \\ \hline
+    Scénario Nominal     &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à l'écran proposant les actions de configuration.
+        \item L'utilisateur choisit l’option de création de classe.
+        \item L’utilisateur remplit le formulaire de création de classe.
+        \item L’utilisateur valide la création de la classe.
+    \end{itemize}                        \\ \hline
+    Scénario d’exception &
+    \begin{itemize}[label=-]
+        \item L’utilisateur ne remplit pas les champs obligatoires.
+        \item Le système affiche une erreur.
+    \end{itemize}                                         \\ \hline
+    Post-conditions      &
+    \begin{itemize}[label=-]
+        \item Le système enregistre les informations dans la base de données.
+        \item Le système affiche la classe nouvellement créée sur la plateforme des utilisateurs concernés.
+    \end{itemize} \\ \hline
+\end{longtable}
+
+\section{Module de Gestion des Cours}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{cas3.png}
+    \caption{Cas d'utilisation module gestion de cours}
+    \label{fig:Cas_utilisation_module_gestion_de_cours}
+\end{figure}
+
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Création de leçon}}                                                                          \\
+    \hline
+    Description      & L’utilisateur crée une leçon.                                                                          \\ \hline
+    Acteurs          & Enseignant                                                                                             \\ \hline
+    Préconditions    & L’utilisateur doit avoir au moins une classe déjà créée.                                               \\ \hline
+    Scénario Nominal &
+    \begin{itemize}[label=-]
+        \item L’utilisateur clique sur l’une des classes disponibles sur sa plateforme.
+        \item L’utilisateur choisit l’option de création de leçon.
+        \item L’utilisateur crée sa leçon grâce aux différents outils mis à sa disposition.
+        \item L’utilisateur confirme sa création.
+        \item L'utilisateur publie la leçon.
+    \end{itemize}                                        \\ \hline
+    Post-conditions  &
+    \begin{itemize}[label=-]
+        \item Le système enregistre les informations dans la base de données.
+        \item Le système envoie une notification aux étudiants de la classe en les informant qu’une nouvelle leçon est disponible.
+    \end{itemize} \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Téléversement de multimédias}}                                                                \\
+    \hline
+    Description      & L’utilisateur téléverse un média pour un cours.                                                         \\ \hline
+    Acteurs          & Enseignant                                                                                              \\ \hline
+    Préconditions    & L’utilisateur doit avoir au moins un cours disponible.                                                  \\ \hline
+    Scénario Nominal &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à l'écran affichant la liste de ses classes disponibles.
+        \item L’utilisateur clique sur la classe où il veut ajouter les multimédias.
+        \item L’utilisateur clique sur le bouton d’ajout de multimédia.
+        \item L’utilisateur choisit le média à téléverser.
+    \end{itemize}                                         \\ \hline
+
+    Post-conditions  &
+    \begin{itemize}[label=-]
+        \item Le système enregistre les informations du multimédia dans la base de données.
+        \item Le multimédia est disponible pour tous les acteurs du système ayant accès à la classe dans laquelle il est téléversé.
+    \end{itemize} \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Téléchargement de multimédias}}                                                  \\
+    \hline
+    Description         & L’utilisateur peut avoir besoin de télécharger un multimédia pour y accéder hors ligne. \\ \hline
+    Acteurs             & Étudiants                                                                               \\ \hline
+    Préconditions       & L’utilisateur doit avoir accès à la classe dans laquelle se trouve le multimédia.       \\ \hline
+    Scénario Nominal    &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à l'écran affichant la liste de ses classes.
+        \item L’utilisateur entre dans une de ses classes et navigue jusqu'à l'écran multimédia.
+        \item L'utilisateur sélectionne le multimédia à télécharger puis clique sur le bouton télécharger.
+    \end{itemize}             \\ \hline
+    Scénario Alternatif &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à l'écran affichant la liste de ses classes.
+        \item L’utilisateur entre dans une de ses classes et accède à une leçon.
+        \item L'utilisateur clique sur le bouton télécharger.
+    \end{itemize}                                       \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Lecture des leçons}}                                            \\
+    \hline
+    Description      & L’utilisateur veut lire une leçon.                                        \\ \hline
+    Acteurs          & Étudiants                                                                 \\ \hline
+    Préconditions    & L'utilisateur doit avoir au moins une leçon disponible sur la plateforme. \\ \hline
+    Scénario Nominal &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à l'écran affichant la liste de ses classes.
+        \item L’utilisateur navigue à l'écran des leçons puis fait la lecture.
+    \end{itemize}                       \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Création de Forum}}                                  \\
+    \hline
+    Description      & L’utilisateur veut créer un forum.                             \\ \hline
+    Acteurs          & Étudiants / Enseignant                                         \\ \hline
+    Préconditions    & Aucune.                                                        \\ \hline
+    Scénario Nominal &
+    \begin{itemize}[label=-]
+        \item L’utilisateur navigue à l'écran de gestion de forum.
+        \item L'utilisateur clique sur le bouton de création de forum.
+        \item L’utilisateur remplit le formulaire de création puis confirme sa création.
+    \end{itemize}   \\ \hline
+    Post-conditions  & Le forum est maintenant disponible pour tous les utilisateurs. \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Création de Groupe}}                                                                              \\
+    \hline
+    Description      & L’utilisateur veut créer un groupe.                                                                         \\ \hline
+    Acteurs          & Étudiants / Enseignant                                                                                      \\ \hline
+    Préconditions    & L'utilisateur doit avoir au moins une classe disponible sur sa plateforme.                                  \\ \hline
+    Scénario Nominal &
+    \begin{itemize}[label=-]
+        \item L’utilisateur navigue à l'écran affichant la liste de ses classes.
+        \item L'utilisateur entre dans la classe dans laquelle il veut créer le groupe puis clique sur le bouton de création de groupe.
+        \item L’utilisateur remplit le formulaire de création ensuite confirme sa création.
+    \end{itemize} \\ \hline
+    Post-conditions  & Le groupe est désormais disponible sur la plateforme de tous les utilisateurs du groupe.                    \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Visioconférence}}                                                 \\
+    \hline
+    Description      & L’utilisateur veut lancer un appel en visioconférence.                      \\ \hline
+    Acteurs          & Enseignant                                                                  \\ \hline
+    Préconditions    & L'utilisateur doit avoir accès à une classe sur la plateforme.              \\ \hline
+    Scénario Nominal &
+    \begin{itemize}[label=-]
+        \item L'utilisateur accède à la classe pour laquelle il veut lancer l’appel en visioconférence.
+        \item L'utilisateur clique sur le bouton permettant de lancer l’appel visioconférence.
+    \end{itemize} \\ \hline
+\end{longtable}
+
+\section{Module de Gestion des Évaluations}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{cas4.png}
+    \caption{Cas d'utilisation module gestion d'évaluations}
+    \label{fig:Cas_utilisation_module_gestion_evaluations}
+\end{figure}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Création d’évaluation}}                                                              \\
+    \hline
+    Description          & L’utilisateur crée une évaluation.                                                         \\ \hline
+    Acteurs              & Enseignant                                                                                 \\ \hline
+    Préconditions        & L’utilisateur doit avoir au moins un cours créé pour lequel il veut réaliser l’évaluation. \\ \hline
+    Scénario Nominal     &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à l'écran de la liste de ses classes.
+        \item L’utilisateur déclenche la fonctionnalité de création d’évaluation.
+        \item L’utilisateur accède à l'outil de création d'évaluation.
+        \item L’utilisateur confirme la création de l’évaluation.
+    \end{itemize}                                          \\ \hline
+    Scénario d’exception &                                                                                            \\ \hline
+    Post-conditions      &
+    \begin{itemize}[label=-]
+        \item Le système enregistre les informations dans la base de données.
+    \end{itemize}                                              \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Modification d’évaluation}}                                                  \\
+    \hline
+    Description      & L’utilisateur peut vouloir modifier une évaluation déjà créée.                         \\ \hline
+    Acteurs          & Enseignant                                                                             \\ \hline
+    Préconditions    & L’utilisateur doit avoir au moins une évaluation programmée encore active.             \\ \hline
+    Scénario Nominal &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à l'écran des évaluations programmées.
+        \item L’utilisateur clique sur l’évaluation qu’il veut modifier et ouvre l'outil de création d'évaluation.
+        \item L’utilisateur apporte les modifications.
+        \item L’utilisateur soumet ses modifications.
+        \item Le système lui demande de confirmer ses modifications.
+        \item L’utilisateur confirme ses modifications.
+    \end{itemize} \\ \hline
+    Post-conditions  &
+    \begin{itemize}[label=-]
+        \item Le système enregistre ces modifications.
+    \end{itemize}                                                             \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Planification d’évaluation}}                                                  \\
+    \hline
+    Description      & L’utilisateur peut vouloir définir ou modifier les dates de passation d'une évaluation. \\ \hline
+    Acteurs          & Enseignant                                                                              \\ \hline
+    Préconditions    & L’utilisateur doit avoir au moins une évaluation créée.                                 \\ \hline
+    Scénario Nominal &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à l'écran des évaluations créées.
+        \item L’utilisateur clique sur l’option pour planifier l’évaluation.
+        \item L’utilisateur définit les dates pour passer l’évaluation.
+        \item Le système lui demande de confirmer.
+        \item L’utilisateur confirme.
+    \end{itemize}                                        \\ \hline
+    Post-conditions  &
+    \begin{itemize}[label=-]
+        \item Le système enregistre ces modifications.
+        \item Une notification est envoyée aux étudiants concernés.
+    \end{itemize}                                                 \\ \hline
+\end{longtable}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.7\textwidth}|}
+    \hline
+    \multicolumn{2}{|c|}{\textbf{Assignation d’évaluation}}                              \\
+    \hline
+    Description      & L’utilisateur peut vouloir assigner l'évaluation à des étudiants. \\ \hline
+    Acteurs          & Enseignant                                                        \\ \hline
+    Préconditions    & L’utilisateur doit avoir au moins une évaluation créée.           \\ \hline
+    Scénario Nominal &
+    \begin{itemize}[label=-]
+        \item L’utilisateur accède à l'écran des évaluations créées.
+        \item L’utilisateur clique sur l’option pour assigner l’évaluation.
+        \item L’utilisateur choisit les étudiants qui doivent passer l’évaluation.
+        \item Le système lui demande de confirmer.
+        \item L’utilisateur confirme.
+    \end{itemize}            \\ \hline
+    Post-conditions  &
+    \begin{itemize}[label=-]
+        \item Le système enregistre ces modifications.
+        \item Une notification est envoyée aux étudiants concernés.
+    \end{itemize}                           \\ \hline
+\end{longtable}
+
+\end{document}

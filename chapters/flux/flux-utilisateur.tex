@@ -1,0 +1,53 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Le \textbf{service de gestion des utilisateurs} constitue le socle de sécurité de la plateforme. Il orchestre l'authentification, l'autorisation et le cycle de vie complet des identités numériques. En tant qu'autorité de certification interne, il assure la séparation entre les données d'accès et les profils métier stockés dans le service académique.
+
+\subsection{Création et activation d’un compte}
+
+Le processus d'enrôlement est un flux coordonné initié par le \textbf{service de gestion académique}.
+
+\begin{enumerate}
+      \item Le service académique transmet les métadonnées de l'utilisateur (identité, e-mail, rôle) au service de gestion des utilisateurs via un appel synchrone à travers la passerelle API.
+      \item Le service valide l'unicité de l'identifiant (e-mail) et initialise l'entrée dans la base de données.
+      \item Un identifiant unique universel (\textbf{UUID}) est généré et retourné au service académique pour assurer le couplage des bases.
+      \item Le service académique persiste ce lien, finalisant la création du profil pédagogique.
+      \item Un e-mail d’activation, contenant un jeton de sécurité à durée de vie limitée, est expédié à l’utilisateur via le service de communication externe.
+      \item L’utilisateur interagit avec le lien pour définir son mot de passe. Ce dernier est immédiatement \textbf{haché} (selon l'algorithme BCrypt) avant stockage.
+      \item Le compte passe au statut \textit{ACTIF}, ouvrant les droits de connexion.
+\end{enumerate}
+
+\subsection{Modification et cycle de vie du compte}
+
+Le service offre des interfaces pour la maintenance des données, tout en appliquant des règles de sécurité strictes :
+\begin{itemize}
+      \item \textbf{Vérification d'e-mail :} toute modification de l'adresse de contact suspend la validité du compte jusqu'à confirmation de la nouvelle adresse pour prévenir les détournements.
+      \item \textbf{Immuabilité des rôles :} pour garantir l'intégrité du système de permissions, le rôle associé à un compte ne peut être modifié que par un administrateur système.
+      \item \textbf{Suspension :} un verrouillage logique peut être appliqué par l'administration, révoquant immédiatement la validité des jetons en cours sans supprimer les données.
+      \item \textbf{Suppression :} action définitive purgeant les données d'identification conformément aux politiques de protection des données (RGPD).
+\end{itemize}
+
+\subsection{Gestion des secrets}
+
+La plateforme implémente une politique de gestion des mots de passe robuste :
+\begin{itemize}
+      \item \textbf{Changement volontaire :} nécessite la validation du secret actuel, renforçant la sécurité en cas de session laissée ouverte.
+      \item \textbf{Réinitialisation à l'aveugle :} en cas de perte, le système génère un flux de récupération par canal secondaire (e-mail), évitant ainsi aux administrateurs de manipuler des mots de passe en clair.
+\end{itemize}
+
+\subsection{Flux d'authentification et sessions}
+
+Le mécanisme d'authentification repose sur le standard \textbf{JWT (JSON Web Token)}, permettant un contrôle d'accès décentralisé et performant.
+
+\begin{enumerate}
+      \item \textbf{Vérification :} le service compare les identifiants fournis avec les empreintes stockées en base de données.
+      \item \textbf{Émission :} en cas de succès, le service produit :
+            \begin{itemize}
+                  \item Un \textit{Access Token} (JWT) contenant les revendications (\textit{claims}) de l'utilisateur (ID, rôle).
+                  \item Un \textit{Refresh Token} persistant, utilisé pour renouveler la session sans redemander les identifiants.
+            \end{itemize}
+      \item \textbf{Sécurité adaptative :} une authentification multi-facteurs (MFA) peut être exigée si le contexte de connexion (adresse IP, terminal) est jugé inhabituel.
+      \item \textbf{Révocation :} la déconnexion invalide le \textit{Refresh Token} côté serveur, rendant impossible la génération de nouveaux accès.
+\end{enumerate}
+
+\end{document}

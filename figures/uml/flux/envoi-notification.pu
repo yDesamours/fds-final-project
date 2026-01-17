@@ -1,0 +1,10 @@
+participant "Service Métier" as Service
+participant "Service Communication\n(Application Interne)" as CommService
+participant "Serveur SSE" as SSE
+participant "Application Cliente" as Browser
+
+Service -> CommService: 1. Événement notifiable
+CommService -> CommService: 2. Identification\ndestinataire
+CommService -> SSE: 3. Routage vers\nconnexion active
+SSE -> Browser: 4. Notification push\n(temps réel)
+Browser -> Browser: 5. Affichage alerte/\nmise à jour UI

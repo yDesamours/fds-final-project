@@ -1,0 +1,39 @@
+%% ============================================================
+%% Commandes personnalisées
+%% ============================================================
+
+% ------------------------------------------------------------
+% En-têtes et pieds de page
+% ------------------------------------------------------------
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[LO]{\leftmark}
+\fancyhead[RE]{\rightmark}
+
+% ------------------------------------------------------------
+% Table des matières en français
+% ------------------------------------------------------------
+\patchcmd{\tableofcontents}{\contentsname}{Table des matières}{}{}
+\renewcommand{\chaptertitlename}{Chapitre}
+
+% ------------------------------------------------------------
+% Listings (code source)
+% ------------------------------------------------------------
+\lstset{
+    basicstyle=\ttfamily\small,
+    numbers=left,
+    numberstyle=\tiny,
+    breaklines=true,
+    frame=single,
+    tabsize=2
+}
+
+% ------------------------------------------------------------
+% Commandes utilitaires
+% ------------------------------------------------------------
+\newcommand{\TODO}[1]{\textcolor{red}{TODO: #1}}
+
+

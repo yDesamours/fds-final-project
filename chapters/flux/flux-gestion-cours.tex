@@ -1,0 +1,78 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Le \textbf{service de gestion de contenus} constitue le moteur pédagogique de la plateforme. Il orchestre la création, l'édition et la diffusion des supports de cours tout en assurant la liaison entre les données textuelles (leçons) et les ressources binaires (fichiers).
+
+\subsection{Composants du service de gestion de contenus}
+Le service s'appuie sur une séparation stricte entre la logique applicative et la persistance :
+\begin{itemize}
+      \item \textbf{Application backend} : microservice traitant la logique métier, la validation des structures pédagogiques et la coordination des flux avec le service de fichiers.
+      \item \textbf{Base de données (NoSQL/Relationnelle)} : stocke les métadonnées, les objets de cours (leçons, chapitres) et les pointeurs (URLs) vers les ressources hébergées.
+\end{itemize}
+
+\subsection{Flux de sauvegarde d’un contenu de leçon}
+Ce processus décrit l'orchestration nécessaire pour lier une structure de données complexe à des fichiers physiques.
+
+\subsubsection{Étapes du processus}
+
+\begin{enumerate}
+      \item \textbf{Initiation et Téléversement} \\
+            L’enseignant sélectionne les ressources. L’application cliente envoie d'abord les fichiers binaires au \textbf{service de gestion des fichiers} pour obtenir des identifiants d'accès pérennes.
+
+      \item \textbf{Substitution d'objets} \\
+            Une fois les URLs reçues, le client remplace les objets "fichiers" par leurs liens correspondants dans l'objet JSON de la leçon. Cela garantit que le service de cours ne manipule que des données légères.
+
+      \item \textbf{Persistance métier} \\
+            L’objet JSON final est transmis au \textbf{service de gestion de cours} via la passerelle API pour être enregistré en base de données.
+
+      \item \textbf{Diffusion événementielle} \\
+            Si la publication est immédiate, un événement est émis sur le bus de messages pour notifier les services de communication et d'analyse.
+\end{enumerate}
+
+\begin{figure}[!ht]
+      \centering
+      \begin{plantuml}
+            !include figures/uml/flux/enregistrement-lecon.pu
+      \end{plantuml}
+      \vspace{10pt}
+      \caption{Flux de création de contenu}
+      \label{seq:save_lesson}
+\end{figure}
+
+\subsection{Flux de modification d’un contenu existant}
+La mise à jour nécessite une gestion rigoureuse pour éviter les "fichiers orphelins" (fichiers stockés mais plus utilisés).
+
+\subsubsection{Gestion du cycle de vie des ressources}
+
+\begin{enumerate}
+      \item \textbf{Synchronisation différentielle} \\
+            L’application cliente identifie les nouveaux fichiers à téléverser et les fichiers précédemment liés qui ont été supprimés de l'interface par l'enseignant.
+
+      \item \textbf{Nettoyage asynchrone} \\
+            Lors de la soumission du nouveau contenu, le service de cours compare l'ancienne version et la nouvelle. Il demande au service de fichiers la suppression des ressources obsolètes pour optimiser l'espace de stockage S3.
+
+      \item \textbf{Versionnement} \\
+            La nouvelle structure est enregistrée. Les étudiants reçoivent une notification de mise à jour si le cours est déjà publié.
+\end{enumerate}
+
+\begin{figure}[!ht]
+      \centering
+      \begin{plantuml}
+            !include figures/uml/flux/modification-lecon.pu
+      \end{plantuml}
+      \vspace{10pt}
+      \caption{Flux modification de contenu}
+      \label{seq:update_lesson}
+\end{figure}
+
+\subsection{Flux de sauvegarde de ressources pédagogiques (fichiers)}
+Ce flux transverse permet d'alimenter une "bibliothèque de ressources" indépendante des leçons structurées.
+
+\subsubsection{Étapes clés}
+\begin{itemize}
+      \item \textbf{Indexation :} le fichier est téléversé et reçoit une URL.
+      \item \textbf{Association académique :} les métadonnées (nom, description, type de ressource) sont envoyées au service de cours pour lier l'URL à une classe ou une matière spécifique.
+      \item \textbf{Visibilité :} une fois persistée, la ressource devient accessible dans l'espace documentaire de la classe concernée.
+\end{itemize}
+
+\end{document}

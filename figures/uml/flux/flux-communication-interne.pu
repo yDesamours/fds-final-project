@@ -1,0 +1,12 @@
+participant "Service Producteur" as Producer
+participant "Service Communication" as CommService
+participant "Redis Pub/Sub" as Redis
+participant "Service Consommateur A" as ConsumerA
+participant "Service Consommateur B" as ConsumerB
+
+Producer -> CommService: 1. Publie événement\n(ex: LECON_CREE)
+CommService -> Redis: 2. Transmet au broker\n(abstraction)
+Redis -> ConsumerA: 3. Diffusion événement
+Redis -> ConsumerB: 3. Diffusion événement
+ConsumerA -> ConsumerA: 4. Traitement métier\n(asynchrone)
+ConsumerB -> ConsumerB: 4. Traitement métier\n(asynchrone)

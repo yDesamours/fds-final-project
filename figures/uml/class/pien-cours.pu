@@ -1,0 +1,138 @@
+' =======================
+'        CLASSES
+' =======================
+
+
+class Groupes {
+  +id : bigint
+  +classe_id : bigint
+  +nom : varchar
+  +description : varchar
+  +horodatage : timestamp
+  +est_supprime : bool
+  +cree_par : bigint
+  +creerGroupe(g:Groupes):void
+  +ajouterMembres(m:Membres):void
+}
+
+
+class GroupeMembres {
+  +id : bigint
+  +groupe_id : bigint
+  +membre : bigint
+  +horodatage : timestamp
+}
+
+class Modules {
+  +id : bigint
+  +classe_id : bigint
+  +titre : varchar
+  +description : text
+  +objectifs : text
+  +competences_ciblees : text
+  +prerequis : text
+  +ordre : int
+  +date_creation : timestamp
+  +date_mise_a_jour : timestamp
+  +creerModules(m:modules):void
+  +creerLecons(l:Lecons):void
+  +ajouterCommentaire(c:CommentaireModdule):void
+}
+
+class Lecons {
+  +id : bigint
+  +module_id : bigint
+  +titre : varchar
+  +description : text
+  +objectifs : text
+  +competences_ciblees : text
+  +prerequis : text
+  +ordre : int
+  +version_active_id : bigint
+  +date_creation : timestamp
+  +date_mise_a_jour : timestamp
+  +ajouterContenu(c:ContenuLecon):void
+  +modifierContenu(id: bigint, c:json):void
+  +ajouterMateriels(m:Materiels):void
+}
+
+class ContenuLecon {
+  +id : bigint
+  +lecon_id : bigint
+  +contenu : jsonb
+  +date_creation : timestamp
+}
+
+class VersionContenu {
+  +id : bigint
+  +contenu_lecon_id : bigint
+  +numero_version : int
+}
+
+class Materiels {
+  +id : bigint
+  +type : varchar
+  +titre : varchar
+  +description : text
+  +url : text
+  +source_id : bigint
+  +date_creation : timestamp
+  +classe_id : bigint
+  +filename : varchar
+  +ajouterMateriels(m:Materiels):void
+}
+
+class CommentaireModule {
+  +id : bigint
+  +module_id : bigint
+  +user_id : bigint
+  +parent_id : bigint
+  +contenu : text
+  +horodatage : timestamp
+  +repondreCommentaire(id:bigint, c:CommentaireModule):void
+}
+
+class CommentaireLecon {
+  +id : bigint
+  +lecon_id : bigint
+  +user_id : bigint
+  +parent_id : bigint
+  +contenu : text
+  +horodatage : timestamp
+  +repondreCommentaire(id:bigint, c:CommentaireLecon):void
+}
+
+
+' =======================
+'     RELATIONS
+' =======================
+' --- Groupes ---
+Groupes "1" -- "0..*" GroupeMembres  
+
+' --- Modules -> Leçons ---
+Modules "1" -- "0..*" Lecons  
+
+' --- Leçon -> Contenu ---
+Lecons "1" -- "0..*" ContenuLecon  
+
+' --- Leçon -> Version active ---
+'Lecons "0..1" -- "1" ContenuLecon  
+
+' --- Contenu -> Version contenu ---
+ContenuLecon "1" -- "0..*" VersionContenu  
+
+' --- Matériel attaché à une leçon ---
+Lecons "1" -- "0..*" Materiels 
+
+' --- Commentaires modules ---
+Modules "1" -- "0..*" CommentaireModule  
+
+CommentaireModule "0..1" -- "0..*" CommentaireModule  
+
+' --- Commentaires leçons ---
+Lecons "1" -- "0..*" CommentaireLecon  
+
+CommentaireLecon "0..1" -- "0..*" CommentaireLecon  
+
+
+

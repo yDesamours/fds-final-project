@@ -1,0 +1,169 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+\section{Flux et interactions des composants}
+
+Le service de messagerie est composé de deux composants principaux :
+\begin{itemize}
+      \item \textbf{Application backend} : elle gère la logique métier, traite les messages, les persiste et expose les interfaces REST et WebSocket.
+      \item \textbf{Base de données MongoDB} : elle stocke les messages, les conversations et les métadonnées de manière flexible et scalable.
+\end{itemize}
+
+\subsection{Création de la connexion WebSocket}
+La connexion WebSocket est établie après l’authentification de l’utilisateur au système. Elle constitue le canal principal de communication en temps réel, permettant à l’utilisateur de recevoir instantanément les messages échangés au sein de ses groupes de discussion et de ses conversations actives.
+
+Cette connexion doit être persistante afin d’assurer la réception continue des événements durant toute la session utilisateur. Elle est, à ce titre, directement prise en charge et maintenue par l’application backend du service de messagerie.
+
+\subsubsection{Composants du système impliqués}
+\begin{itemize}
+      \item Application cliente
+      \item Passerelle API
+      \item Service de messagerie (Application backend + Base MongoDB)
+\end{itemize}
+
+\section{Interfaces de communication exposées par le service}
+
+Le service de messagerie expose deux interfaces de communication complémentaires, chacune répondant à des besoins fonctionnels distincts.
+
+\subsection{Interface HTTP (API REST)}
+L’interface HTTP est utilisée pour les opérations synchrones et transactionnelles. Elle couvre notamment la gestion des conversations, la récupération de l’historique des messages et les interactions avec les autres services du système. Cette interface garantit la fiabilité des échanges nécessitant une validation immédiate et une persistance des données.
+
+\subsection{Interface WebSocket}
+L’interface WebSocket est dédiée à la communication en temps réel. Elle permet la diffusion instantanée des messages et des événements associés, tels que les notifications ou les mises à jour de conversations. Elle est exposée directement à l’application cliente et constitue le principal canal de communication asynchrone du service de messagerie.
+
+\section{Flux et interactions des composants}
+
+\subsection{Création de la connexion WebSocket}
+La connexion WebSocket est établie après l’authentification de l’utilisateur au système. Elle constitue le canal principal de communication en temps réel, permettant à l’utilisateur de recevoir instantanément les messages échangés au sein de ses groupes de discussion et de ses conversations actives.
+
+Cette connexion doit être persistante afin d’assurer la réception continue des événements durant toute la session utilisateur. Elle est, à ce titre, directement prise en charge et maintenue par le service de messagerie.
+
+\subsubsection{Composants du système impliqués}
+\begin{itemize}
+      \item Application cliente
+      \item Passerelle API
+      \item Service de messagerie
+\end{itemize}
+
+\subsubsection{Étapes d’établissement de la connexion}
+\begin{enumerate}
+      \item \textbf{Requête de découverte} \\
+            L’application cliente effectue une requête auprès de la passerelle API afin d’obtenir l’URL exacte du service de messagerie pour l’ouverture de la connexion WebSocket.
+
+      \item \textbf{Validation côté serveur} \\
+            La passerelle API reçoit la requête, valide le jeton d’authentification, vérifie les droits de l’utilisateur et transmet la requête au service de messagerie.
+
+      \item \textbf{Ouverture de la session WebSocket} \\
+            Le service de messagerie renvoie au client l’URL nécessaire à l’ouverture de la connexion WebSocket. L’application cliente établit alors la connexion.
+
+      \item \textbf{Association de la connexion à l’utilisateur} \\
+            Le service de messagerie associe la connexion WebSocket à l’utilisateur dans sa table interne de connexions. Chaque utilisateur dispose d’une connexion unique.
+
+      \item \textbf{Récupération des conversations actives} \\
+            Le service de messagerie récupère l’ensemble des conversations actives de l’utilisateur depuis la base de données. Chaque conversation est associée à la connexion WebSocket afin de faciliter la diffusion ultérieure des messages.
+
+      \item \textbf{Confirmation de la connexion} \\
+            Le service de messagerie envoie un événement WebSocket de confirmation indiquant que la connexion est établie et synchronisée. L’application cliente peut alors recevoir les messages et événements en temps réel.
+\end{enumerate}
+
+\begin{figure}[!ht]
+      \centering
+      \begin{plantuml}
+            !include figures/uml/flux/creation-websocket.pu
+      \end{plantuml}
+      \vspace{10pt}
+      \caption{Flux d'établissement de connexion}
+      \label{seq:connexion_convo}
+
+\end{figure}
+
+\section{Envoi d’un message texte sans pièce jointe}
+
+\subsection{Composants du système impliqués}
+\begin{itemize}
+      \item Application cliente
+      \item Passerelle API
+      \item Service de messagerie
+\end{itemize}
+
+\subsection{Étapes du processus}
+\begin{enumerate}
+      \item \textbf{Saisie du message} \\
+            L’utilisateur saisit un message texte au sein d’une conversation et déclenche son envoi depuis l’application cliente.
+
+      \item \textbf{Envoi du message via REST} \\
+            L’application cliente envoie une requête REST de type \texttt{POST} à la passerelle API, à destination du service de messagerie. La requête contient le contenu du message, l’identifiant de la conversation et le jeton d’authentification de l’utilisateur.
+
+      \item \textbf{Validation et transfert par la passerelle API} \\
+            La passerelle API valide l’authenticité du client, vérifie les droits d’accès et transfère la requête vers le service de messagerie.
+
+      \item \textbf{Validation fonctionnelle et persistance du message} \\
+            Le service de messagerie valide le contenu du message, vérifie l’appartenance de l’utilisateur à la conversation ainsi que ses droits, puis enregistre le message dans la base de données avec les métadonnées associées.
+
+      \item \textbf{Confirmation de l’envoi} \\
+            Après la persistance du message, le service de messagerie renvoie une réponse de confirmation contenant le statut de succès et les métadonnées du message. Cette réponse est transmise à l’application cliente via la passerelle API.
+
+      \item \textbf{Diffusion en temps réel du message} \\
+            Une fois le message persisté, le service de messagerie diffuse un événement WebSocket contenant le message à l’ensemble des participants connectés à la conversation.
+
+      \item \textbf{Mise à jour des interfaces clientes} \\
+            L’application cliente émettrice peut afficher le message de manière optimiste, puis confirmer son statut après réception de la réponse REST. Les autres clients reçoivent le message via WebSocket et mettent à jour leur interface en temps réel.
+\end{enumerate}
+
+\begin{figure}[!ht]
+      \centering
+      \begin{plantuml}
+            !include figures/uml/flux/envoie-message.pu
+      \end{plantuml}
+      \vspace{10pt}
+      \caption{Flux d'envoi de message sans pièces jointes}
+      \label{seq:send_msg}
+
+\end{figure}
+
+\section{Envoi d’un message avec pièce jointe}
+
+\subsection{Composants du système impliqués}
+\begin{itemize}
+      \item Application cliente
+      \item Passerelle API
+      \item Service de messagerie
+      \item Service de gestion des fichiers
+\end{itemize}
+
+\subsection{Étapes du processus}
+\begin{enumerate}
+      \item \textbf{Saisie du message et sélection de la pièce jointe} \\
+            L’utilisateur saisit un message texte et sélectionne une pièce jointe depuis l’application cliente.
+
+      \item \textbf{Téléversement du fichier} \\
+            L’application cliente envoie la pièce jointe au service de gestion des fichiers via une requête REST. Après validation et stockage, le service de gestion des fichiers renvoie une URL sécurisée permettant l’accès au fichier.
+
+      \item \textbf{Envoi du message via REST} \\
+            L’application cliente envoie une requête REST de type \texttt{POST} à la passerelle API, à destination du service de messagerie. La requête contient le texte du message, l’URL de la pièce jointe, l’identifiant de la conversation et le jeton d’authentification de l’utilisateur.
+
+      \item \textbf{Validation et persistance du message} \\
+            Le service de messagerie valide l’authenticité de l’utilisateur, le contenu du message et ses droits d’accès à la conversation. Le message est ensuite enregistré dans la base de données avec l’URL de la pièce jointe.
+
+      \item \textbf{Confirmation de l’envoi} \\
+            Le service de messagerie renvoie une réponse de confirmation indiquant le succès de l’opération et les métadonnées du message. Cette réponse est transmise à l’application cliente via la passerelle API.
+
+      \item \textbf{Diffusion en temps réel du message} \\
+            Le service de messagerie diffuse un événement WebSocket contenant le message texte et l’URL de la pièce jointe à l’ensemble des participants connectés.
+
+      \item \textbf{Mise à jour des interfaces clientes} \\
+            Les clients affichent le message et accèdent à la pièce jointe via l’URL fournie. L’affichage ou le téléchargement du fichier s’effectue exclusivement par l’intermédiaire du service de gestion des fichiers, garantissant la centralisation et la sécurité des accès.
+\end{enumerate}
+
+\begin{figure}[!ht]
+      \centering
+      \begin{plantuml}
+            !include figures/uml/flux/envoie-message-pj.pu
+      \end{plantuml}
+      \vspace{10pt}
+      \caption{Flux d'envoi de message avec pièces jointes}
+      \label{seq:send_msg_pf}
+
+\end{figure}
+
+\end{document}

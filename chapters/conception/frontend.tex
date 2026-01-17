@@ -1,0 +1,25 @@
+
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Le frontend de la plateforme est conçu comme une application monopage (Single Page Application) permettant une interaction fluide avec l'écosystème de microservices. Il est structuré autour de trois piliers métiers principaux, chacun offrant une expérience adaptée au profil de l'utilisateur.
+
+\subsection{Segmentation des Interfaces Utilisateurs}
+L'application se divise en trois interfaces distinctes, isolant les fonctionnalités par périmètre de responsabilité :
+
+\begin{itemize}
+    \item \textbf{Interface Enseignant :} Orientée vers la gestion pédagogique, elle permet la création d'évaluations, le suivi des corrections et l'analyse des performances des classes.
+    \item \textbf{Interface Élève :} Conçue pour la simplicité et la concentration, elle se focalise sur la passation des épreuves, la consultation des résultats et le suivi de la progression individuelle.
+    \item \textbf{Interface Administrateur :} Dédiée à la configuration globale du système, elle permet la gestion des comptes utilisateurs, la maintenance des référentiels et la supervision des journaux système.
+\end{itemize}
+
+\subsection{Navigation et Ergonomie}
+L'ergonomie du système repose sur une structure de navigation hybride facilitant la découverte des fonctionnalités :
+
+\begin{itemize}
+    \item \textbf{Barre Latérale de Navigation (Sidebar) :} Élément central de l'UI, elle offre un accès persistant aux modules principaux de chaque interface. Cette barre est contextuelle : elle s'adapte dynamiquement selon le rôle de l'utilisateur connecté.
+    \item \textbf{Navigation Contextuelle et Inter-écrans :} Au-delà de la barre latérale, l'application utilise des mécanismes de navigation profonde (deep linking), des boutons d'action rapide (Call-to-Action) et des fils d'Ariane pour permettre une transition fluide entre les différents écrans (par exemple, passer de la liste des évaluations au détail d'une copie d'élève).
+    \item \textbf{Réactivité (Responsiveness) :} L'interface est optimisée pour garantir une accessibilité totale, que ce soit sur poste de travail pour l'administration ou sur tablette/mobile pour la passation en classe.
+\end{itemize}
+
+\end{document}

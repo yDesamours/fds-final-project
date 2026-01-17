@@ -1,0 +1,41 @@
+class Utilisateur {
+    +id : int 
+    +email : varchar 
+    +mot_de_passe : varchar
+    +role : role_utilisateur 
+    +telephone : varchar
+    +is_2fa_active : bool
+    +statut : varchar
+    +notifications_autorisees : varchar
+    +cree_le : timestamp  
+    +cree_par : varchar
+    +creerUtilisateur(u:[*]Utilisateur):void
+    +activerCompte(id:int):varchar
+    +desactiverCompte(id:int):varchar
+
+}
+
+class Jeton {
+    +id : int 
+    +valeur : varchar
+    +porte : jeton_scope 
+    +emis_le : timestamp 
+    +expire_le : timestamp 
+    +est_revoque : bool 
+    +ip_adresse : varchar
+    +user_agent : varchar
+    +utilisateur_id : int 
+    +creerJetonDeConnexion(id:int):Jeton
+}
+
+class Historique_mot_de_passe {
+    +id : int 
+    +mot_de_passe_hache : varchar
+    +change_le : timestamp  
+    +utilisateur_id : int 
+    +sauvegarderAncienMotDePasse(utilisateur_id : int ,)
+}
+Utilisateur "1" -- "0..*" Jeton
+Utilisateur "1" -- "0..*" Historique_mot_de_passe
+
+

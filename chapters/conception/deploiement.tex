@@ -1,0 +1,130 @@
+
+
+\par Cette section du document décrit la stratégie de déploiement de la plateforme. Elle détaille les services \texttt{AWS} recommandés pour chaque microservice et les étapes générales pour leur déploiement.
+
+\section{Architecture cible}
+L'architecture cible utilisera les services \texttt{AWS} suivants pour héberger la plateforme :
+\begin{itemize}[label=-]
+    \item Amazon Elastic Container Service (ECS)
+    \item AWS API Gateway
+    \item Amazon SES
+    \item Amazon RDS pour les données relationnelles et Amazon DynamoDB pour les données NoSQL
+    \item Amazon S3
+\end{itemize}
+
+Cette approche permet de tirer parti des services managés d’\textbf{AWS} afin de réduire la charge opérationnelle, d'accroître la fiabilité ainsi que la sécurité et d'accélérer les déploiements. L’objectif est d’assurer la scalabilité, la haute disponibilité, la sécurité et la résilience des différents services composants le système, tout en minimisant les coûts.
+
+\section{Étapes de déploiement}
+Le déploiement se fait en plusieurs étapes :
+\begin{enumerate}
+    \item Préparation de l'Infrastructure AWS
+    \item Conteneurisation des Microservices
+    \item Déploiement des Microservices
+    \item Déploiement de la Passerelle API
+    \item Déploiement des Services Managés
+    \item Configuration et Intégration
+\end{enumerate}
+
+\subsection{Préparation de l'Infrastructure AWS}
+Cette étape consiste à configurer les éléments de base du réseau, de la sécurité et de la gestion des accès nécessaires avant de déployer vos applications.
+
+\begin{enumerate}
+    \item Configuration du VPC  \\
+          Un réseau privé virtuel personnalisé est créé pour isoler le réseau de la plateforme. Il contient plusieurs sous-réseaux privés servant à organiser les différents composants de la plateforme.
+
+    \item Création de groupes de sécurité  \\
+          Les groupes de sécurité définissent les règles de trafic entrant et sortant pour chaque service. Dans notre configuration, on compte :
+          \begin{itemize}[label=-]
+              \item un groupe de sécurité pour chaque microservice
+              \item un groupe de sécurité pour la base de données relationnelle
+          \end{itemize}
+
+    \item Configuration des rôles IAM  \\
+          Chaque composant reçoit un rôle IAM limitant son accès aux seules ressources nécessaires. Dans notre configuration :
+          \begin{itemize}[label=-]
+              \item un rôle donnant accès aux tables Évaluation et Soumission Élève de la base de données NoSQL
+              \item un rôle donnant accès aux autres tables pertinentes
+              \item un rôle donnant accès au bucket S3
+              \item un rôle donnant accès au service SES
+          \end{itemize}
+
+    \item Création de clusters ECS  \\
+          Un cluster ECS est provisionné pour accueillir les conteneurs de chaque microservice.
+
+    \item Création de VPC Endpoints  \\
+          Des VPC Endpoints sont configurés pour permettre une communication privée et sécurisée entre les microservices et les services AWS managés. Cela évite de faire passer le trafic par Internet, réduit la latence et améliore la sécurité. Notre configuration comprend deux VPC Endpoints :
+          \begin{itemize}[label=-]
+              \item un Gateway Endpoint vers S3
+              \item un Gateway Endpoint vers DynamoDB
+          \end{itemize}
+\end{enumerate}
+
+
+\subsection{Conteneurisation des Microservices}
+Cette étape consiste à empaqueter chaque microservice ainsi que toutes ses dépendances pour simplifier le déploiement.
+
+\begin{itemize}[label=-]
+    \item Construction des images Docker : chaque service dispose d’un Dockerfile précisant l’environnement d’exécution, les dépendances, les variables d’environnement et les commandes de démarrage.
+    \item Test des images : vérification des ports d'écoute et du démarrage de l’application conteneurisée.
+    \item Pousser les images vers Amazon ECR : les images validées sont envoyées vers ECR, le registre de conteneurs d’AWS.
+\end{itemize}
+
+\subsection{Déploiement des Services Managés}
+\begin{enumerate}
+    \item Base de données relationnelle : Amazon RDS
+          Une instance RDS utilisant PostgreSQL est déployée pour stocker les données relationnelles avec haute disponibilité, sauvegardes automatiques et placement dans un sous-réseau privé.
+
+    \item Base NoSQL : Amazon DynamoDB
+
+    \item Stockage de fichiers : Amazon S3
+          Un bucket S3 central est configuré avec la gestion automatique des versions et le chiffrement côté serveur.
+\end{enumerate}
+
+\subsection{Déploiement des Microservices}
+\begin{enumerate}
+    \item Définition des services ECS : fichier de définition de tâche pour chaque microservice précisant image Docker, ports, variables d’environnement, mémoire et CPU, politiques de redémarrage et règles de santé.
+    \item Déploiement via Service ECS : gestion du nombre d’instances, haute disponibilité multi-AZ, mises à jour sans interruption (rolling update).
+    \item Routage interne via ALB : équilibreur de charge privé pour le routage HTTP interne et vérification de l’état de santé.
+    \item Connexion sécurisée aux ressources AWS : chaque tâche ECS utilise un rôle IAM et le trafic sortant passe par les VPC Endpoints.
+\end{enumerate}
+
+\subsection{Déploiement de la Passerelle API}
+La passerelle API repose sur le service API Gateway d’AWS :
+\begin{enumerate}
+    \item Création d'une API Gateway REST.
+    \item Configuration des routes publiques et sécurisées.
+    \item Mise en place de la sécurité via validation des jetons d’autorisation.
+    \item Configuration du nom de domaine pour identifier et accéder à la plateforme.
+\end{enumerate}
+
+\section{Budget Prévisionnel}
+\begin{enumerate}
+    \item Services de calcul
+          \begin{itemize}[label=-]
+              \item Amazon ECS (Fargate) : 100--150\,USD/mois pour une dizaine de microservices.
+              \item API Gateway : \$3.50\,USD pour un million de requêtes mensuelles.
+              \item AWS Lambda (fonction d'autorisation) : 1.50\,USD pour un million d'exécutions brèves.
+          \end{itemize}
+
+    \item Stockage et bases de données
+
+          \begin{itemize}[label=-]
+              \item Amazon RDS (PostgreSQL) : t3.medium avec 50 Go, 70--80\,USD/mois.
+              \item Amazon DynamoDB : 10--15\,USD pour un usage modéré.
+              \item Amazon S3 : 5--10\,USD pour 50 Go et 100\,000 requêtes/mois.
+          \end{itemize}
+
+    \item Services auxiliaires
+          \begin{itemize}[label=-]
+              \item Amazon SES : 1\,USD pour 10\,000 emails.
+              \item Secrets Manager / Parameter Store : 5--10\,USD pour une dizaine de secrets.
+          \end{itemize}
+    \item Réseau et sécurité
+
+          \begin{itemize}[label=-]
+              \item VPC Endpoints : gratuits.
+              \item Application Load Balancer (ALB) : 20--30\,USD par mois.
+          \end{itemize}
+    \item Estimation globale : 216--350\,USD/mois pour un usage modéré, pouvant évoluer selon la charge ou le trafic.
+
+\end{enumerate}

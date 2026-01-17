@@ -1,0 +1,52 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+\subsection{Rôle du service dans le système}
+
+Le service de communication interne constitue le mécanisme central d’échange d’informations au sein du système. Il permet aux différents services de collaborer sans dépendances directes, favorisant ainsi une architecture découplée, évolutive et résiliente.
+
+Au-delà de la communication entre services, ce composant joue également un rôle clé dans la diffusion de notifications vers l’application web. Il agit comme un pont entre l'écosystème des microservices et l’interface utilisateur, permettant d’informer ces derniers en temps réel des événements importants du système.
+
+Le service de communication interne est responsable de :
+\begin{itemize}[label=\textbullet]
+      \item la transmission asynchrone des événements entre services via un modèle \textit{Publish/Subscribe} ;
+      \item la diffusion de notifications en temps réel à destination de l’application web ;
+      \item la mise à disposition d’un cache distribué partagé pour optimiser les performances globales.
+\end{itemize}
+
+\subsection{Communication interne entre services}
+
+Dans l’architecture du système, les services ne communiquent pas de manière synchrone pour les opérations non critiques. Lorsqu’un service souhaite informer un autre composant de la survenue d’un événement, il publie un message via le service de communication interne (\textit{Message Broker}).
+
+Ce modèle permet :
+\begin{itemize}[label=\textbullet]
+      \item de réduire le couplage temporel et fonctionnel entre les services ;
+      \item de faciliter l’ajout ou la suppression de services sans impact sur le reste du système ;
+      \item d’assurer une meilleure tolérance aux pannes grâce à la mise en attente des messages.
+\end{itemize}
+
+Chaque service peut agir en tant que producteur d'événements et s’abonner (\textit{subscribe}) uniquement aux flux de données qui concernent sa propre logique métier.
+
+\subsection{Diffusion des notifications vers l’application web}
+
+Le service de communication interne assure également la transmission des notifications à destination de l’application web. Ces notifications peuvent concerner :
+\begin{itemize}[label=\textbullet]
+      \item la création ou la modification de données structurelles ;
+      \item des événements pédagogiques (nouvelle leçon, évaluation disponible) ;
+      \item des alertes de sécurité ou des messages d’information contextuels.
+\end{itemize}
+
+Grâce à ce mécanisme, couplé à des technologies de type \textit{WebSockets}, l’application web reçoit les informations instantanément sans recourir au \textit{polling} (interrogation périodique).
+
+\subsection{Cache distribué}
+
+
+
+En complément de ses fonctions de communication, le service met à disposition un cache distribué basé sur \textbf{Redis}. Celui-ci permet aux services de stocker temporairement des données partagées afin :
+\begin{itemize}[label=\textbullet]
+      \item de réduire la latence en limitant les accès redondants aux bases de données persistantes ;
+      \item d’améliorer le débit global du système en gérant des données à haute fréquence d'accès ;
+      \item de conserver des états de session ou des jetons de sécurité nécessaires à certains traitements transversaux.
+\end{itemize}
+
+\end{document}

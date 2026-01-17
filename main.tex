@@ -1,0 +1,261 @@
+%% ============================================================
+%% main.tex
+%% Projet de fin d'étude
+%% Université d’État d’Haïti
+%% ============================================================
+
+\UseRawInputEncoding
+
+% ============================================================
+% Classe du document
+% ============================================================
+\documentclass[
+    classic,
+    openany,
+    hyperref,
+    histinit,
+    plain
+]{teipel-thesis-en}
+
+% ============================================================
+% Préambule modulaire
+% ============================================================
+\input{preamble/packages}
+\input{preamble/layout}
+\input{preamble/commands}
+
+% ============================================================
+% Chemins des figures
+% ============================================================
+\graphicspath{
+    {figures/images/}
+    {figures/uml/class/}
+    {figures/uml/flux/}
+}
+
+% ============================================================
+% Informations institutionnelles
+% ============================================================
+\UniversityName{Université d’État d’Haïti}
+\SchoolName{Faculté des Sciences}
+\DepartmentName{Génie Électronique}
+\UniversityLocation{Port-au-Prince}
+
+% ============================================================
+% Informations du projet
+% ============================================================
+\ThesisType{Projet de fin d’étude}
+
+\title{
+Analyse et conception d’une plateforme d’enseignement en ligne
+}
+
+\subtitle{
+PLATEFORME INTÉGRÉE D’ENSEIGNEMENT NUMÉRIQUE
+}
+
+\authorName{
+Yvelt DESAMOURS,
+Esther-Lenie Smirna JOSEPH
+}
+
+% ============================================================
+% Couleurs
+% ============================================================
+\chaptercolor{blue!55!green}
+\appendixcolor{black!40!blue}
+\hyperlinkcolor{blue!65!green}
+\titlecolor{white}
+\titlebackgroundcolor{blue!50!green}
+
+% ============================================================
+% Logos
+% ============================================================
+\UniversityLogoPath{LOGO}
+\UniversityBWLogoPath{LOGO}
+\SecondLogoPath{PIEN}
+\SecondBWLogoPath{PIENBW}
+\LogoScaleFactor{1.5}
+\SecondLogoScaleFactor{2}
+
+% ============================================================
+% Document
+% ============================================================
+\begin{document}
+
+% ------------------------------------------------------------
+% Page de garde
+% ------------------------------------------------------------
+\maketitle
+
+% ------------------------------------------------------------
+% Front matter
+% ------------------------------------------------------------
+\beginfrontmatter
+
+\include{frontmatter/preface}
+\include{frontmatter/abstract}
+\include{frontmatter/remerciements}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\endfrontmatter
+
+% ------------------------------------------------------------
+% Main matter
+% ------------------------------------------------------------
+\beginmainmatter
+
+\chapter{Introduction}
+\subfile{chapters/presentation/introduction}
+
+\chapter{Enseignement}
+\subfile{chapters/presentation/presentation_enseignement}
+
+\chapter{Enseignement en ligne}
+\subfile{chapters/presentation/stateofart}
+
+\chapter{Consid\'erations Technologiques}
+\subfile{chapters/presentation/consideration_technologique}
+
+\chapter{Présentation g\'en\'erale du système}
+\subfile{chapters/presentation/presentation_gle}
+
+\chapter{Méthodologie Générale}
+\subfile{chapters/presentation/methodologie_gle}
+
+\chapter{Cahier de charge}
+\subfile{chapters/presentation/cahierdecharge}
+
+\chapter{Description technique d\'etaill\'ee}
+\subfile{chapters/presentation/description_detaille}
+
+% ============================================================
+% Chapitre : Conception
+% ============================================================
+\part{Conception}
+
+\chapter{Cas d’utilisation}
+\subfile{chapters/conception/cas_utilisation}
+
+\chapter{Architecture logicielle}
+\subfile{chapters/conception/architecture}
+
+\chapter{Description des services}
+Cette section présente les différents services constituant la plateforme. Pour chaque service, nous décrivons ses responsabilités principales, la manière dont il s'insère dans le système et comment il contribue à la réalisation des fonctionnalités offertes aux utilisateurs. L’objectif de cette section est de fournir une vision claire et structurée de l’organisation du système, servant de base à l’analyse détaillée de son fonctionnement, présentée dans les chapitres suivants.
+
+\section{Application cliente (Frontend)}
+\subfile{chapters/conception/frontend}
+
+\section{Passerelle API}
+\addcontentsline{toc}{subsection}{Passerelle API}
+\subfile{chapters/conception/passerelle}
+
+\section{Service de découverte}
+\addcontentsline{toc}{subsection}{Service de découverte}
+\subfile{chapters/conception/service_decouverte}
+
+\section{Service de communication externe}
+\addcontentsline{toc}{subsection}{Service de communication externe}
+\subfile{chapters/conception/service_comm_ext}
+
+\section{Service de communication interne}
+\addcontentsline{toc}{subsection}{Service de communication interne}
+\subfile{chapters/conception/service_comm_int}
+
+\section{Service de gestion des cours}
+\addcontentsline{toc}{subsection}{Service de gestion des cours}
+\subfile{chapters/conception/service_gestion_cours}
+
+\section{Service de visioconférence}
+\addcontentsline{toc}{subsection}{Service de visioconférence}
+\subfile{chapters/conception/service_visio}
+
+\section{Service de gestion des utilisateurs}
+\addcontentsline{toc}{subsection}{Service de gestion des utilisateurs}
+\subfile{chapters/conception/service_gestion_util}
+
+\section{Service d’évaluation}
+\addcontentsline{toc}{subsection}{Service d’évaluation}
+\subfile{chapters/conception/service_evaluation}
+
+\section{Service de gestion académique}
+\addcontentsline{toc}{subsection}{Service de gestion académique}
+\subfile{chapters/conception/service_gestion_academique}
+
+\section{Service de messagerie}
+\addcontentsline{toc}{subsection}{Service de messagerie}
+\subfile{chapters/conception/service_messagerie}
+
+\section{Service de fichiers multimédia}
+\addcontentsline{toc}{subsection}{Service de fichiers multimédia}
+\subfile{chapters/conception/service_fichiers_multimedia}
+
+\section{Service d’analyse de données}
+\addcontentsline{toc}{subsection}{Service d’analyse de données}
+\subfile{chapters/conception/service_analyse_donnee}
+
+\chapter{Choix technologiques}
+\subfile{chapters/conception/technologies_utilise}
+
+\chapter{Fonctionnement et flux des services}
+Après la présentation des composants de la plateforme, ce chapitre entre dans le détail technique de leur fonctionnement. Pour chaque service, nous détaillons les étapes du traitement des requêtes, la gestion des données et la communication avec les autres services, en suivant les scénarios typiques d’utilisation. Afin de faciliter la compréhension de l’architecture et des interactions internes du système, ce chapitre s’appuie sur plusieurs diagrammes UML.
+Ces diagrammes permettent de représenter de manière synthétique la structure des composants, les flux d’échanges et les responsabilités des différents services.
+Ils complètent la description textuelle en offrant une vision formelle et visuelle du fonctionnement technique du système.
+
+\section{Fonctionnement et flux techniques du service de communication interne}
+\subfile{chapters/flux/flux-comm-intern}
+
+\section{Fonctionnement et flux du service de communication decouverte}
+\subfile{chapters/flux/flux-decouverte}
+
+\section{Fonctionnement et flux du service de communication externe}
+\subfile{chapters/flux/flux-comm-extern}
+
+\section{Fonctionnement, composants et flux technique du service de journalisation}
+\subfile{chapters/flux/flux-journalisation}
+
+\section{Fonctionnement et flux technique du service de gestion académique}
+\subfile{chapters/flux/flux-academique}
+
+\section{Fonctionnement du service de gestion des utilisateurs}
+\subfile{chapters/flux/flux-utilisateur}
+
+\section{Fonctionnement et flux du service de gestion des fichiers multimédias}
+\subfile{chapters/flux/flux-fichier}
+
+\section{Fonctionnement et flux du service de gestion de cours}
+\subfile{chapters/flux/flux-gestion-cours}
+
+\section{Fonctionnement et description technique du service d’évaluation}
+\subfile{chapters/flux/flux-evaluation}
+
+\section{Fonctionnement et flux du service de messagerie}
+\subfile{chapters/flux/flux-messagerie}
+
+\section{Fonctionnement, composants et flux du service de visioconférence}
+\subfile{chapters/flux/flux-visioconference}
+
+\chapter{Modèles de données}
+\subfile{chapters/conception/modele_donnees}
+
+\chapter{Stratégie de déploiement}
+\subfile{chapters/conception/deploiement}
+
+% ------------------------------------------------------------
+% Annexes / RA / RV
+% ------------------------------------------------------------
+\chapter{Intégration de Réalité Virtuelle et Augmentée}
+\subfile{annexes/ra_rv}
+
+% ------------------------------------------------------------
+% Bibliographie
+% ------------------------------------------------------------
+\nocite{*}
+\bibliographystyle{plain}
+\bibliography{bibliography/references}
+
+
+\end{document}

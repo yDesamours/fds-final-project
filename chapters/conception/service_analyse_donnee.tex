@@ -1,0 +1,54 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Le \textbf{service d’analyse de données} exploite les informations générées par l'ensemble des microservices afin de produire des rapports, des visualisations et des indicateurs clés de performance (\textit{KPI}). Ce service agit comme une solution de \textit{Business Intelligence} (BI) intégrée, permettant de piloter la plateforme sur les plans technique, pédagogique et stratégique.
+
+\subsection*{Fonctionnalités}
+
+\begin{itemize}[label=-]
+    \item \textbf{Journalisation centralisée (\textit{Logging}) :}
+          Le service assure la collecte et le stockage des journaux d’événements de l’ensemble du système.
+          \begin{itemize}[label=-]
+              \item \textbf{Centralisation :} chaque service expédie ses journaux de manière asynchrone via le bus de messages, évitant ainsi la saturation du stockage local.
+              \item \textbf{Exploitation :} une interface dédiée permet aux administrateurs de filtrer les logs par date, utilisateur, service ou type d'action (\textit{audit trail}).
+          \end{itemize}
+
+    \item \textbf{Analyse et détection :}
+          Le service traite les données brutes pour en extraire une intelligence métier.
+          \begin{itemize}[label=-]
+              \item \textbf{Extraction (ETL) :} il agrège et transforme les données issues des services de gestion des cours et des évaluations pour les rendre exploitables.
+              \item \textbf{Indicateurs :} il identifie les corrélations entre l'utilisation des ressources et la réussite académique.
+          \end{itemize}
+
+    \item \textbf{Tableaux de bord de performance :}
+          Le service expose des métriques précises pour le suivi des apprenants :
+          \begin{itemize}[label=-]
+              \item Moyennes pondérées par matière, classe ou étudiant.
+              \item Taux de réussite globaux et courbes de progression temporelles.
+              \item \textbf{Alertes précoces :} identification automatique des étudiants en situation de décrochage.
+          \end{itemize}
+
+    \item \textbf{Analyse de l’engagement (\textit{Learning Analytics}) :}
+          Grâce à l'observation des interactions, le service quantifie l'implication des utilisateurs :
+          \begin{itemize}[label=-]
+              \item \textbf{Assiduité :} fréquence de connexion et temps moyen par session.
+              \item \textbf{Interactivité :} taux de participation aux forums, commentaires sur les cours et présence en visioconférence.
+              \item \textbf{Rétention :} identification des points de friction dans les modules pédagogiques (temps anormalement long sur une section).
+          \end{itemize}
+
+
+
+    \item \textbf{Analyses avancées des évaluations :}
+          \begin{itemize}[label=-]
+              \item Analyse de la difficulté des items (identification des questions présentant les taux d'échec les plus élevés).
+              \item Mesure du temps de réponse moyen par type de question.
+          \end{itemize}
+
+    \item \textbf{Suivi de l’usage des ressources :}
+          \begin{itemize}[label=-]
+              \item Statistiques de consultation et de téléchargement par type de média (PDF, vidéos, quiz).
+              \item Analyse de popularité des ressources pour guider les enseignants dans l'amélioration de leurs supports.
+          \end{itemize}
+\end{itemize}
+
+\end{document}

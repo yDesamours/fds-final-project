@@ -1,0 +1,72 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Le \textbf{service d’évaluation} assure la gestion complète du cycle de vie des examens sur la plateforme, de la conception des épreuves à la publication des résultats, en passant par la surveillance et la correction.
+
+\subsection{Fonctionnalités}
+
+\begin{enumerate}
+    \item \textbf{Conception et structuration des épreuves}
+          \begin{itemize}[label=-]
+              \item Les enseignants disposent d'un outil de création d'épreuves modulaires. Chaque question peut adopter plusieurs formats :
+                    \begin{itemize}
+                        \item \textbf{QCU / QCM :} choix unique ou multiples avec pondération paramétrable.
+                        \item \textbf{Questions ouvertes :} réponse courte ou texte libre (rédaction).
+                        \item \textbf{Vrai/Faux :} validation rapide de concepts.
+                        \item \textbf{Questions multimédias :} association de la question à une ressource externe (image, audio, PDF).
+                    \end{itemize}
+          \end{itemize}
+
+    \item \textbf{Planification et contrôle de diffusion}
+          \begin{itemize}[label=-]
+              \item Le service permet une gestion fine de la disponibilité des tests :
+                    \begin{itemize}
+                        \item Publication programmée (définition précise de la date et de l'heure).
+                        \item Définition d'un temps imparti avec affichage d'un compte à rebours interactif.
+                        \item Restriction d'accès par classe ou par groupe spécifique d'apprenants.
+                    \end{itemize}
+          \end{itemize}
+
+    \item \textbf{Déroulement et intégrité de l’évaluation}
+          \begin{itemize}[label=-]
+              \item \textbf{Passation :} les étudiants sont notifiés de l'ouverture de l'épreuve. Le système enregistre les réponses en temps réel (\textit{autosave}) pour prévenir toute perte de données en cas de défaillance réseau. À l'issue du temps imparti, la soumission est automatiquement verrouillée.
+
+              \item \textbf{Dispositifs anti-triche :}
+                    Le service intègre des mécanismes de sécurisation de l'environnement de test afin de garantir l'équité :
+                    \begin{itemize}
+                        \item Verrouillage de l'interface en mode plein écran (\textit{Full-screen API}).
+                        \item Désactivation des interactions système (copier-coller, clic droit).
+                        \item Détection de changement d'onglet ou de perte de focus avec journalisation des incidents.
+                    \end{itemize}
+          \end{itemize}
+
+    \item \textbf{Évaluation et feedback}
+          \begin{itemize}[label=-]
+              \item Le service propose un mode hybride de correction :
+                    \begin{itemize}
+                        \item \textbf{Automatique :} pour les questions fermées, permettant une disponibilité immédiate des résultats.
+                        \item \textbf{Manuelle :} interface dédiée permettant à l'enseignant d'annoter et de noter les questions ouvertes.
+                    \end{itemize}
+              \item L'enseignant conserve la modération de la note finale et peut ajouter des commentaires personnalisés. Le système permet également l'import de notes issues d'évaluations physiques réalisées hors plateforme.
+          \end{itemize}
+
+    \item \textbf{Banque de questions} \\
+          Chaque ancienne évaluation pour une matière et un niveau d'étude constitue automatiquement une banque de questions. Elles peuvent être consultées afin du copier et modifier une question au besoin pour une évaluation future.
+\end{enumerate}
+
+
+
+\subsection{Modélisation structurelle}
+Les diagrammes de classes présentés ci-après décrivent le modèle structurel du service, détaillant les entités, leurs responsabilités et leurs interdépendances.
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/class/evaluation.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Diagramme de classe du service d’évaluation}
+    \label{fig:diagramme_classe_evaluation}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,47 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Le service de gestion des cours permet aux enseignants de gérer les contenus pédagogiques destinés aux apprenants. Véritable pilier du dispositif pédagogique, il offre aux étudiants un espace centralisé pour consulter les leçons, interagir avec les activités et accéder aux ressources multimédias associées.
+
+\subsection{Fonctionnalités}
+
+\begin{itemize}[label=-]
+      \item \textbf{Création et organisation de leçons} \\
+            Les enseignants peuvent concevoir des leçons numériques structurées en modules, sections ou chapitres. L'éditeur de contenu intégré permet d'enrichir ces leçons avec du texte riche, des images, des vidéos et des liens externes, facilitant ainsi la mise à disposition de supports pédagogiques complets.
+
+      \item \textbf{Ajout de ressources pédagogiques} \\
+            Au-delà du texte, les leçons peuvent intégrer diverses ressources multimédias téléchargeables ou consultables directement en ligne pour diversifier les supports d'apprentissage.
+
+      \item \textbf{Contrôle d’accès et publication} \\
+            L'enseignant maîtrise le cycle de vie du contenu via différents statuts (brouillon, publié, archivé). Le service permet également la planification de publications automatiques. Une fois un contenu publié, le système notifie instantanément les étudiants concernés via le service de communication.
+
+      \item \textbf{Suivi de progression} \\
+            Le service enregistre l'activité des étudiants : sections consultées, ressources ouvertes et taux de complétion. Ces données alimentent le service d’analyse de données pour produire des indicateurs d’engagement et identifier les étudiants en difficulté ou accumulant du retard.
+
+      \item \textbf{Espaces d'échange} \\
+            Pour favoriser l'apprentissage collaboratif, des sections de commentaires sont disponibles au sein même des leçons. Cela permet aux élèves de poser des questions contextuelles et aux enseignants d'apporter des éclaircissements ciblés sur des points précis du cours.
+
+      \item \textbf{Participation active} \\
+            Les enseignants peuvent insérer des questions d'auto-évaluation ou de réflexion au fil de la lecture pour stimuler l'appropriation immédiate des concepts par les élèves.
+
+      \item \textbf{Gestion des versions (\textit{Versioning})} \\
+            Afin de sécuriser la production pédagogique, chaque modification majeure d’un contenu est enregistrée dans un historique, permettant de consulter les versions précédentes ou de suivre l'évolution du support.
+
+      \item \textbf{Mode hors ligne} \\
+            Pour pallier les contraintes de connectivité, le service permet aux étudiants de générer et de télécharger une version complète des contenus d'une leçon pour une consultation hors ligne.
+\end{itemize}
+
+\subsection{Modélisation structurelle}
+Les diagrammes de classes présentés ci-après décrivent le modèle structurel du service, détaillant les entités, leurs responsabilités et leurs interdépendances.
+
+\begin{figure}[!ht]
+      \centering
+      \begin{plantuml}
+            !include figures/uml/class/pien-cours.pu
+      \end{plantuml}
+      \vspace{10pt}
+      \caption{Diagramme de classe du service de gestion des cours}
+      \label{fig:diagramme_classe_cours}
+\end{figure}
+
+\end{document}

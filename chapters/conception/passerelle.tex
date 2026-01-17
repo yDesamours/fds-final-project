@@ -1,0 +1,82 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+La passerelle API constitue le point d’entrée unique du backend. Elle reçoit l’ensemble des requêtes externes, les filtre, les redirige vers les services appropriés, et peut également modifier ou enrichir les requêtes et les réponses selon les besoins du système.
+
+\subsection{Fonctionnalités de la passerelle API}
+
+\begin{enumerate}
+    \item \textbf{Routage dynamique} \\
+          La passerelle est configurée de façon à pouvoir identifier le service cible des requêtes reçues et à rediriger ces dernières.
+
+          \textbf{Principe de fonctionnement :}
+          \begin{itemize}[label=-]
+              \item Lorsqu'une requête est reçue, la passerelle évalue son chemin (\textit{path}) par rapport aux configurations définies.
+              \item Une fois le service cible identifié, la requête est redirigée dynamiquement vers celui-ci.
+          \end{itemize}
+
+    \item \textbf{Authentification et autorisation} \\
+          La passerelle gère la sécurité à l'entrée du système de manière centralisée. Toutes les requêtes reçues sont analysées afin de déterminer si elles sont autorisées à accéder aux services du backend.
+
+          \textbf{Principe de fonctionnement :}
+          \begin{itemize}[label=-]
+              \item La passerelle vérifie systématiquement la présence d’un jeton JWT dans l’en-tête \texttt{Authorization} de chaque requête.
+              \item Si le jeton est absent ou invalide, la requête est rejetée avec un code d’erreur \texttt{401} (\textit{Unauthorized}).
+              \item Si le jeton est valide, ses informations sont extraites pour enrichir la requête et contrôler l’accès aux ressources, puis la requête est transmise.
+          \end{itemize}
+
+    \item \textbf{Gestion du CORS} \\
+          La passerelle API prend en charge la gestion centralisée des règles CORS (\textit{Cross-Origin Resource Sharing}). Cette configuration permet de contrôler l'accès aux ressources du backend depuis des origines différentes, notamment lorsque le frontend est hébergé sous un autre domaine.
+
+          \textbf{Règles CORS :}
+          \begin{itemize}[label=-]
+              \item Autoriser uniquement le domaine où est hébergé le frontend à accéder aux ressources.
+              \item Spécifier les méthodes HTTP \texttt{GET}, \texttt{POST}, \texttt{PUT} et \texttt{DELETE} comme les seules autorisées.
+              \item Interdire les en-têtes personnalisés non définis dans la politique de sécurité.
+              \item Gérer les pré-requêtes \texttt{OPTIONS} (\textit{preflight requests}) envoyées automatiquement par les navigateurs.
+          \end{itemize}
+
+    \item \textbf{Limitation de débit (Rate Limiting)} \\
+          La passerelle applique une politique de limitation de débit pour éviter la surcharge des services backend. Chaque utilisateur peut effectuer un nombre limité de requêtes durant un laps de temps défini.
+
+          \textbf{Règles de limitation :} \\
+          La limitation est basée sur :
+          \begin{itemize}[label=-]
+              \item Le rôle de l’utilisateur.
+              \item L’identifiant unique de l’utilisateur ou son adresse IP s’il n’est pas authentifié.
+          \end{itemize}
+
+          \begin{center}
+              \begin{tabular}{|l|l|}
+                  \hline
+                  \textbf{Rôle}   & \textbf{Quotas}     \\ \hline
+                  Étudiant        & 100 requêtes/minute \\ \hline
+                  Enseignant      & Illimité            \\ \hline
+                  Admin           & Illimité            \\ \hline
+                  Non authentifié & 10 requêtes/minute  \\ \hline
+              \end{tabular}
+          \end{center}
+
+          \paragraph{Principe de fonctionnement :}
+          \begin{itemize}[label=-]
+              \item La fonctionnalité est gérée à l’aide de \textbf{Redis} et de la bibliothèque Java \texttt{Resilience4j}.
+              \item Redis stocke les quotas restants des utilisateurs, tandis que \texttt{Resilience4j} applique les règles de validation.
+              \item Un compteur est créé pour chaque utilisateur dans Redis ; chaque requête incrémente ce compteur.
+              \item Le compteur est vérifié à chaque requête et les règles sont appliquées avant toute redirection.
+              \item Le compteur est remis à zéro automatiquement chaque minute.
+          \end{itemize}
+
+          \paragraph{Règles de validation :}
+          \begin{itemize}[label=-]
+              \item En cas de non-dépassement des quotas, la requête est transmise au service concerné.
+              \item En cas de dépassement, la requête est rejetée avec un code statut HTTP \texttt{429} (\textit{Too Many Requests}).
+          \end{itemize}
+
+          \subsection{Caractéristiques générales :}
+          \begin{itemize}[label=-]
+              \item La passerelle est construite en utilisant le service \textbf{AWS API Gateway}.
+              \item Les requêtes de connexion (\textit{login}) destinées au service de gestion des utilisateurs sont autorisées sans appliquer les filtres d’autorisation préalables.
+          \end{itemize}
+\end{enumerate}
+
+\end{document}

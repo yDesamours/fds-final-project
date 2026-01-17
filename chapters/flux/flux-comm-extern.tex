@@ -1,0 +1,58 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+\subsection{Composants du service}
+Le service de communication externe est conçu comme un microservice léger et spécialisé, s'appuyant sur les briques suivantes :
+
+\begin{itemize}
+      \item \textbf{Application backend (Consommateur d'événements)} :
+            \begin{itemize}
+                  \item Agit comme une interface d'abstraction pour le service \textbf{AWS Simple Email Service (SES)} ;
+                  \item Souscrit aux thématiques (\textit{topics}) pertinentes du bus d'événements Redis ;
+                  \item Assure le rendu des messages à partir de gabarits (\textit{templates}) prédéfinis ;
+                  \item Produit des événements de confirmation (acquittement) pour assurer la traçabilité.
+            \end{itemize}
+\end{itemize}
+
+\par L'architecture est strictement \textbf{stateless} : aucune donnée n'est persistée localement. Cette conception permet une scalabilité horizontale immédiate, car chaque instance du service traite les messages de manière indépendante à partir des informations contenues dans la charge utile (\textit{payload}) de l'événement.
+
+\subsection{Interfaces et connecteurs}
+\begin{itemize}
+      \item \textbf{Subscriber (Bus d’événements)} : interface réceptrice permettant au service de réagir en temps réel aux actions métier du système.
+      \item \textbf{Client SDK AWS} : interface sortante assurant la liaison sécurisée avec l'infrastructure cloud d'Amazon pour l'expédition des courriels.
+\end{itemize}
+
+\subsection{Fonctionnement général}
+
+
+
+Le service transforme un flux de données système en un flux de communication humaine. Le processus opérationnel est le suivant :
+
+\begin{enumerate}
+      \item \textbf{Capture de l’événement} \\
+            Le service intercepte un signal provenant du bus interne. Chaque événement contient les métadonnées nécessaires (ID utilisateur, type d'action, contexte pédagogique).
+
+      \item \textbf{Filtrage et routage} \\
+            Le service valide si l'événement nécessite une notification externe selon les préférences globales du système (par exemple, ignorer les brouillons de cours).
+
+      \item \textbf{Interpolation et préparation} \\
+            Le service récupère le modèle de message correspondant et y injecte les données dynamiques (nom de l'étudiant, titre de la réunion, etc.).
+
+      \item \textbf{Expédition via AWS SES} \\
+            La requête est transmise à l'API AWS. Le service bénéficie ici des protocoles de sécurité (SPF, DKIM) configurés sur AWS pour garantir que le message n'est pas classé comme indésirable.
+
+      \item \textbf{Acquittement système} \\
+            Une fois la requête acceptée par AWS, le service émet un événement de succès. Cela permet au \textbf{Service d'Analyse} d'enregistrer que l'utilisateur a bien été informé.
+\end{enumerate}
+
+\begin{figure}[!ht]
+      \centering
+      \begin{plantuml}
+            !include figures/uml/flux/flux-communication-externe.pu
+      \end{plantuml}
+      \vspace{10pt}
+      \caption{Flux de notification externe}
+      \label{seq:flux_comm_externe}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,87 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Ce chapitre présente les technologies retenues pour la conception et l’implémentation du système, ainsi que les motivations ayant guidé ces choix. Les technologies sélectionnées répondent aux exigences fonctionnelles et non fonctionnelles du système, notamment en matière de performance, de maintenabilité, de sécurité, de scalabilité et de pérennité.
+
+\section{Technologies frontend}
+
+\subsection{React JS}
+ReactJS est une bibliothèque JavaScript destinée au développement d’interfaces utilisateur pour les applications web de type monopage (Single Page Applications – SPA). Elle repose sur une architecture orientée composants et favorise une séparation claire des responsabilités entre la couche de présentation et la logique applicative.
+
+Dans le cadre de ce projet, React est utilisé pour le développement de la couche frontend du système. Ce choix s’explique par sa capacité à faciliter la conception d’interfaces dynamiques et interactives, tout en assurant une séparation stricte entre le frontend et le backend. Le frontend est ainsi chargé de la gestion de l’affichage et de l’état de l’interface utilisateur, tandis que le backend se concentre sur la logique métier et l’accès aux données.
+
+React s’appuie sur le concept de DOM virtuel, qui permet d’optimiser les performances de rendu en limitant les mises à jour aux seuls composants concernés par un changement d’état. Cette caractéristique est particulièrement adaptée au système développé, dans lequel les interactions utilisateur sont fréquentes et entraînent des mises à jour dynamiques de l’interface, telles que la navigation entre les modules pédagogiques, l’affichage conditionnel des ressources ou le suivi de la progression des apprenants.
+
+Enfin, l’architecture orientée composants de React favorise la réutilisation du code, la maintenabilité et l’évolution progressive de l’application. L’écosystème associé à React constitue également un atout en termes de support et de pérennité technologique.
+
+\subsection{Tailwind CSS}
+Tailwind CSS est un framework CSS utilitaire permettant de concevoir des interfaces utilisateur à partir de classes prédéfinies intégrées directement au balisage HTML.
+
+Dans ce projet, Tailwind CSS est utilisé pour le stylage de l’interface utilisateur. Cette approche limite l’utilisation de feuilles de style globales et favorise l’encapsulation des styles au niveau des composants. Elle contribue ainsi à améliorer la lisibilité du code et à réduire les risques de conflits de styles lors des évolutions de l’interface.
+
+L’utilisation de classes utilitaires facilite la création d’interfaces cohérentes et maintenables, tout en réduisant le temps de développement. Ce choix s’inscrit dans une démarche visant à renforcer la modularité et la clarté du code frontend.
+
+\subsection{React Router}
+React Router est une bibliothèque destinée à la gestion de la navigation et du routage dans les applications React. Elle permet d’associer des routes à des composants spécifiques sans provoquer le rechargement complet des pages, conformément au principe des applications monopages.
+
+Dans le cadre du système développé, React Router est utilisé pour gérer les routes dynamiques, les paramètres d’URL et les mécanismes de contrôle d’accès. Ces fonctionnalités sont essentielles pour l’accès aux ressources pédagogiques, la mise en place de routes protégées selon les rôles des utilisateurs et l’organisation générale de la navigation au sein de la plateforme.
+
+\subsection{Zustand}
+Zustand est une bibliothèque légère de gestion d’état pour les applications React. Elle est utilisée afin de centraliser et de simplifier la gestion de l’état global de l’application. Son intégration permet de réduire la complexité liée à la propagation de l’état entre composants, tout en garantissant de bonnes performances et une architecture frontend claire et cohérente.
+
+\section{Technologies backend}
+
+
+
+\subsection{Spring Boot}
+Spring Boot est un framework open-source destiné au développement d’applications Java orientées serveur. Il repose sur l’écosystème Spring et vise à simplifier la configuration et le déploiement des applications.
+
+Dans ce projet, Spring Boot est utilisé pour le développement d’une partie de la couche backend du système. Ce choix est motivé par sa robustesse, sa maturité et sa capacité à prendre en charge des architectures applicatives complexes. Spring Boot permet de concevoir des API REST structurées et sécurisées, tout en intégrant des fonctionnalités essentielles telles que la gestion des transactions, la validation des données et le traitement des exceptions.
+
+\subsection{Go (Golang)}
+Go est un langage de programmation open-source développé par Google, conçu pour offrir de hautes performances et une gestion efficace de la concurrence (Goroutines).
+
+Dans le cadre de ce système, Go est utilisé pour développer certains services backend spécifiques nécessitant une exécution rapide et une scalabilité élevée. L’utilisation conjointe de services en Go et de composants Spring Boot permet de tirer parti des avantages respectifs de ces deux technologies au sein de notre architecture microservices.
+
+\section{Bases de données}
+
+\subsection{PostgreSQL}
+PostgreSQL est un système de gestion de base de données relationnelle utilisé pour le stockage des données critiques du système. Il garantit l’intégrité des données grâce au support des transactions ACID. Ces caractéristiques sont essentielles pour les entités centrales du LMS (utilisateurs, inscriptions, évaluations) pour lesquelles la fiabilité est primordiale.
+
+\subsection{MongoDB}
+MongoDB est un système de gestion de base de données orienté documents (NoSQL). Dans ce projet, il est utilisé pour la gestion des contenus pédagogiques dynamiques et des journaux d’activités. Son modèle offre une grande flexibilité pour les données dont le schéma est susceptible d’évoluer.
+
+\subsection{Redis}
+Redis est un système de stockage en mémoire de type clé-valeur. Il est utilisé comme mécanisme de cache afin d’optimiser les performances globales et de réduire la charge sur les bases de données principales, permettant un accès extrêmement rapide aux données fréquemment sollicitées.
+
+\section{Communication et Services tiers}
+
+\subsection{WebSocket}
+Le protocole WebSocket est utilisé pour les fonctionnalités nécessitant une synchronisation en temps réel, telles que les discussions instantanées et les notifications en direct, grâce à sa connexion bidirectionnelle persistante.
+
+\subsection{Jitsi}
+Jitsi est une solution open-source intégrée pour le service de visioconférence. Elle offre une solution robuste pour la communication audio et vidéo en temps réel, incluant le partage d’écran et la gestion multi-utilisateurs.
+
+\section{Qualité et Infrastructure}
+
+\subsection{Tests}
+Afin d’assurer la qualité et la fiabilité du système, plusieurs outils de test sont utilisés :
+\begin{itemize}
+    \item \textbf{JUnit} : framework de tests unitaires pour la partie Java.
+    \item \textbf{Mockito} : bibliothèque de simulation (mocking) pour isoler les composants Java.
+    \item \textbf{Jest} : framework de tests pour les composants React et la logique JavaScript.
+    \item \textbf{Selenium} : outil d’automatisation des tests fonctionnels de bout en bout (E2E).
+\end{itemize}
+
+
+
+\subsection{Docker}
+Docker est utilisé pour conteneuriser l’ensemble des microservices. Chaque composant s’exécute dans un conteneur isolé, ce qui élimine les problèmes de configuration entre les environnements et facilite le déploiement sur AWS.
+
+\subsection{AWS (Amazon Web Services)}
+AWS sert d'infrastructure cloud pour l'hébergement. L'utilisation de services tels que EC2 (calcul), RDS (bases de données) et S3 (stockage de fichiers) permet de bénéficier d'une infrastructure hautement disponible et sécurisée.
+
+\subsection{ClamAV}
+Le service de gestion des fichiers intègre ClamAV, un moteur antivirus open-source. Cela permet de scanner chaque fichier téléversé par les utilisateurs pour neutraliser les malwares potentiels avant leur stockage.
+
+\end{document}

@@ -1,0 +1,87 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Le \textbf{service de gestion des fichiers multimédias} assure l'administration centralisée des ressources numériques de la plateforme. Il orchestre le cycle de vie des fichiers via trois opérations fondamentales : le téléversement (\texttt{upload}), la récupération (\texttt{get}) et la suppression (\texttt{delete}). Ce service garantit l'intégrité des données par une analyse antivirus systématique et optimise les performances grâce à une stratégie de mise en cache distribuée.
+
+\subsection{Composants du service}
+
+Le service s'articule autour des briques technologiques suivantes :
+\begin{itemize}
+    \item \textbf{Passerelle API (Gateway)} : point d'entrée unique assurant la terminaison TLS, la validation des jetons \textbf{JWT} et le contrôle des politiques d'accès (\textit{RBAC}) avant de rediriger les flux vers le backend.
+    \item \textbf{Application backend} : microservice traitant la logique métier et coordonnant les appels vers les services de stockage et de sécurité.
+    \item \textbf{Base de données MongoDB} : base de données orientée documents utilisée pour stocker les métadonnées (\textit{metadata}) des fichiers : identifiants, types MIME, tailles, appartenances académiques et chemins d'accès.
+    \item \textbf{Stockage objet (Amazon S3)} : infrastructure de stockage hautement disponible où sont persistés les fichiers binaires.
+    \item \textbf{Cache Redis} : couche de persistance en mémoire vive utilisée pour réduire la latence lors de l'accès aux ressources les plus sollicitées.
+    \item \textbf{ClamAV} : solution de sécurité intégrée effectuant une analyse de flux (\textit{scanning}) pour détecter toute signature de malware ou virus.
+\end{itemize}
+
+\subsection{Flux principaux du service}
+
+\subsubsection{Flux de téléversement (\texttt{upload})}
+Ce flux sécurise l'entrée de nouvelles ressources pédagogiques ou administratives dans le système.
+
+
+\begin{enumerate}
+    \item \textbf{Réception du flux} : le fichier est transmis en multipart/form-data via la passerelle API.
+    \item \textbf{Contrôle de sécurité} : le backend délègue l'analyse du fichier à \textbf{ClamAV}. En cas de détection positive, le flux est interrompu et une erreur de sécurité est retournée.
+    \item \textbf{Persistance et Indexation} :
+          \begin{itemize}
+              \item Le fichier est renommé avec un \textbf{UUID} unique pour garantir l'unicité sur le bucket S3.
+              \item Le binaire est transféré vers Amazon S3.
+              \item Les métadonnées sont indexées dans MongoDB et une entrée est créée dans Redis pour accélérer les futures consultations.
+          \end{itemize}
+\end{enumerate}
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/flux/upload-fichier.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Flux de téléversement}
+    \label{seq:upload_file}
+\end{figure}
+
+\subsubsection{Flux de récupération (\texttt{get})}
+La récupération repose sur une stratégie de \textit{Cache-Aside} pour minimiser l'utilisation de la bande passante vers le stockage objet.
+
+\begin{enumerate}
+    \item \textbf{Demande d'accès} : la requête contient l'identifiant ou l'URL du fichier.
+    \item \textbf{Vérification du cache} : le backend interroge \textbf{Redis}. En cas de succès (\textit{Cache Hit}), le fichier est directement servi depuis la mémoire.
+    \item \textbf{Récupération depuis la source} : en cas d'absence (\textit{Cache Miss}), le système récupère les métadonnées dans MongoDB, télécharge le binaire depuis S3, puis met à jour le cache Redis avant de répondre à l'utilisateur.
+\end{enumerate}
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/flux/telecharger-fichier.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Flux de récupération}
+    \label{seq:get_file}
+\end{figure}
+
+\subsubsection{Flux de suppression (\texttt{delete})}
+La suppression garantit la cohérence des données entre les différentes couches de stockage.
+
+\begin{enumerate}
+    \item \textbf{Validation} : la passerelle vérifie que le demandeur possède les droits de propriété sur le fichier.
+    \item \textbf{Nettoyage multi-couches} :
+          \begin{itemize}
+              \item Le binaire est supprimé physiquement du stockage Amazon S3.
+              \item L'entrée de métadonnées est retirée de MongoDB.
+              \item La clé correspondante dans Redis est invalidée (\textit{eviction}).
+          \end{itemize}
+\end{enumerate}
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/flux/effacer-fichier.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Flux de suppression}
+    \label{seq:delete_file}
+\end{figure}
+
+\end{document}

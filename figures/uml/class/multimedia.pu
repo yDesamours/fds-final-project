@@ -1,0 +1,34 @@
+class Medias {
+    +id : int 
+    +url : varchar 
+    +path : varchar 
+    +filename : varchar 
+    +type : varchar
+    +cree_le : timestamp 
+    +cree_par : int
+    +telechargerMedia(m:Medias):void
+    +telechargerMedia(m:Medias):void
+    +journaliserTelechargement(t:Telechargement):void
+    +journaliserTeleversement(t:Televersement):void
+}
+class Telechargement {
+    +id : int 
+    +horodotage: datetime 
+    +media_id : int
+    +utilisateur_id : int    
+}
+class Televersement {
+    +id : int 
+    +horodotage: datetime
+    +service:varchar
+    +media_id : int
+    +utilisateur_id : int     
+}
+
+Utilisateur "1"--"0...*"Televersement
+Utilisateur"1"--"0...*" Telechargement
+Medias "1"--"0...*"Televersement
+Medias "1"--"0...*" Telechargement
+
+
+

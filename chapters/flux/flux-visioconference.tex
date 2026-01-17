@@ -1,0 +1,165 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Le service de visioconférence repose sur trois composants principaux :
+\begin{itemize}
+      \item \textbf{Application web / backend} : elle agit comme portail principal pour les utilisateurs, gère la logique métier, la planification et la participation aux réunions, et traite les événements provenant de Jitsi.
+      \item \textbf{Base de données} : elle persiste les informations sur les réunions, les participants et les métadonnées liées aux sessions et aux enregistrements.
+      \item \textbf{Instance Jitsi Meet} : moteur de visioconférence permettant la communication audio/vidéo en temps réel.
+\end{itemize}
+
+\subsection{Interface exposée par l’application web}
+
+L’application web fournit une API REST principale permettant de :
+\begin{itemize}
+      \item planifier des réunions,
+      \item participer aux réunions,
+      \item récupérer des ressources associées aux réunions.
+\end{itemize}
+
+À l’interne, un webhook est exposé pour recevoir les événements générés par Jitsi, tels que l’entrée ou la sortie d’un participant, ou le démarrage et l’arrêt d’un enregistrement. Le backend traite ces événements pour :
+\begin{itemize}
+      \item journaliser les actions dans la base de données,
+      \item maintenir l’état des réunions et des participants à jour.
+\end{itemize}
+
+\subsection{Jitsi Meet comme moteur de visioconférence}
+
+Jitsi Meet est une solution auto-hébergée composée de plusieurs composants coopérant pour gérer la communication, la signalisation et la sécurité des réunions.
+
+\subsubsection{Composants principaux de Jitsi}
+
+\begin{itemize}
+      \item \textbf{Jitsi Videobridge} : serveur chargé de la gestion des flux audio et vidéo. Il reçoit les flux entrants, les redistribue aux autres participants et optimise la bande passante ainsi que la qualité vidéo.
+      \item \textbf{Prosody} : serveur XMPP utilisé pour la signalisation et l’authentification. Il gère la présence des utilisateurs, valide les jetons JWT si l’authentification est activée, et coordonne les informations avec les autres composants.
+      \item \textbf{Jicofo (Jitsi Conference Focus)} : coordonne la réunion en attribuant les rôles, en dirigeant le routage des flux via le Videobridge et en communiquant avec Prosody pour valider les participants.
+      \item \textbf{Jitsi Meet Web} : interface front-end permettant aux participants de rejoindre une réunion depuis un navigateur. Elle envoie et reçoit les flux WebRTC et interagit avec Jicofo et Videobridge.
+      \item \textbf{Jibri} : composant optionnel pour l’enregistrement et la diffusion des réunions. Il rejoint la réunion comme participant automatisé pour capturer les flux audio et vidéo et générer un fichier d’enregistrement, pris en charge ensuite par le service de gestion des fichiers multimédias.
+\end{itemize}
+
+\subsection{Flux de planification d’une réunion}
+
+\begin{enumerate}
+      \item \textbf{Authentification de l’utilisateur} \\
+            L’utilisateur accède au portail et est reconnu comme autorisé à planifier une réunion.
+
+      \item \textbf{Soumission de la demande de planification} \\
+            L’utilisateur fournit les informations nécessaires à la création de la réunion via l’application web.
+
+      \item \textbf{Validation métier} \\
+            Le backend vérifie la cohérence des informations et l’absence de conflits selon les règles de la plateforme.
+
+      \item \textbf{Création de la réunion} \\
+            La réunion est créée et persistée dans la base de données.
+
+      \item \textbf{Préparation des paramètres de réunion} \\
+            Les informations nécessaires à l’accès futur à la réunion (identifiant, règles d’accès, options) sont définies et stockées.
+
+      \item \textbf{Notification des participants} \\
+            Le service de communication interne informe les participants de la réunion planifiée.
+
+      \item \textbf{Confirmation de la planification} \\
+            L’utilisateur reçoit la confirmation de la création de la réunion.
+\end{enumerate}
+
+\begin{figure}[!ht]
+      \centering
+      \begin{plantuml}
+            !include figures/uml/flux/planification-meeting.pu
+      \end{plantuml}
+      \vspace{10pt}
+      \caption{Flux de planification de réunion}
+      \label{seq:plan_meeting}
+
+\end{figure}
+
+\subsection{Flux de participation à une réunion}
+
+\begin{enumerate}
+      \item \textbf{Demande d’accès} \\
+            L’utilisateur sollicite l’accès à une réunion via l’application web.
+
+      \item \textbf{Vérification des droits} \\
+            Le backend vérifie que l’utilisateur est autorisé à participer à la réunion.
+
+      \item \textbf{Attribution du rôle} \\
+            Le rôle de l’utilisateur est déterminé (modérateur ou participant).
+
+      \item \textbf{Génération du jeton JWT} \\
+            Un jeton JWT à durée de validité courte est généré, incluant :
+            \begin{itemize}
+                  \item l’identifiant de la réunion,
+                  \item l’identifiant de l’utilisateur,
+                  \item le rôle attribué.
+            \end{itemize}
+
+      \item \textbf{Redirection vers la salle de réunion} \\
+            L’utilisateur est redirigé vers la salle Jitsi avec une URL sécurisée.
+
+      \item \textbf{Validation par Jitsi} \\
+            Jitsi valide le jeton et autorise l’entrée dans la salle.
+
+      \item \textbf{Entrée effective dans la réunion} \\
+            L’utilisateur rejoint la session audio/vidéo.
+
+      \item \textbf{Notification via webhook} \\
+            Jitsi notifie le backend de l’entrée de l’utilisateur, permettant la mise à jour de la base de données et la notification des services internes si nécessaire.
+
+      \item \textbf{Journalisation} \\
+            L’événement de participation est enregistré dans la base de données.
+\end{enumerate}
+
+\begin{figure}[!ht]
+      \centering
+      \begin{plantuml}
+            !include figures/uml/flux/participation-meeting.pu
+      \end{plantuml}
+      \vspace{10pt}
+      \caption{Flux de participation à une réunion}
+      \label{seq:enter_meeting}
+
+\end{figure}
+
+\subsection{Flux d’enregistrement d’une réunion}
+
+\begin{enumerate}
+      \item \textbf{Demande d’enregistrement} \\
+            Le modérateur déclenche l’enregistrement depuis l’interface web.
+
+      \item \textbf{Validation des droits} \\
+            Le système vérifie l’autorisation de l’utilisateur pour lancer l’enregistrement.
+
+      \item \textbf{Démarrage de l’enregistrement} \\
+            Le serveur de visioconférence démarre l’enregistrement de la session.
+
+      \item \textbf{Notification de démarrage} \\
+            Un événement est envoyé au backend pour indiquer le début de l’enregistrement.
+
+      \item \textbf{Enregistrement de la session} \\
+            Les flux audio et vidéo sont capturés pendant la réunion.
+
+      \item \textbf{Arrêt de l’enregistrement} \\
+            L’enregistrement est arrêté manuellement ou à la fin de la réunion.
+
+      \item \textbf{Notification de fin} \\
+            Le backend est notifié de la fin de l’enregistrement.
+
+      \item \textbf{Stockage de la ressource} \\
+            Le fichier d’enregistrement est stocké et une URL est générée.
+
+      \item \textbf{Persistance des métadonnées} \\
+            Les informations sur l’enregistrement sont enregistrées dans la base de données.
+\end{enumerate}
+
+\begin{figure}[!ht]
+      \centering
+      \begin{plantuml}
+            !include figures/uml/flux/enregistrement-meeting.pu
+      \end{plantuml}
+      \vspace{10pt}
+      \caption{Flux d'enregistrement de réunion}
+      \label{seq:save_meeting}
+
+\end{figure}
+
+\end{document}

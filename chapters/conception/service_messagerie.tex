@@ -1,0 +1,72 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+Le \textbf{service de messagerie} permet aux utilisateurs de la plateforme de communiquer entre eux de manière asynchrone ou quasi instantanée. Il centralise les flux de communication internes et favorise l'apprentissage collaboratif à travers différents types d'espaces d'échange.
+
+\subsection{Types de conversations prises en charge}
+\begin{enumerate}
+    \item \textbf{Conversations privées} \\
+          Échanges directs et confidentiels entre deux utilisateurs (ex. : un étudiant et son enseignant).
+
+    \item \textbf{Groupes de discussion} \\
+          Espaces collectifs fermés, automatiquement associés à une classe ou créés manuellement pour des projets d'équipe.
+
+    \item \textbf{Forums thématiques} \\
+          Espaces ouverts et structurés par sujets, permettant une capitalisation des connaissances à l'échelle d'une filière ou de l'établissement.
+\end{enumerate}
+
+\subsection{Fonctionnalités principales}
+
+\begin{enumerate}
+    \item \textbf{Gestion des échanges privés}
+          \begin{itemize}[label=-]
+              \item Initialisation de fils de discussion sécurisés.
+              \item Options de gestion de la boîte de réception : archivage, suppression ou marquage des messages prioritaires.
+          \end{itemize}
+
+    \item \textbf{Collaboration de groupe}
+          \begin{itemize}[label=-]
+              \item Partage de ressources et historique de discussion persistant pour tous les membres du groupe.
+              \item Outils de collaboration contextuels articulés autour d'objectifs pédagogiques communs.
+          \end{itemize}
+
+    \item \textbf{Modération et interaction sur les forums}
+          \begin{itemize}[label=-]
+              \item Organisation des échanges par fils de discussion (\textit{threads}).
+              \item Système de vote ou d'avis sur la pertinence des réponses pour mettre en avant les contenus les plus qualitatifs.
+          \end{itemize}
+
+    \item \textbf{Transfert multimédia}
+          \begin{itemize}[label=-]
+              \item Intégration de pièces jointes (documents, images, vidéos, enregistrements audio) via une interaction directe avec le \textbf{service de gestion des fichiers multimédias}.
+          \end{itemize}
+
+    \item \textbf{Système de notifications}
+          \begin{itemize}[label=-]
+              \item Alertes en temps réel via le service de communication interne lors de la réception de nouveaux messages.
+              \item Paramétrage granulaire des préférences pour limiter les interruptions.
+          \end{itemize}
+\end{enumerate}
+
+\subsection{Caractéristiques techniques et sécurité}
+Le service présente les caractéristiques suivantes :
+\begin{itemize}[label=-]
+    \item \textbf{Interconnectivité :} le service est un client enregistré auprès du service de découverte (\textit{Eureka}).
+    \item \textbf{Sécurité et modération :} mise en place d'un système de signalement des messages abusifs permettant une intervention rapide des administrateurs.
+    \item \textbf{Intégrité :} les messages sont stockés de manière à garantir la traçabilité des échanges tout en respectant la confidentialité des conversations privées.
+\end{itemize}
+
+\subsection{Modélisation structurelle}
+Les diagrammes de classes présentés ci-après décrivent le modèle structurel du service à travers ses entités, leurs responsabilités et leurs relations.
+
+\begin{figure}[!ht]
+    \centering
+    \begin{plantuml}
+        !include figures/uml/class/messagerie.pu
+    \end{plantuml}
+    \vspace{10pt}
+    \caption{Diagramme de classe du service de messagerie}
+    \label{fig:diagramme_classe_messagerie}
+\end{figure}
+
+\end{document}

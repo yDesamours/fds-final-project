@@ -1,0 +1,115 @@
+\documentclass[../../main.tex]{subfiles}
+\begin{document}
+
+\InitialCharacter{A}vant de plonger dans les détails de la conception, ce chapitre présente les normes et les stratégies de développement adoptées pour garantir la sécurité, la résilience, une excellente maintenabilité du système et une expérience utilisateur optimale.
+
+\section{Sécurité}
+Le système est conçu pour contrer les menaces proactives et prévenir tout accès non autorisé, garantissant l'intégrité, la confidentialité et la disponibilité des ressources (\textit{CIA Triad}). Les mesures de sécurité suivent les standards industriels les plus rigoureux.
+
+\begin{enumerate}
+    \item \textbf{Conformité OWASP} : Le projet suit les recommandations de l'\textbf{OWASP ASVS} (Application Security Verification Standard), définissant des exigences de sécurité par niveaux pour mitiger les vulnérabilités courantes (Injection, XSS, Broken Access Control).
+
+    \item \textbf{Gestion centralisée de la sécurité} :
+          L’authentification et l’autorisation sont déléguées à un composant unique (Identity Provider), exposant un point d'entrée central via la Passerelle API.
+          \begin{itemize}[label=-]
+              \item Réduction de la surface d'attaque globale.
+              \item Traçabilité centralisée des accès (\textit{Audit Trail}).
+              \item Cohérence stricte des règles de gestion des rôles.
+          \end{itemize}
+
+    \item \textbf{Authentification par JWT Asymétrique} :
+          Le système utilise des \textbf{JSON Web Tokens} signés avec une paire de clés asymétriques (RSA ou ECDSA).
+          \begin{itemize}[label=-]
+              \item \textbf{Access Token} : validité courte (5 minutes) pour limiter l'impact d'un vol de jeton.
+              \item \textbf{Refresh Token} : permet le renouvellement transparent de la session sans ré-authentification de l'utilisateur.
+          \end{itemize}
+
+    \item \textbf{Contrôle d’accès basé sur les rôles (RBAC)} :
+          Chaque identité est associée à un rôle spécifique (Étudiant, Enseignant, Administrateur) définissant ses permissions granulaires sur les ressources du système.
+
+    \item \textbf{Résilience face aux attaques par Force Brute} :
+          \begin{itemize}[label=-]
+              \item \textbf{Throttling} : imposition d'un délai exponentiel après 5 tentatives infructueuses.
+              \item \textbf{Account Lockout} : blocage temporaire du compte après dépassement d'un seuil critique d'échecs.
+              \item \textbf{MFA Adaptatif} : déclenchement d'une authentification multi-facteurs en cas de comportement de connexion suspect.
+          \end{itemize}
+
+    \item \textbf{Limitation de débit (Rate Limiting)} :
+          Pour protéger l'infrastructure, le débit est limité à 10 requêtes par seconde par utilisateur. Au-delà, un défi \textbf{CAPTCHA} est imposé pour distinguer les utilisateurs légitimes des automates malveillants.
+\end{enumerate}
+
+\section{Accessibilité (A11y)}
+
+L’accessibilité garantit que le système est utilisable par tous, y compris les personnes utilisant des technologies d’assistance (lecteurs d'écran, navigation par contacteur).
+
+\begin{enumerate}
+    \item \textbf{Normes WCAG 2.1} :
+          Le système vise une conformité au niveau \textbf{AA} des \textit{Web Content Accessibility Guidelines} :
+          \begin{itemize}[label=-]
+              \item Navigation complète au clavier (\textit{Focus management}).
+              \item Ratios de contraste conformes aux seuils d'accessibilité visuelle.
+              \item Support des attributs \textbf{ARIA} pour les lecteurs d'écran.
+              \item Alternatives textuelles systématiques pour les contenus non textuels.
+          \end{itemize}
+\end{enumerate}
+
+\section{Résilience et Mode Dégradé (PWA)}
+
+
+
+Pour garantir un fonctionnement optimal dans des conditions de réseau instables, la plateforme est développée en tant que \textbf{Progressive Web Application (PWA)}.
+
+\begin{enumerate}
+    \item \textbf{Atouts de la PWA en zone de faible connectivité} :
+          \begin{itemize}[label=-]
+              \item \textbf{Installation native} : Accès direct depuis l'écran d'accueil sans passer par les magasins d'applications.
+              \item \textbf{Offline-First} : Consultation des contenus pédagogiques préalablement mis en cache sans connexion active.
+          \end{itemize}
+    \item \textbf{Composants Techniques} :
+          \begin{itemize}[label=-]
+              \item \textbf{Service Worker} : Script agissant comme proxy réseau, gérant intelligemment les stratégies de mise en cache (\textit{Stale-while-revalidate}).
+              \item \textbf{Web App Manifest} : Fichier JSON configurant l'expérience d'installation et l'identité visuelle.
+              \item \textbf{HTTPS Obligatoire} : Garantit l'intégrité des scripts du Service Worker et la sécurité des échanges.
+          \end{itemize}
+\end{enumerate}
+
+\section{Journalisation et Observabilité}
+
+Le système intègre une centralisation des logs pour assurer la maintenance proactive et la sécurité.
+\begin{itemize}[label=-]
+    \item \textbf{Métadonnées collectées} : Horodatage, ID utilisateur, IP source, méthode/chemin HTTP, User-Agent et code d'état HTTP.
+    \item \textbf{Objectif} : Analyse de performance, détection d'erreurs et audit de sécurité.
+\end{itemize}
+
+\section{Qualité Logicielle : Test Driven Development (TDD)}
+
+
+
+Le cycle de développement repose sur la méthodologie \textbf{TDD}, garantissant une couverture de tests maximale et un code modulaire.
+
+\subsection{Cycle Red-Green-Refactor}
+\begin{enumerate}
+    \item \textbf{Red} : Écriture d'un test unitaire décrivant le comportement attendu ; le test échoue initialement.
+    \item \textbf{Green} : Implémentation du code minimal nécessaire pour satisfaire le test.
+    \item \textbf{Refactor} : Optimisation de la structure du code et suppression de la dette technique tout en maintenant le test au vert.
+\end{enumerate}
+
+\section{Architecture Cloud-Native}
+
+L'application est conçue pour l'élasticité et la résilience offertes par les infrastructures Cloud modernes.
+
+\subsection{Conteneurisation (Docker)}
+Chaque microservice est isolé dans un conteneur Docker, facilitant le déploiement continu (CI/CD) et l'orchestration. Cette approche permet :
+\begin{itemize}[label=-]
+    \item L'\textbf{Auto-scaling} : Ajustement automatique du nombre d'instances selon la charge.
+    \item Le \textbf{Self-healing} : Redémarrage automatique des conteneurs défaillants.
+\end{itemize}
+
+\subsection{Services Managés}
+Les bases de données et le stockage objet utilisent des services managés pour garantir :
+\begin{itemize}[label=-]
+    \item Des \textbf{sauvegardes automatiques} et une récupération après sinistre (DRP).
+    \item Le \textbf{chiffrement des données} au repos (AES-256) et en transit (TLS 1.3).
+\end{itemize}
+
+\end{document}
